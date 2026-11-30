@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MAPS – Social Media Content Action Plan</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+/* Kiểu riêng của từng mẫu trang. Khi tạo deck mới, chép kiểu của mẫu trang mình dùng. */
+/* 02 – Giá trị cốt lõi */
+.s02 .trai { position: relative; background: var(--cam); border-radius: var(--r); padding: 30px 30px; width: 300px; flex: none; overflow: hidden; }
+.s02 .trai .so-lon { font-size: 132px; }
+.s02 .trai .h { font-size: 22px; font-weight: 800; margin-top: 18px; }
+.s02 .trai .mui { font-size: 18px; white-space: nowrap; margin: 6px 0 22px; }
+.s02 .trai p { font-size: 14px; line-height: 1.6; }
+.s02 .gt { display: flex; flex-direction: column; gap: 12px; }
+.s02 .gt .dau { display: flex; align-items: center; gap: 14px; }
+/* 03 – Ba kênh */
+.s03 .kenh { border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--vien); }
+.s03 .dau-kenh { position: relative; padding: 18px 22px 16px; height: 120px; overflow: hidden; }
+.s03 .dau-kenh .nhan { font-size: 12px; }
+.s03 .dau-kenh .nho { font-size: 13px; margin-top: 8px; }
+.s03 .dau-kenh .chu-lon { font-size: 40px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+.s03 .than-kenh { padding: 18px 22px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.s03 .than-kenh .nhan { font-size: 11px; margin-top: 6px; }
+.s03 .than-kenh p { font-size: 15px; line-height: 1.45; }
+.s03 .vd { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+/* 04 – Ma trận trụ cột */
+.s04 .bang { display: grid; grid-template-columns: 200px 1fr 1fr 1fr 1.18fr; gap: 10px; }
+.s04 .cot-h { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--chu-phu); padding: 0 4px 2px; }
+.s04 .o-kenh { border-radius: 8px; padding: 14px 16px; font-weight: 800; height: 104px; }
+.s04 .o-kenh .nhan { font-size: 11px; display: block; margin-bottom: 4px; }
+.s04 .o-kenh div { font-size: 15px; line-height: 1.3; }
+.s04 .o-tru { background: var(--nen-the); border-radius: 8px; padding: 14px 16px; height: 104px; }
+.s04 .o-tru b { font-size: 15.5px; display: block; margin-bottom: 4px; }
+.s04 .o-tru span { font-size: 13px; color: var(--chu-phu); line-height: 1.4; display: block; }
+.s04 .o-vd { border: 1px solid var(--vien); border-radius: 8px; padding: 10px 14px; height: 104px; font-size: 13.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.s04 .cau-truc { margin-top: 18px; border: 1px solid var(--vien); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: center; }
+.s04 .thanh { display: grid; grid-template-columns: 65fr 92fr 255fr 136fr; gap: 6px; }
+.s04 .thanh i { display: block; height: 9px; border-radius: 9px; }
+.s04 .thanh span { font-size: 13px; display: block; margin-top: 8px; white-space: nowrap; }
+/* 05 – Quy trình 5 bước */
+.s05 .luoi { display: grid; grid-template-columns: 112px repeat(5, 1fr); column-gap: 10px; align-items: stretch; }
+.s05 .buoc { background: var(--cam); height: 66px; padding: 12px 18px 0 22px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.s05 .buoc small { font-size: 11px; font-weight: 800; letter-spacing: .1em; display: block; }
+.s05 .buoc b { font-size: 15px; font-weight: 800; text-transform: uppercase; }
+.s05 .goi-y { font-size: 12.5px; color: var(--chu-phu); padding: 8px 4px 12px; }
+.s05 .hang-ai { background: var(--nen-the); border-radius: var(--r); padding: 12px 10px; display: grid; grid-template-columns: 112px repeat(5, 1fr); column-gap: 10px; margin-left: -10px; margin-right: 0; }
+.s05 .hang-ai .o { background: #fff; border-radius: 8px; padding: 14px 14px; font-size: 13.5px; line-height: 1.45; min-height: 96px; }
+.s05 .hang-nguoi { border: 1.5px dashed var(--cam); border-radius: var(--r); padding: 12px 10px; display: grid; grid-template-columns: 112px repeat(5, 1fr); column-gap: 10px; margin: 14px 0 0 -10px; }
+.s05 .hang-nguoi .o { border: 1.5px solid var(--cam); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; display: flex; gap: 10px; align-items: center; min-height: 74px; }
+.s05 .hang-nguoi .o::before { content: ""; width: 9px; height: 9px; background: var(--cam); transform: rotate(45deg); flex: none; }
+.s05 .nhan-hang { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-left: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+.s05 .nhan-hang .ic { stroke: var(--cam); }
+/* 06 – Hai cột + điểm dừng */
+.s06 .hai { display: grid; grid-template-columns: 1fr 74px 1fr; height: 372px; }
+.s06 .ai { background: var(--nen-the); border-radius: var(--r); padding: 22px 24px; }
+.s06 .nguoi { position: relative; overflow: hidden; background: var(--cam); border-radius: var(--r); padding: 22px 24px; }
+.s06 .dau { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.s06 .dau .ic { stroke: #000; }
+.s06 .dau .nho { font-size: 12px; color: var(--chu-phu); }
+.s06 .nguoi .dau .nho { color: #000; }
+.s06 .ds li { list-style: none; display: flex; gap: 16px; font-size: 14.5px; padding: 15px 0; }
+.s06 .ds li b { font-size: 12px; width: 18px; }
+.s06 .dung { position: relative; display: grid; place-items: center; }
+.s06 .dung::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--cam); }
+.s06 .dung .tron { position: relative; width: 44px; height: 44px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+.s06 .dung .tron .ic { stroke: var(--cam); }
+.s06 .dung .chu { position: absolute; top: calc(50% + 30px); background: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-align: center; line-height: 1.4; padding: 2px 0; }
+.s06 .nguyen-tac { margin-top: 18px; border: 1px solid var(--cam); border-radius: var(--r); padding: 14px 18px; display: flex; gap: 18px; align-items: center; font-size: 14px; }
+.s06 .nguyen-tac .tag { background: var(--cam); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; padding: 8px 14px; border-radius: 6px; flex: none; }
+/* 07 – Phân phối */
+.s07 .tren { display: grid; grid-template-columns: 196px 54px 1fr 310px; gap: 0; height: 262px; }
+.s07 .goc { background: var(--cam); border-radius: var(--r); padding: 22px 22px; display: flex; flex-direction: column; justify-content: center; }
+.s07 .goc .so-lon { font-size: 76px; margin: 8px 0; }
+.s07 .noi { position: relative; }
+.s07 .noi svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s07 .nen-tang { display: flex; flex-direction: column; gap: 10px; margin-right: 24px; }
+.s07 .nt { border: 1px solid var(--vien); border-radius: 10px; padding: 10px 16px; display: flex; gap: 14px; flex: 1; }
+.s07 .nt .o-ic { width: 32px; height: 32px; border-radius: 8px; background: var(--nen-the); display: grid; place-items: center; flex: none; }
+.s07 .nt b { font-size: 14.5px; display: block; }
+.s07 .nt span { font-size: 13px; color: var(--chu-phu); }
+.s07 .pilot { background: #000; color: #fff; border-radius: var(--r); padding: 22px 24px; }
+.s07 .pilot .dong { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.15); }
+.s07 .pilot .dong b { font-size: 19px; font-weight: 800; }
+.s07 .duoi { display: grid; grid-template-columns: 136px 1fr 1fr 1fr; gap: 20px; margin-top: 24px; }
+.s07 .duoi .c { border-top: 2px solid #000; padding-top: 12px; }
+.s07 .duoi .c:first-of-type { border-color: var(--cam); }
+.s07 .duoi b { font-size: 15px; display: block; margin-bottom: 4px; }
+/* 08 – Mô hình vận hành */
+.s08 .hang { display: grid; grid-template-columns: 150px 1fr; gap: 0; }
+.s08 .nhan-trai b { font-size: 12px; font-weight: 800; letter-spacing: .12em; display: block; margin-top: 10px; }
+.s08 .nhan-trai span { font-size: 12.5px; color: var(--chu-phu); }
+.s08 .huong-dan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.s08 .hd { border: 1px solid var(--vien); border-radius: 10px; padding: 12px 16px 12px 22px; position: relative; }
+.s08 .hd::before { content: ""; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 4px; border-radius: 4px; background: var(--mau); }
+.s08 .hd small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--chu-phu); }
+.s08 .hd b { font-size: 15px; display: block; margin: 2px 0; }
+.s08 .hd span { font-size: 13px; color: var(--chu-phu); line-height: 1.4; display: block; }
+.s08 .loi { background: var(--cam); border-radius: var(--r); padding: 16px 16px; margin-top: 20px; }
+.s08 .loi .g5 div { background: #fff; border-radius: 8px; height: 50px; display: grid; place-items: center; text-align: center; font-size: 13.5px; font-weight: 800; padding: 0 8px; }
+.s08 .cong-cu .g5 small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; display: block; margin-bottom: 6px; }
+.s08 .cong-cu .g5 div div { background: var(--nen-the); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; font-weight: 800; min-height: 40px; }
+.s08 .cong-cu .g5 div div.cho { background: #fff; border: 1.5px dashed var(--vien); font-weight: 600; }
+/* 09 – Lộ trình 90 ngày */
+.s09 .gd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.s09 .gd-dau { height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.s09 .gd-dau::after { content: ""; width: 11px; height: 11px; background: #000; transform: rotate(45deg); }
+.s09 .gd .c1 .gd-dau { background: var(--cam-nhat); border-radius: 19px 0 0 19px; }
+.s09 .gd .c2 .gd-dau { background: var(--cam); }
+.s09 .gd .c3 .gd-dau { background: #000; color: #fff; border-radius: 0 19px 19px 0; }
+.s09 .gd .c3 .gd-dau::after { background: var(--cam); }
+.s09 .gd ul { margin: 10px 16px 12px; }
+.s09 .gd ul li { font-size: 13.5px; line-height: 1.7; }
+.s09 .moc { background: var(--nen-the); border-radius: 8px; padding: 10px 14px; display: flex; gap: 14px; align-items: center; min-height: 46px; }
+.s09 .moc small { font-size: 11px; font-weight: 800; letter-spacing: .08em; flex: none; }
+.s09 .moc b { font-size: 13.5px; }
+.s09 .kpi { display: grid; grid-template-columns: 1fr 300px; gap: 28px; margin-top: 22px; }
+.s09 .kpi .g4 div { background: var(--cam); border-radius: 8px; padding: 12px 14px; min-height: 70px; }
+.s09 .kpi .g4 b { font-size: 15px; display: block; }
+.s09 .kpi .g4 span { font-size: 13px; color: #3b2a1a; }
+.s09 .van-hanh { border: 1px solid var(--vien); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; line-height: 1.75; color: var(--chu-phu); }
+/* 10 – Đề xuất phê duyệt */
+.s10 .hai { display: grid; grid-template-columns: 1fr 316px; gap: 34px; }
+.s10 .muc { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid var(--ke); }
+.s10 .muc .so { width: 34px; height: 34px; border-radius: 50%; background: var(--cam); display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none; }
+.s10 .muc b { font-size: 12px; font-weight: 800; letter-spacing: .14em; display: block; margin-bottom: 4px; }
+.s10 .muc span { font-size: 14px; color: var(--chu-phu); }
+.s10 .de-xuat { position: relative; overflow: hidden; background: var(--cam); border-radius: var(--r); padding: 26px 26px; display: flex; flex-direction: column; }
+.s10 .de-xuat .tag { background: #000; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .14em; padding: 6px 12px; border-radius: 6px; align-self: flex-start; }
+.s10 .de-xuat .loi { font-size: 25px; font-weight: 800; line-height: 1.35; margin-top: 16px; }
+.s10 .de-xuat .sau { margin-top: auto; border-top: 1px solid rgba(0,0,0,.25); padding-top: 16px; }
+.s10 .de-xuat .sau .pill-vien { margin: 8px 6px 0 0; font-size: 13px; padding: 5px 12px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6 0 4.6 1.6 5.5 4.4"/></symbol>
+  <symbol id="i-check-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-person-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c1.3-4 4-6 7-6 1.6 0 3 .5 4.2 1.4"/><path d="M15 19l2 2 4-4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4a1.5 1.5 0 013 0v7M14 11V5.5a1.5 1.5 0 013 0V14c0 4-2.5 7-6.5 7S5 18 4 15l-1.2-3a1.4 1.4 0 012.5-1.3L8 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 9.5l3 2.5-3 2.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+</svg>
+
+<!-- ===================== 01 · BÌA ===================== -->
+<section class="slide cover">
+  <div class="vong-tron" style="width:180px;height:180px;right:6px;top:-70px"></div>
+  <div class="vong-tron" style="width:290px;height:290px;right:-48px;top:-126px"></div>
+  <div class="vong-tron" style="width:400px;height:400px;right:-104px;top:-180px"></div>
+  <div class="vong-tron" style="width:510px;height:510px;right:-160px;top:-236px"></div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset Securities">
+  <div class="eyebrow">ĐỀ ÁN ĐỀ XUẤT</div>
+  <h1>Social Media<br>Content Plan <span class="hop">&amp; Action Plan</span></h1>
+  <p class="lead">Đề xuất phát triển 03 kênh video ngắn và xây dựng quy trình sản xuất nội dung có AI hỗ trợ.</p>
+  <div class="stats">
+    <div class="stat"><div class="so-lon">3</div><div><b>kênh nội dung</b><span>Academy · Bản tin thị trường · Kinh tế Túi Tiền</span></div></div>
+    <div class="stat"><div class="so-lon">1</div><div><b>hệ thống sản xuất</b><span>Nền tảng AI dùng chung, bộ hướng dẫn riêng cho từng kênh</span></div></div>
+    <div class="stat"><div class="so-lon">1</div><div><b>quy trình vận hành</b><span>Kiểm duyệt từ chọn chủ đề đến xuất bản</span></div></div>
+  </div>
+  <div class="pill-vien">VIDEO 60–90 GIÂY</div>
+</section>
+
+<!-- ===================== 02 · GIÁ TRỊ → NGUYÊN TẮC ===================== -->
+<section class="slide s02">
+  <div class="chip-muc"><b>02</b>Định hướng thương hiệu &amp; nguyên tắc nội dung</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Nội dung Social cần giữ đúng tinh thần MAPS</h2>
+  <p class="phu-de">Chuyển hóa giá trị thương hiệu MAPS thành tiêu chuẩn lựa chọn chủ đề, biên tập và thể hiện.</p>
+  <div class="than row" style="bottom:86px">
+    <div class="trai">
+      <div class="so-lon">4</div>
+      <div class="h">giá trị cốt lõi</div>
+      <div class="mui">→ 4 nguyên tắc nội dung</div>
+      <p>Bốn giá trị cốt lõi được chuyển thành nguyên tắc cụ thể khi xây dựng và phân phối nội dung.</p>
+      <div class="vong-tron" style="width:120px;height:120px;left:40px;bottom:-60px"></div>
+      <div class="vong-tron" style="width:200px;height:200px;left:0;bottom:-100px"></div>
+      <div class="vong-tron" style="width:280px;height:280px;left:-40px;bottom:-140px"></div>
+    </div>
+    <div class="g2" style="flex:1">
+      <div class="the gt"><div class="dau"><div class="icon-tron"><svg><use href="#i-user"/></svg></div><span class="nhan">Client First</span></div><div class="h3">Bắt đầu từ điều nhà đầu tư cần hiểu</div><div class="mo-ta">Chọn câu hỏi thực tế, giải thích rõ và ưu tiên lợi ích người xem.</div></div>
+      <div class="the gt"><div class="dau"><div class="icon-tron"><svg><use href="#i-check-file"/></svg></div><span class="nhan">Objectivity</span></div><div class="h3">Thông tin phải có căn cứ</div><div class="mo-ta">Dẫn nguồn, ghi thời điểm dữ liệu; tách bạch sự kiện, phân tích và quan điểm.</div></div>
+      <div class="the gt"><div class="dau"><div class="icon-tron"><svg><use href="#i-users"/></svg></div><span class="nhan">Team Play</span></div><div class="h3">Kết nối đúng chuyên môn</div><div class="mo-ta">Research, Kinh doanh, Marketing và các đơn vị liên quan cùng tham gia.</div></div>
+      <div class="the gt"><div class="dau"><div class="icon-tron"><svg><use href="#i-shield"/></svg></div><span class="nhan">Citizenship</span></div><div class="h3">Chia sẻ kiến thức có trách nhiệm</div><div class="mo-ta">Không giật tít, không tạo kỳ vọng lợi nhuận, không làm người xem hiểu sai.</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>02 / 10</b></div>
+</section>
+
+<!-- ===================== 03 · BA KÊNH ===================== -->
+<section class="slide s03">
+  <div class="chip-muc"><b>03</b>Chiến lược kênh &amp; vai trò nội dung</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Mỗi kênh phục vụ một nhu cầu nội dung khác nhau</h2>
+  <p class="phu-de">Phân vai rõ để tránh trùng lặp chủ đề, đồng thời tạo nhiều điểm tiếp cận nhà đầu tư.</p>
+  <div class="than" style="bottom:136px">
+    <div class="g3" style="height:100%">
+      <div class="kenh">
+        <div class="dau-kenh" style="background:var(--cam)"><div class="vong-tron" style="width:160px;height:160px;right:-50px;top:-70px"></div><div class="vong-tron" style="width:230px;height:230px;right:-85px;top:-105px"></div><div class="nhan">01 · MAPS – Academy</div><div class="nho">Giúp người xem</div><div class="chu-lon">HIỂU</div></div>
+        <div class="than-kenh"><div class="nhan">Dành cho</div><p>Nhà đầu tư mới và người muốn củng cố kiến thức</p><div class="nhan">Nội dung chính</div><ul class="dau-cam"><li>Kiến thức chứng khoán căn bản</li><li>Sản phẩm và công cụ đầu tư</li><li>Tâm lý, kỷ luật và thuật ngữ</li></ul><div class="vd"><span class="pill">Margin là gì?</span><span class="pill">ETF hoạt động thế nào?</span></div></div>
+      </div>
+      <div class="kenh">
+        <div class="dau-kenh" style="background:var(--navy);color:#fff"><div class="vong-tron" style="width:160px;height:160px;right:-50px;top:-70px;border-color:rgba(255,255,255,.3)"></div><div class="vong-tron" style="width:230px;height:230px;right:-85px;top:-105px;border-color:rgba(255,255,255,.3)"></div><div class="nhan">02 · MAPS – Bản tin thị trường</div><div class="nho">Giúp người xem</div><div class="chu-lon">CẬP NHẬT</div></div>
+        <div class="than-kenh"><div class="nhan">Dành cho</div><p>Nhà đầu tư theo dõi thị trường thường xuyên</p><div class="nhan">Nội dung chính</div><ul class="dau-cam"><li>Diễn biến chỉ số và dòng tiền</li><li>Ngành, doanh nghiệp và sự kiện</li><li>Góc nhìn từ Research</li></ul><div class="vd"><span class="pill">Điều gì tác động VN-Index?</span><span class="pill">Dòng tiền đang dịch chuyển?</span></div></div>
+      </div>
+      <div class="kenh">
+        <div class="dau-kenh" style="background:var(--cam-nhat)"><div class="vong-tron" style="width:160px;height:160px;right:-50px;top:-70px"></div><div class="vong-tron" style="width:230px;height:230px;right:-85px;top:-105px"></div><div class="nhan">03 · MAPS – Kinh tế Túi Tiền</div><div class="nho">Giúp người xem</div><div class="chu-lon">LIÊN HỆ</div></div>
+        <div class="than-kenh"><div class="nhan">Dành cho</div><p>Người quan tâm kinh tế, tiền bạc và kinh doanh</p><div class="nhan">Nội dung chính</div><ul class="dau-cam"><li>Tài chính cá nhân</li><li>Kinh tế đời sống và tiêu dùng</li><li>Câu chuyện doanh nghiệp</li></ul><div class="vd"><span class="pill">Vì sao giá vàng biến động?</span><span class="pill">Lãi suất ảnh hưởng túi tiền?</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:var(--le);bottom:84px;display:flex;gap:16px;align-items:center;font-size:14px"><span class="pill-den">Video ngắn 60–90 giây</span>Một chủ đề có thể được khai thác theo nhiều góc nhìn, nhưng mỗi kênh phải có cách kể và giá trị riêng.</div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>03 / 10</b></div>
+</section>
+
+<!-- ===================== 04 · MA TRẬN TRỤ CỘT ===================== -->
+<section class="slide s04">
+  <div class="chip-muc"><b>04</b>Content pillars &amp; ngân hàng chủ đề mẫu</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">3 kênh nội dung, <span class="hl">9 trụ cột</span> chủ đề</h2>
+  <p class="phu-de">Content Pillars giúp đội ngũ biết mỗi kênh cần khai thác nội dung gì; tiêu đề bên phải là ví dụ để hình dung cách triển khai.</p>
+  <div class="than" style="top:166px">
+    <div class="bang">
+      <div></div><div class="cot-h">TRỤ CỘT 01</div><div class="cot-h">TRỤ CỘT 02</div><div class="cot-h">TRỤ CỘT 03</div><div class="cot-h">VÍ DỤ TIÊU ĐỀ VIDEO</div>
+      <div class="o-kenh" style="background:var(--cam)"><span class="nhan">MAPS – Academy</span><div>Hiểu đúng để đầu tư tốt hơn</div></div>
+      <div class="o-tru"><b>Kiến thức nền tảng</b><span>Thuật ngữ, nguyên tắc, cách đọc thông tin</span></div>
+      <div class="o-tru"><b>Sản phẩm &amp; công cụ</b><span>Cổ phiếu, trái phiếu, ETF, chứng quyền</span></div>
+      <div class="o-tru"><b>Kỹ năng đầu tư</b><span>Quản trị rủi ro, tâm lý, kỷ luật</span></div>
+      <div class="o-vd"><span>“Margin là gì và khi nào nhà đầu tư nên dùng?”</span><span>“ETF khác gì so với việc tự mua một rổ cổ phiếu?”</span></div>
+      <div class="o-kenh" style="background:var(--navy);color:#fff"><span class="nhan">MAPS – Bản tin thị trường</span><div>Hiểu diễn biến, nắm bắt bối cảnh</div></div>
+      <div class="o-tru"><b>Điểm tin thị trường</b><span>VN-Index, thanh khoản, khối ngoại</span></div>
+      <div class="o-tru"><b>Ngành &amp; dòng tiền</b><span>Luân chuyển dòng tiền, nhóm ngành</span></div>
+      <div class="o-tru"><b>Doanh nghiệp &amp; sự kiện</b><span>Kết quả kinh doanh, chính sách, sự kiện</span></div>
+      <div class="o-vd"><span>“Vì sao VN-Index tăng nhưng nhiều cổ phiếu vẫn giảm?”</span><span>“Dòng tiền đang tập trung vào nhóm ngành nào?”</span></div>
+      <div class="o-kenh" style="background:var(--cam-nhat)"><span class="nhan">MAPS – Kinh tế Túi Tiền</span><div>Hiểu kinh tế qua đời sống</div></div>
+      <div class="o-tru"><b>Kinh tế quanh ta</b><span>Lạm phát, lãi suất, tỷ giá, giá hàng hóa</span></div>
+      <div class="o-tru"><b>Tài chính cá nhân</b><span>Tiết kiệm, vay nợ, phân bổ tài chính</span></div>
+      <div class="o-tru"><b>Câu chuyện kinh doanh</b><span>Thương hiệu, mô hình, xu hướng tiêu dùng</span></div>
+      <div class="o-vd"><span>“Vì sao lãi suất tăng lại ảnh hưởng đến khoản vay mua nhà?”</span><span>“Giá xăng giảm có chắc khiến chi phí sinh hoạt rẻ hơn?”</span></div>
+    </div>
+    <div class="cau-truc">
+      <div><div class="nhan" style="font-size:11px">Cấu trúc video 90 giây</div><div class="mo-ta" style="font-size:12.5px;line-height:1.45;margin-top:4px">Bản 60 giây: rút ngắn phần giải thích, giữ Hook và Chốt ý</div></div>
+      <div class="thanh">
+        <div><i style="background:var(--cam-dam)"></i><span><b>0–3s</b> · Hook</span></div>
+        <div><i style="background:var(--cam-nhat)"></i><span><b>3–15s</b> · Đặt vấn đề</span></div>
+        <div><i style="background:var(--cam)"></i><span><b>15–65s</b> · Giải thích 2–3 ý</span></div>
+        <div><i style="background:#000"></i><span><b>65–90s</b> · Chốt ý / CTA</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>04 / 10</b></div>
+</section>
+
+<!-- ===================== 05 · QUY TRÌNH 5 BƯỚC ===================== -->
+<section class="slide s05">
+  <div class="chip-muc"><b>05</b>Quy trình sản xuất nội dung &amp; ứng dụng AI</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">AI hỗ trợ xuyên suốt từ lúc chọn chủ đề đến khi đăng video</h2>
+  <p class="phu-de">Mục tiêu là giảm thao tác thủ công và tăng sản lượng; nội dung vẫn đi qua các bước kiểm tra cần thiết.</p>
+  <div class="than" style="top:176px">
+    <div class="luoi">
+      <div></div>
+      <div class="buoc"><small>BƯỚC 01</small><b>Tìm chủ đề</b></div>
+      <div class="buoc"><small>BƯỚC 02</small><b>Nghiên cứu</b></div>
+      <div class="buoc"><small>BƯỚC 03</small><b>Viết kịch bản</b></div>
+      <div class="buoc"><small>BƯỚC 04</small><b>Sản xuất</b></div>
+      <div class="buoc"><small>BƯỚC 05</small><b>Đăng &amp; đo</b></div>
+      <div class="goi-y nhan" style="font-size:11px;color:#000;align-self:center">5 công đoạn</div>
+      <div class="goi-y">Xu hướng, câu hỏi</div><div class="goi-y">Dữ liệu, nguồn</div><div class="goi-y">Outline, script</div><div class="goi-y">Voice, hình, dựng</div><div class="goi-y">Metadata, views</div>
+    </div>
+    <div class="hang-ai">
+      <div class="nhan-hang"><svg class="ic"><use href="#i-chip"/></svg>AI THỰC HIỆN</div>
+      <div class="o">Tìm và tổng hợp chủ đề</div><div class="o">Tổng hợp nguồn tham khảo</div><div class="o">Tạo outline, bản nháp kịch bản</div><div class="o">Voice, hình ảnh, dựng video, phụ đề, thumbnail</div><div class="o">Metadata, lịch đăng, lưu trữ và báo cáo</div>
+    </div>
+    <div class="hang-nguoi">
+      <div class="nhan-hang"><svg class="ic"><use href="#i-person-check"/></svg>CON NGƯỜI<br>DUYỆT</div>
+      <div class="o">Chọn chủ đề nhạy cảm</div><div class="o">Kiểm tra số liệu và nhận định</div><div class="o">Duyệt kịch bản</div><div class="o">Duyệt video trước khi đăng</div><div></div>
+    </div>
+    <div class="ghi-chu-den" style="margin-top:22px"><svg class="ic"><use href="#i-layers"/></svg>Một nền tảng dùng chung sẽ quản lý quy trình, tài nguyên thương hiệu và dữ liệu đo lường; mỗi kênh có bộ hướng dẫn riêng về chủ đề, giọng kể và hình ảnh.</div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>05 / 10</b></div>
+</section>
+
+<!-- ===================== 06 · AI vs CON NGƯỜI ===================== -->
+<section class="slide s06">
+  <div class="chip-muc"><b>06</b>Quy trình kiểm duyệt &amp; quản trị nội dung</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Tự động hóa thao tác, không giao trách nhiệm biên tập cho AI</h2>
+  <p class="phu-de">Thiết lập điểm dừng rõ ràng để bảo vệ tính chính xác, khách quan và uy tín của MAPS.</p>
+  <div class="than">
+    <div class="hai">
+      <div class="ai">
+        <div class="dau"><svg class="ic"><use href="#i-chip"/></svg><div><div class="nhan">AI có thể tự thực hiện</div><div class="nho">Các công đoạn đã được cho phép</div></div></div>
+        <ul class="ds"><li><b>01</b>Tìm và tổng hợp chủ đề, nguồn tham khảo</li><li><b>02</b>Tạo outline, bản nháp kịch bản và voice</li><li><b>03</b>Thiết kế hình ảnh theo bộ nhận diện đã duyệt</li><li><b>04</b>Dựng video, phụ đề, thumbnail và metadata</li><li><b>05</b>Chuẩn bị lịch đăng, lưu trữ và báo cáo</li></ul>
+      </div>
+      <div class="dung"><div class="tron"><svg class="ic"><use href="#i-hand"/></svg></div><div class="chu">ĐIỂM<br>DỪNG</div></div>
+      <div class="nguoi">
+        <div class="vong-tron" style="width:140px;height:140px;right:-40px;bottom:-60px"></div><div class="vong-tron" style="width:220px;height:220px;right:-80px;bottom:-100px"></div>
+        <div class="dau"><svg class="ic"><use href="#i-person-check"/></svg><div><div class="nhan">Con người phải kiểm tra / phê duyệt</div><div class="nho">Trách nhiệm chuyên môn và quyết định xuất bản</div></div></div>
+        <ul class="ds"><li><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Kịch bản có nội dung tài chính hoặc chứng khoán</li><li><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Nhận định, khuyến nghị và thông tin doanh nghiệp</li><li><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Số liệu, nguồn, bản quyền và disclaimer</li><li><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Video cuối cùng trước khi xuất bản</li><li><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Các nội dung có rủi ro pháp lý hoặc uy tín</li></ul>
+      </div>
+    </div>
+    <div class="nguyen-tac"><span class="tag">NGUYÊN TẮC VẬN HÀNH</span>AI chuẩn bị và thực hiện các công đoạn đã được cho phép; đơn vị phụ trách nội dung chịu trách nhiệm với phần chuyên môn và quyết định xuất bản.</div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>06 / 10</b></div>
+</section>
+
+<!-- ===================== 07 · PHÂN PHỐI ĐA NỀN TẢNG ===================== -->
+<section class="slide s07">
+  <div class="chip-muc"><b>07</b>Kế hoạch phân phối nội dung đa nền tảng</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Một video gốc, điều chỉnh cách thể hiện cho từng nền tảng</h2>
+  <p class="phu-de">Thử nghiệm với sản lượng vừa đủ để kiểm chứng quy trình, chất lượng và hiệu quả tiếp cận.</p>
+  <div class="than">
+    <div class="tren">
+      <div class="goc"><div class="nhan" style="font-size:11px">Mỗi chủ đề</div><div class="so-lon">1</div><div class="h3">video gốc</div><div style="font-size:13px">60–90 giây</div></div>
+      <div class="noi"><svg viewBox="0 0 54 224" preserveAspectRatio="none"><path d="M0 112 C27 112 27 38 54 38 M0 112 L54 112 M0 112 C27 112 27 186 54 186" stroke="#CDCECB" stroke-width="1.5" fill="none"/><circle cx="2" cy="112" r="3" fill="#F58220"/></svg></div>
+      <div class="nen-tang">
+        <div class="nt"><div class="o-ic"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg></div><div><b>YouTube Shorts</b><span>Tiêu đề dễ tìm, cover nhận diện; theo dõi lượt xem và thời lượng xem.</span></div></div>
+        <div class="nt"><div class="o-ic"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg></div><div><b>Facebook Reels</b><span>Caption gần gũi, khuyến khích chia sẻ và thảo luận.</span></div></div>
+        <div class="nt"><div class="o-ic"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg></div><div><b>TikTok</b><span>Mở đầu nhanh, nhịp dựng linh hoạt, chủ đề phù hợp hành vi người xem.</span></div></div>
+      </div>
+      <div class="pilot">
+        <div class="nhan nhan-cam" style="font-size:11px">Giả định pilot</div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin:8px 0 10px"><span class="so-lon" style="font-size:54px;color:var(--cam)">01</span><b style="font-size:15px">video / kênh / ngày</b></div>
+        <div class="dong"><span>× 3 kênh</span><b>3 video / ngày</b></div>
+        <div class="dong" style="border:0"><span>Mỗi tháng</span><b>≈ 90 video gốc</b></div>
+        <div class="dong"><span>× 3 nền tảng</span><b style="color:var(--cam)">≈ 270 lượt đăng</b></div>
+      </div>
+    </div>
+    <div class="duoi">
+      <div class="nhan" style="font-size:11px;padding-top:14px">Cách vận hành</div>
+      <div class="c" style="border-color:var(--cam)"><b>Hằng ngày</b><span class="mo-ta">Đăng video và theo dõi phản hồi</span></div>
+      <div class="c"><b>Hằng tuần</b><span class="mo-ta">So sánh chủ đề, hook và hiệu quả từng kênh</span></div>
+      <div class="c"><b>Hằng tháng</b><span class="mo-ta">Tổng hợp views, rút kinh nghiệm và điều chỉnh lịch</span></div>
+    </div>
+    <div class="ghi-chu-xam" style="margin-top:22px"><svg class="ic"><use href="#i-alert"/></svg><span><b>90 video/tháng là giả định để lập kế hoạch, chưa phải cam kết sản lượng.</b> Chỉ tăng nhịp đăng sau khi kiểm chứng tỷ lệ đạt QC và thời gian phê duyệt.</span></div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>07 / 10</b></div>
+</section>
+
+<!-- ===================== 08 · MÔ HÌNH VẬN HÀNH ===================== -->
+<section class="slide s08">
+  <div class="chip-muc"><b>08</b>Mô hình vận hành &amp; nền tảng công nghệ</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Dùng chung nền tảng, nhưng giữ cá tính riêng cho từng kênh</h2>
+  <p class="phu-de">Không cần xây ba hệ thống độc lập: phần lõi được dùng lại, còn cách làm nội dung được thiết kế riêng.</p>
+  <div class="than" style="top:168px">
+    <div class="hang">
+      <div class="nhan-trai"><b>RIÊNG</b><span>Cá tính, giọng kể, hình ảnh</span></div>
+      <div class="huong-dan">
+        <div class="hd" style="--mau:var(--cam)"><small>MAPS – ACADEMY</small><b>Bộ hướng dẫn giáo dục</b><span>Giải thích khái niệm, sản phẩm và kỹ năng đầu tư.</span></div>
+        <div class="hd" style="--mau:var(--navy)"><small>MAPS – BẢN TIN THỊ TRƯỜNG</small><b>Bộ hướng dẫn thị trường</b><span>Tổng hợp dữ liệu, diễn biến và góc nhìn Research.</span></div>
+        <div class="hd" style="--mau:var(--cam-nhat)"><small>MAPS – KINH TẾ TÚI TIỀN</small><b>Bộ hướng dẫn đời sống</b><span>Kể chuyện kinh tế, tiêu dùng và tài chính cá nhân.</span></div>
+      </div>
+    </div>
+    <div class="hang">
+      <div class="nhan-trai" style="padding-top:34px"><b>DÙNG CHUNG</b><span>Phần lõi được dùng lại</span></div>
+      <div class="loi"><div class="nhan" style="font-size:12px;margin-bottom:10px">Nền tảng AI dùng chung</div>
+        <div class="g5"><div>Điều phối quy trình</div><div>Quản lý Skills</div><div>Kho tài nguyên thương hiệu</div><div>Nhật ký phê duyệt</div><div>Dữ liệu đo lường</div></div></div>
+    </div>
+    <div class="hang cong-cu" style="margin-top:24px">
+      <div class="nhan-trai" style="padding-top:12px"><b>CÔNG CỤ</b><span>Kết nối theo từng công đoạn</span></div>
+      <div class="g5">
+        <div><small>01 · TÌM CHỦ ĐỀ</small><div>Tìm kiếm &amp; nguồn</div></div>
+        <div><small>02 · NGHIÊN CỨU</small><div>NotebookLM + kiểm tra</div></div>
+        <div><small>03 · VIẾT KỊCH BẢN</small><div class="cho">[Cần chốt công cụ]</div></div>
+        <div><small>04 · SẢN XUẤT</small><div>ElevenLabs · Thiết kế &amp; dựng</div></div>
+        <div><small>05 · ĐĂNG &amp; ĐO</small><div>Phân tích nền tảng</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--chu-phu);margin:22px 0 0 150px"><svg class="ic" style="stroke:var(--cam)"><use href="#i-lock"/></svg>Cần thống nhất phân quyền, bảo mật dữ liệu, quyền sử dụng tài nguyên và cách lưu vết các lần chỉnh sửa / phê duyệt.</div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>08 / 10</b></div>
+</section>
+
+<!-- ===================== 09 · LỘ TRÌNH 90 NGÀY & KPI ===================== -->
+<section class="slide s09">
+  <div class="chip-muc"><b>09</b>Lộ trình triển khai 90 ngày &amp; KPI đánh giá</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">90 ngày đầu tập trung chứng minh mô hình trước khi mở rộng</h2>
+  <p class="phu-de">Chia thành ba giai đoạn, mỗi giai đoạn có kết quả đầu ra để làm căn cứ ra quyết định.</p>
+  <div class="than" style="top:170px">
+    <div class="gd">
+      <div class="c1"><div class="gd-dau">NGÀY 01–30 · XÂY NỀN</div><ul class="dau-cam"><li>Chốt quy tắc thương hiệu và format</li><li>Xây nền tảng dùng chung và 3 bộ Skills</li><li>Hoàn thiện quy trình kiểm duyệt</li><li>Sản xuất batch video thử nghiệm</li></ul><div class="moc"><small>MỐC NGÀY 30</small><b>Hệ thống và quy trình sẵn sàng</b></div></div>
+      <div class="c2"><div class="gd-dau">NGÀY 31–60 · CHẠY PILOT</div><ul class="dau-cam"><li>Vận hành 3 kênh trên 3 nền tảng</li><li>Theo dõi views theo video và kênh</li><li>Thử nghiệm hook, tiêu đề, thumbnail</li><li>Ghi nhận lỗi và thời gian sản xuất</li></ul><div class="moc"><small>MỐC NGÀY 60</small><b>Có dữ liệu thực tế → chốt baseline views</b></div></div>
+      <div class="c3"><div class="gd-dau">NGÀY 61–90 · ĐÁNH GIÁ</div><ul class="dau-cam"><li>Tập trung chủ đề và format hiệu quả</li><li>Chuẩn hóa cách vận hành</li><li>Đánh giá năng suất, chi phí/video</li><li>Đề xuất mở rộng hoặc điều chỉnh</li></ul><div class="moc"><small>MỐC NGÀY 90</small><b>Có căn cứ quyết định mở rộng</b></div></div>
+    </div>
+    <div class="kpi">
+      <div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><span class="nhan" style="font-size:11.5px">KPI trọng tâm</span><span class="pill-den" style="padding:3px 10px;border-radius:4px;font-size:11px">Views</span></div>
+        <div class="g4"><div><b>Tổng lượt xem</b><span>Theo từng kênh và toàn hệ thống</span></div><div><b>Lượt xem / video</b><span>Trung vị và mức trung bình</span></div><div><b>Xu hướng</b><span>Tăng trưởng theo tuần / tháng</span></div><div><b>Nội dung hiệu quả</b><span>Chủ đề, cách mở đầu, format</span></div></div></div>
+      <div><div class="nhan" style="font-size:11.5px;margin-bottom:10px">Chỉ số vận hành · điều kiện mở rộng</div><div class="van-hanh">· Tỷ lệ đạt QC<br>· Thời gian sản xuất &amp; phê duyệt<br>· Chi phí / video</div></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;font-size:13.5px;margin-top:26px"><svg class="ic" style="stroke:var(--cam)"><use href="#i-alert"/></svg><span><b>Chốt mục tiêu views sau 30 ngày chạy pilot (mốc ngày 60) để có baseline;</b> theo dõi thêm tỷ lệ xem hết để đánh giá chất lượng lượt xem.</span></div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>09 / 10</b></div>
+</section>
+
+<!-- ===================== 10 · ĐỀ XUẤT PHÊ DUYỆT ===================== -->
+<section class="slide s10">
+  <div class="chip-muc"><b>10</b>Đề xuất phê duyệt &amp; nguồn lực triển khai</div>
+  <img class="logo" src="logo-mirae-asset.svg" alt="Mirae Asset">
+  <h2 class="tieu-de">Xin chủ trương pilot 90 ngày cho 3 kênh Social Media</h2>
+  <p class="phu-de">Các quyết định cần thống nhất để khởi động pilot, cùng đầu mối phối hợp và nguồn lực cần thiết.</p>
+  <div class="than hai">
+    <div>
+      <div class="nhan" style="font-size:11.5px;margin-bottom:12px">5 nội dung cần thống nhất</div>
+      <div class="muc"><div class="so">01</div><div><b>CHỦ TRƯƠNG</b><span>Triển khai 3 kênh: MAPS – Academy, MAPS – Bản tin thị trường và MAPS – Kinh tế Túi Tiền.</span></div></div>
+      <div class="muc"><div class="so">02</div><div><b>MÔ HÌNH AI</b><span>Xây dựng một nền tảng dùng chung và ba bộ hướng dẫn nội dung riêng cho từng kênh; thống nhất phân quyền, bảo mật dữ liệu và lưu vết phê duyệt.</span></div></div>
+      <div class="muc"><div class="so">03</div><div><b>PHẠM VI PILOT</b><span>Video 60–90 giây; tạm lấy giả định 1 video/kênh/ngày để kiểm chứng năng lực.</span></div></div>
+      <div class="muc"><div class="so">04</div><div><b>KIỂM SOÁT NỘI DUNG</b><span>Thống nhất đầu mối duyệt, quy định nguồn, bản quyền, disclaimer và nội dung nhạy cảm.</span></div></div>
+      <div class="muc"><div class="so">05</div><div><b>NGUỒN LỰC</b><span>Chỉ định đầu mối phối hợp Research, Marketing, Compliance, IT; xác nhận công cụ và ngân sách.</span></div></div>
+    </div>
+    <div class="de-xuat">
+      <div class="vong-tron" style="width:160px;height:160px;right:-50px;top:-60px"></div><div class="vong-tron" style="width:250px;height:250px;right:-95px;top:-105px"></div>
+      <span class="tag">ĐỀ XUẤT</span>
+      <div class="loi">Thống nhất chủ trương pilot 90 ngày; giao các đơn vị liên quan hoàn thiện kế hoạch chi tiết.</div>
+      <div class="sau"><div class="nhan" style="font-size:11px">Sau khi thống nhất chủ trương</div><div style="font-size:14px;margin-top:8px">Các đơn vị liên quan hoàn thiện:</div><span class="pill-vien">KPI</span><span class="pill-vien">Ngân sách</span><span class="pill-vien">Quy trình chi tiết</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>MAPS Social Media · Digital Business</span><b>10 / 10</b></div>
+</section>
+</body>
+</html>

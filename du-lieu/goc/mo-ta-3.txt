@@ -1,0 +1,150 @@
+290|Mã nguồn đi kèm khóa học kỹ sư LLM: dựng ứng dụng AI thực tế qua từng tuần.
+291|Tuyển tập đường dẫn khóa học và tài liệu học AI, thị giác máy tính, LLM.
+292|Lộ trình đầy đủ để bắt đầu và tiến bộ trong máy học, AI.
+293|Hướng dẫn máy học tuyệt đối cho người mới: phân loại ảnh bằng mạng nơ-ron.
+294|Khóa học máy học mở, có bài giảng và bài tập.
+295|Khung thu thập dữ liệu web bằng Python nhanh, mạnh, dùng lâu năm.
+296|Kiểm thử tự động mọi thứ chạy trên trình duyệt, nhanh và dễ.
+297|Phần mềm thu thập dữ liệu web kéo thả, không cần viết mã.
+298|Trình duyệt không giao diện siêu nhẹ, làm riêng cho AI và tự động hóa.
+299|Sao chép giao diện một website bằng agent lập trình chỉ với một lệnh.
+300|Trình duyệt không giao diện cho AI agent và thu thập dữ liệu web.
+301|Theo dõi trang web thay đổi và báo ngay khi có nội dung mới.
+302|BO
+303|BO
+304|Tải video từ nhiều trang nhanh và đơn giản bằng dòng lệnh.
+305|Biến website bất kỳ thành công cụ dòng lệnh, cho agent dùng trình duyệt đã đăng nhập của bạn.
+306|Agent điều khiển giao diện web ngay trong trang bằng ngôn ngữ tự nhiên, của Alibaba.
+307|Thư viện Node.js thu thập dữ liệu và tự động hóa trình duyệt đáng tin cậy.
+308|SDK cho AI trích dữ liệu và thao tác trên mọi trang web.
+309|Khung thu thập dữ liệu web gọn đẹp bằng Go.
+310|Trình duyệt nhanh cho AI agent tự động hóa, dùng chung phiên đăng nhập.
+311|Trình duyệt không giao diện cho AI agent viết bằng Rust, nhẹ và nhanh.
+312|BO
+313|Tự động hóa các quy trình trên trình duyệt bằng AI và thị giác máy tính.
+314|Tiện ích trình duyệt tự động hóa thao tác bằng cách ghép khối, không cần viết mã.
+315|Cho Claude Code, Codex dùng chính Chrome đang đăng nhập của bạn.
+316|Biến website thành API có cấu trúc: trích xuất, tự động hóa, theo dõi.
+317|Công cụ thu thập liên kết và nội dung web thế hệ mới, nhanh.
+318|Chạy AI agent điều khiển trình duyệt qua giao diện web.
+319|Trích nội dung bài báo, tiêu đề, tác giả từ trang tin bằng Python.
+320|BO
+321|Trình duyệt làm riêng cho agent: AI làm việc thay bạn ngay trong trình duyệt.
+322|Agent tự tiến hóa: tự mọc thêm kỹ năng từ một bộ mã nhỏ ban đầu.
+323|AI agent mã nguồn mở tự động hóa việc hằng ngày trên trình duyệt đã đăng nhập.
+324|Thay thế mã nguồn mở cho các bot AI đóng, tự cài được.
+325|Công cụ thu thập dữ liệu rất nhanh cho tình báo nguồn mở (OSINT).
+326|Khung kiểm thử và tự động hóa web bằng Python, dễ dùng.
+327|BO
+328|Khung thu thập dữ liệu web mở rộng được cho Java.
+329|Thư viện Java đọc, làm sạch và trích dữ liệu HTML.
+330|Mã nguồn và giáo trình freeCodeCamp: học lập trình, toán và khoa học máy tính miễn phí.
+331|React: thư viện làm giao diện web và ứng dụng di động phổ biến nhất.
+332|Next.js: khung React để làm website nhanh, chuẩn SEO, có cả phía máy chủ.
+333|Bộ thành phần giao diện đẹp, dễ tùy biến, chép thẳng vào dự án (shadcn/ui).
+334|Làm ứng dụng iOS và Android bằng React.
+335|Tạo khung ứng dụng React hiện đại bằng một lệnh (đã ngừng phát triển).
+336|Bộ thành phần giao diện React chuẩn doanh nghiệp (Ant Design).
+337|Bộ thành phần React theo Material Design của Google.
+338|Tailwind CSS: viết giao diện nhanh bằng các lớp tiện ích.
+339|Bun: chạy JavaScript siêu nhanh, kèm đóng gói, test và quản lý gói.
+340|Xưởng dựng, viết tài liệu và kiểm thử từng thành phần giao diện.
+341|Ứng dụng trò chuyện AI gọn nhẹ, dùng được nhiều mô hình.
+342|Làm video bằng React: mỗi khung hình là một thành phần, xuất MP4.
+343|Nền tảng trực quan hóa và khám phá dữ liệu, làm dashboard (Apache Superset).
+344|Tuyển tập tài nguyên hay về hệ sinh thái React.
+345|Làm website tài liệu dễ bảo trì (Docusaurus của Meta).
+346|33 khái niệm JavaScript lập trình viên nên biết.
+347|Ứng dụng ghi chú nhanh tự cài, riêng tư.
+348|Phần mềm quản lý dự án mã nguồn mở, thay thế Jira, Linear, ClickUp.
+349|CRM mã nguồn mở thay thế Salesforce, thiết kế cho thời AI.
+350|Quản lý trạng thái React gọn nhẹ (Zustand).
+351|Nền tảng backend mã nguồn mở: đăng nhập, cơ sở dữ liệu, lưu trữ, hàm, tin nhắn.
+352|Khung React làm website tĩnh nhanh (Gatsby).
+353|Làm ứng dụng di động đa nền tảng bằng React một cách dễ dàng (Expo).
+354|Thư viện lớn thành phần React có hiệu ứng động đẹp, tùy biến được.
+355|Bộ giao diện đa nền tảng để làm ứng dụng iOS, Android, web.
+356|Dựng ứng dụng bảng vẽ vô hạn trong React (tldraw).
+357|Khung thành phần giao diện dựa trên ngôn ngữ tự nhiên (Semantic UI).
+358|Quản lý dữ liệu lấy từ máy chủ trên web: tải, lưu đệm, đồng bộ (TanStack Query).
+359|Hạ tầng đặt lịch hẹn mã nguồn mở, thay thế Calendly.
+360|Danh sách chọn lọc thành phần và thư viện React.
+361|Sổ tay React dùng TypeScript.
+362|Thử thách 30 ngày học JavaScript từng bước.
+363|Mẫu ứng dụng web đầy đủ: FastAPI, React, PostgreSQL, Docker.
+364|Khung fullstack Next.js có sẵn trang quản trị và backend (Payload CMS).
+365|Danh sách API miễn phí cho mọi loại dự án.
+366|Nền tảng Postgres: cơ sở dữ liệu, đăng nhập, lưu trữ, API tức thì (Supabase).
+367|Khung API Python hiệu năng cao, dễ học, viết nhanh (FastAPI).
+368|Trình soạn thảo Neovim mở rộng được, phiên bản hiện đại của Vim.
+369|Công cụ thử API mã nguồn mở, thay thế Postman.
+370|Thử thách 30 ngày học Python từng bước.
+371|Redis: cơ sở dữ liệu trong bộ nhớ siêu nhanh cho lưu đệm và dữ liệu thời gian thực.
+372|Thư viện giao diện đồ họa gọn nhẹ cho C++.
+373|Mẫu thiết kế cho hệ thống lớn: mở rộng, tin cậy, hiệu năng.
+374|Dựng REST API giả trong 30 giây không cần viết mã.
+375|CMS headless mã nguồn mở hàng đầu bằng JavaScript (Strapi).
+376|Công cụ tìm kiếm siêu nhanh cho website và ứng dụng, có tìm kiếm lai AI.
+377|Kho khóa-giá trị phân tán tin cậy cho hệ thống quan trọng.
+378|Công cụ quản lý cơ sở dữ liệu và SQL miễn phí, dùng được mọi loại CSDL.
+379|Cơ sở dữ liệu phân tích thời gian thực cực nhanh (ClickHouse).
+380|Công cụ BI dễ dùng: ai cũng hỏi dữ liệu và làm báo cáo được (Metabase).
+381|Chia sẻ dự án GitHub hay, công cụ và tài liệu lập trình (tiếng Trung).
+382|ORM TypeScript: truy vấn dễ đọc thay cho SQL (Prisma).
+383|BO
+384|Tuyển tập sổ tay tra cứu nhanh cho các ngôn ngữ và công cụ lập trình.
+385|API giao dịch thống nhất cho hơn 100 sàn tiền số.
+386|Tài liệu miễn phí học thiết kế hệ thống và luyện phỏng vấn.
+387|Cơ sở dữ liệu phân tích nhúng hiệu năng cao (DuckDB), đọc thẳng CSV, Parquet.
+388|Làm API an toàn kiểu dữ liệu từ đầu đến cuối với TypeScript (tRPC).
+389|Cơ sở dữ liệu phân tán tương thích MySQL, mở rộng linh hoạt.
+390|Vẽ sơ đồ cơ sở dữ liệu trực tuyến miễn phí và sinh mã SQL.
+391|Công cụ thử API đa nền tảng cho REST, GraphQL, gRPC.
+392|BO
+393|Thay thế Vercel, Netlify, Heroku tự cài trên máy chủ riêng.
+394|Công cụ gửi yêu cầu HTTP trên dòng lệnh dễ dùng, đẹp.
+395|Biến cơ sở dữ liệu thành CMS và trang quản trị ngay lập tức (Directus).
+396|Tổng hợp kiến thức phỏng vấn C/C++ (tiếng Trung).
+397|Khóa học Python cho người mới từ con số không (tiếng Tây Ban Nha).
+398|Hệ thống quản lý và phân phối API LLM cho nhiều nhà cung cấp.
+399|ORM cho Node.js hỗ trợ PostgreSQL, MySQL, SQLite và nhiều CSDL khác.
+400|Danh sách phần mềm tự cài trên máy chủ riêng để thay các dịch vụ trả phí.
+401|Quản lý ảnh và video tự cài hiệu năng cao, thay thế Google Photos.
+402|Công cụ theo dõi website còn sống hay sập, tự cài, đẹp.
+403|Bài tập và câu hỏi DevOps: Linux, Docker, Kubernetes, AWS, Terraform.
+404|Hệ thống thương mại điện tử Spring Boot có trang bán hàng và quản trị (tiếng Trung).
+405|Nền tảng biểu đồ và giám sát hệ thống phổ biến nhất (Grafana).
+406|Dự án gốc của Docker để lắp ghép hệ thống container.
+407|Máy chủ quản lý mật khẩu tương thích Bitwarden, nhẹ, tự cài.
+408|Hệ thống giám sát và cơ sở dữ liệu chuỗi thời gian (Prometheus).
+409|Nền tảng tự cài thay Vercel, Heroku, Netlify để triển khai ứng dụng dễ dàng.
+410|Proxy ứng dụng tự cấu hình HTTPS, định tuyến cho container (Traefik).
+411|Dịch vụ Git tự cài gọn nhẹ, kèm quản lý mã, CI và kho gói (Gitea).
+412|Xem từng lớp trong ảnh Docker để giảm dung lượng.
+413|Chạy Windows bên trong container Docker.
+414|Chạy máy ảo macOS trong Docker.
+415|Cổng AI tự cài: một API tương thích OpenAI, Claude, Gemini cho nhiều nhà cung cấp.
+416|Tạo agent tự theo dõi và hành động thay bạn trên web.
+417|Mạng xã hội tiểu blog tự cài, kết nối toàn cầu (Mastodon).
+418|Dịch vụ Git tự cài đơn giản (Gogs).
+419|Không gian ghi chép tri thức riêng tư, tự cài, có AI cùng làm việc (SiYuan).
+420|Khóa học kỹ sư dữ liệu miễn phí 9 tuần: dựng đường ống dữ liệu chuẩn sản xuất.
+421|Thay thế ChatGPT chạy hoàn toàn ngoại tuyến trên máy tính (Jan).
+422|Theo dõi lỗi và hiệu năng ứng dụng cho lập trình viên (Sentry).
+423|Quản lý tiến trình Node.js chạy thật, có cân bằng tải (PM2).
+424|Kho tri thức cho nhóm nhanh, đẹp, cộng tác thời gian thực (Outline).
+425|Dựng trang quản trị, công cụ nội bộ, dashboard nhanh, nối hơn 25 CSDL.
+426|Hệ thống chăm sóc khách hàng đa kênh: chat, email, mạng xã hội (Chatwoot).
+427|Ứng dụng quản lý ảnh có AI nhận diện, tự cài.
+428|Quét lỗ hổng, cấu hình sai, lộ khóa trong container và mã nguồn (Trivy).
+429|Xây kho tri thức cá nhân dạng cây ghi chú (Trilium).
+430|Định nghĩa và chạy ứng dụng nhiều container bằng một tệp (Docker Compose).
+431|Nền tảng phát triển mã nguồn mở: quản lý mã, CI/CD, kho gói.
+432|Quản lý Docker và Kubernetes dễ dàng qua giao diện web (Portainer).
+433|Trang tổng hợp tin tức, RSS, thời tiết tự cài trên một màn hình.
+434|Trợ lý AI cá nhân dễ cài, chạy trên máy hoặc máy chủ.
+435|Tuyển tập sổ tay, công cụ, mẹo dòng lệnh cho quản trị hệ thống và bảo mật.
+436|Tuyển tập các danh sách tài nguyên cho người làm kiểm thử bảo mật.
+437|Danh sách khóa học khoa học máy tính có video bài giảng.
+438|Danh sách mẫu kiểm thử bảo mật ứng dụng web cho pentest và CTF.
+439|Máy chủ web nhanh, tự động cấp HTTPS (Caddy).

@@ -1,0 +1,19 @@
+{
+  "name": "kho-skill",
+  "description": "Kho skill dùng chung cho Claude: cài một lần, cập nhật khi kho có bản mới.",
+  "owner": {
+    "name": "Kho AI"
+  },
+  "plugins": [
+    {
+      "name": "mas-action-plan-deck",
+      "source": "./plugins/mas-action-plan-deck",
+      "description": "Biến một chủ đề được giao (kể cả còn mơ hồ) thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS, từ câu hỏi khai thác đến bản FINAL."
+    },
+    {
+      "name": "mas-de-xuat",
+      "source": "./plugins/mas-de-xuat",
+      "description": "Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint."
+    }
+  ]
+}

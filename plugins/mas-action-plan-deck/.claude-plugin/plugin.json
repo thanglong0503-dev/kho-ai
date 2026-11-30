@@ -1,0 +1,6 @@
+{
+  "name": "mas-action-plan-deck",
+  "description": "Biến chủ đề được giao thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS.",
+  "version": "1.0.0",
+  "author": { "name": "Phòng Digital Business" }
+}

@@ -1,0 +1,135 @@
+440|Công cụ kiểm thử xâm nhập bằng AI để tìm và vá lỗ hổng trong ứng dụng của bạn.
+441|AI kiểm thử bảo mật ứng dụng web và API: đọc mã nguồn, tìm và chứng minh lỗ hổng.
+442|Trình gỡ lỗi mã nguồn mở cho Windows, dùng phân tích ngược và phân tích mã độc.
+443|Proxy chặn và xem lưu lượng HTTPS cho kiểm thử bảo mật và lập trình.
+444|Theo dõi lưu lượng mạng trên máy một cách trực quan, dễ hiểu.
+445|Công cụ tất cả trong một để phân tích bảo mật và thông tin của một website.
+446|Bộ sổ tay bảo mật ngắn gọn của OWASP cho từng chủ đề phát triển ứng dụng.
+447|Mã nguồn chính thức của máy chủ web NGINX.
+448|Máy quét lỗ hổng nhanh, tùy biến bằng mẫu do cộng đồng bảo mật đóng góp.
+449|Hướng dẫn từng bước bảo mật một máy chủ Linux.
+450|Tệp hosts tổng hợp để chặn quảng cáo và trang độc hại trên toàn máy.
+451|Quét kho mã tìm mật khẩu, khóa API bị lộ.
+452|Nền tảng quản lý bí mật, chứng chỉ và quyền truy cập mã nguồn mở.
+453|Tự dựng VPN cá nhân trên mây một cách an toàn.
+454|Hàng nghìn tài nguyên học an ninh mạng, kiểm thử xâm nhập, điều tra số.
+455|Phần mềm quản lý mật khẩu ngoại tuyến đa nền tảng (KeePassXC).
+456|Kịch bản cài nhanh hàng trăm dịch vụ trên Proxmox.
+457|Tìm, xác minh và phân tích thông tin đăng nhập bị lộ.
+458|Cổng đăng nhập một lần và xác thực nhiều lớp cho ứng dụng web tự cài.
+459|Dựng máy chủ VPN IPsec riêng trong vài phút.
+460|Tạo cấu hình NGINX chuẩn bằng giao diện web.
+461|Thư viện hợp đồng thông minh an toàn cho blockchain.
+462|Hệ thống xác thực và đăng nhập một lần tự cài (authentik).
+463|Hệ thống kiểm thử xâm nhập tự động bằng AI, tự cài, dùng mô hình nào cũng được.
+464|Bộ công cụ phân tích ngược chạy trên dòng lệnh.
+465|Chặn bot thu thập dữ liệu của AI vào website của bạn.
+466|Quản lý tệp bí mật mã hóa gọn và linh hoạt.
+467|Thu nhỏ ảnh container đến 30 lần mà không đổi gì.
+468|Tường lửa ứng dụng web tự cài để bảo vệ website.
+469|Danh sách kiểm tra bảo mật API khi thiết kế, kiểm thử và phát hành.
+470|BO
+471|Khung quản lý cấu hình zsh cho dòng lệnh đẹp và tiện.
+472|Làm ứng dụng di động, web, máy tính đẹp và nhanh bằng Flutter.
+473|Làm chủ dòng lệnh trong một trang.
+474|BO
+475|Bộ tiện ích của Microsoft giúp Windows mạnh và tiện hơn.
+476|Bảng trắng vẽ sơ đồ kiểu vẽ tay, cộng tác trực tuyến (Excalidraw).
+477|Phần mềm điều khiển máy tính từ xa tự cài, thay thế TeamViewer.
+478|Node.js: môi trường chạy JavaScript ngoài trình duyệt.
+479|BO
+480|Windows Terminal: cửa sổ dòng lệnh mới của Windows.
+481|Tạo USB cài đặt nhiều hệ điều hành, chỉ cần chép tệp ISO vào.
+482|Không gian làm việc AI cộng tác thay thế Notion, tự cài được.
+483|Dọn dẹp máy Mac và PC cho nhẹ và nhanh.
+484|Cửa sổ dòng lệnh đa nền tảng chạy bằng GPU, rất nhanh.
+485|Trình soạn Markdown đơn giản, đẹp.
+486|Sổ tay lệnh dòng lệnh ngắn gọn do cộng đồng viết.
+487|Biến website bất kỳ thành ứng dụng máy tính nhẹ bằng một lệnh.
+488|Kịch bản PowerShell gỡ ứng dụng cài sẵn và tắt theo dõi trên Windows 11.
+489|Skill bắt agent lập trình đưa câu trả lời lên đầu, dễ đọc.
+490|Tạo chứng chỉ HTTPS tin cậy cho máy phát triển chỉ bằng một lệnh.
+491|Trình quản lý tải xuống đầy đủ tính năng.
+492|Ứng dụng ghi chú riêng tư, có đồng bộ, đủ mọi nền tảng (Joplin).
+493|PowerShell chạy trên mọi hệ điều hành.
+494|Trình sửa mã hex cho người phân tích ngược và lập trình viên.
+495|Ứng dụng ChatGPT cho máy tính.
+496|BO
+497|Quản lý nhiều phiên bản Node.js trên Windows.
+498|Trình quản lý tệp hiện đại cho Windows.
+499|Nền tảng quản lý tri thức riêng tư, ghi chép dạng dàn ý (Logseq).
+500|BO
+501|Trình quản lý tệp trong dòng lệnh siêu nhanh viết bằng Rust.
+502|BO
+503|Bản mã nguồn mở của NotebookLM: hỏi đáp và tạo podcast từ tài liệu của bạn.
+504|Bộ công cụ trực tuyến tiện lợi cho lập trình viên: mã hóa, chuyển đổi, sinh dữ liệu.
+505|Học lập trình bằng cách tự làm lại các công nghệ quen thuộc từ đầu.
+506|Mục lục của các danh sách "awesome": tài nguyên chọn lọc cho mọi chủ đề.
+507|Sách lập trình miễn phí bằng nhiều ngôn ngữ, có cả tiếng Việt.
+508|Học thiết kế hệ thống lớn và luyện phỏng vấn, có thẻ ghi nhớ Anki.
+509|Lộ trình học tương tác cho mọi vị trí lập trình viên.
+510|Kế hoạch tự học khoa học máy tính trọn vẹn để thành kỹ sư phần mềm.
+511|Danh sách công cụ Python: muốn làm X thì dùng thư viện nào.
+512|Mọi thuật toán viết bằng Python.
+513|Lộ trình tự học khoa học máy tính miễn phí.
+514|Thuật toán và cấu trúc dữ liệu bằng JavaScript, có giải thích.
+515|Danh sách thư viện và công cụ Go chọn lọc.
+516|Kiến thức nền phỏng vấn kỹ thuật: LeetCode, hệ điều hành, mạng, thiết kế hệ thống (tiếng Trung).
+517|Danh sách dịch vụ có gói miễn phí cho lập trình viên và DevOps.
+518|Tuyển tập tệp DESIGN.md phân tích hệ thiết kế của các thương hiệu, thả vào dự án cho agent dùng.
+519|Bài viết ngắn nâng kỹ năng lập trình.
+520|Phần mềm macOS chất lượng, sắp xếp theo nhóm.
+521|Các mẫu thiết kế phần mềm viết bằng Java.
+522|Dự án mã nguồn mở thân thiện cho người mới đóng góp.
+523|Danh sách thư viện C và C++ chọn lọc.
+524|Danh sách khóa học đại học hay về khoa học máy tính.
+525|Gói và tài nguyên Node.js chọn lọc.
+526|Mọi thứ cần biết để vượt qua phỏng vấn lập trình.
+527|Lộ trình luyện 200 bài LeetCode kinh điển, có hình minh họa (tiếng Trung).
+528|Thư viện, công cụ, bài hướng dẫn Flutter hay nhất.
+529|Các tính năng hay của Git và GitHub.
+530|Lời giải LeetCode kèm giải thích (tiếng Trung).
+531|Danh sách công ty tuyển dụng không bắt viết mã trên bảng trắng.
+532|Danh sách ứng dụng macOS mã nguồn mở.
+533|Danh sách việc làm từ xa và tài nguyên chọn lọc.
+534|Học thiết kế hệ thống quy mô lớn và chuẩn bị phỏng vấn.
+535|Tài liệu luyện phỏng vấn lập trình viên front-end.
+536|BO
+537|Hướng dẫn học và phỏng vấn Java (tiếng Trung).
+538|Câu hỏi phỏng vấn LeetCode theo từng công ty.
+539|Tài nguyên chọn lọc cho giám đốc công nghệ (CTO).
+540|Thư viện 3D JavaScript phổ biến nhất (three.js).
+541|D3: biến dữ liệu thành biểu đồ tương tác bằng SVG, Canvas.
+542|Thư viện biểu đồ tương tác mạnh cho trình duyệt (ECharts).
+543|Bộ máy đồ họa 2D nhanh cho web (PixiJS).
+544|Làm ứng dụng dữ liệu và dashboard bằng Python chỉ trong vài dòng (Streamlit).
+545|Vẽ sơ đồ kiến trúc hệ thống đám mây bằng mã Python.
+546|Khóa học khoa học dữ liệu 10 tuần, 20 bài của Microsoft.
+547|Dùng three.js theo kiểu React.
+548|Tài nguyên học và làm khoa học dữ liệu cho bài toán thật.
+549|Engine làm game 2D, 3D không cần lập trình, cho mọi người.
+550|Làm ứng dụng web chỉ bằng Python (Reflex).
+551|Engine game và đồ họa 3D trên web mạnh mẽ (Babylon.js).
+552|Khung làm game Java cho máy tính, Android, web, iOS.
+553|Công cụ BI mã nguồn mở cho mọi người, thay thế Tableau.
+554|Khóa học ngắn về đồ họa máy tính: tự viết bộ dựng hình.
+555|Bảng xếp hạng thư viện máy học Python, cập nhật hằng tuần.
+556|Notebook Python phản ứng, chạy lại được, truy vấn SQL, xuất ứng dụng (marimo).
+557|Vẽ biểu đồ bằng Python (matplotlib).
+558|Mã nguồn chính thức của Blender, phần mềm 3D miễn phí.
+559|Dựng lại vật thể trong ảnh thành mô hình 3D bằng mã three.js.
+560|Thành phần trực quan hóa dữ liệu cho React của Airbnb.
+561|Hướng dẫn từng bước làm shader cho game 3D.
+562|Biến thuật toán dữ liệu và AI thành ứng dụng web chuẩn sản xuất.
+563|Thư viện biểu đồ JavaScript đằng sau Plotly và Dash.
+564|Khung web làm trải nghiệm thực tế ảo.
+565|BO
+566|Thư viện JavaScript bản đồ và quả địa cầu 3D đẳng cấp thế giới.
+567|Tài nguyên lập trình sáng tạo: nghệ thuật sinh tạo, trực quan hóa, tương tác.
+568|Tạo mô hình 3D độ phân giải cao bằng AI của Tencent.
+569|Biểu đồ tương tác JavaScript dựa trên SVG.
+570|Khung làm game đa nền tảng (MonoGame).
+571|Tạo vật thể 3D đa dạng từ ảnh hoặc chữ bằng AI của Microsoft.
+572|Thư viện xử lý dữ liệu 3D hiện đại.
+573|Vẽ sơ đồ từ mô tả bằng chữ (PlantUML).
+574|Bản đồ tương tác tùy biến trên trình duyệt (Mapbox GL).

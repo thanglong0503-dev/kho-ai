@@ -1,0 +1,150 @@
+140|Chạy mô hình AI ngay trên máy tính của bạn chỉ với một lệnh: Qwen, Gemma, DeepSeek, Kimi và nhiều mô hình khác.
+141|AutoGPT: nền tảng dựng và chạy AI agent tự động làm việc liên tục.
+142|Thư viện chuẩn để dùng và huấn luyện các mô hình AI hiện đại về chữ, ảnh, âm thanh.
+143|Nhóm AI agent mô phỏng một công ty nghiên cứu đầu tư: phân tích, tranh luận và ra quyết định giao dịch.
+144|Tự viết một mô hình kiểu ChatGPT bằng PyTorch từ đầu, từng bước một. Rất hợp để hiểu LLM.
+145|Bộ máy chạy và phục vụ LLM tốc độ cao, tiết kiệm bộ nhớ GPU.
+146|Nền tảng phát triển phần mềm bằng AI agent: tự viết mã, chạy lệnh, sửa lỗi.
+147|Khóa học LLM có lộ trình và notebook Colab chạy thử, từ cơ bản đến nâng cao.
+148|Huấn luyện tinh chỉnh LLM nhanh gấp nhiều lần, tốn ít bộ nhớ, có giao diện chạy trên máy.
+149|Tinh chỉnh hơn 100 mô hình ngôn ngữ và thị giác bằng một khung chung, có giao diện web.
+150|Hệ thống phân tích cổ phiếu bằng LLM: dữ liệu giá, tin tức, bảng quyết định và gửi báo cáo tự động.
+151|Khung đa agent mô phỏng cả công ty phần mềm: mỗi agent đóng một vai.
+152|Đóng gói và chạy mô hình AI chỉ bằng một tệp duy nhất, không cần cài đặt.
+153|Mô hình tạo giọng nói nhiều ngôn ngữ của Alibaba, có nhân bản giọng.
+154|Thư viện tinh chỉnh mô hình tiết kiệm tài nguyên (LoRA và các kỹ thuật tương tự).
+155|Công cụ tạo bộ dữ liệu để tinh chỉnh LLM, làm RAG và đánh giá.
+156|Công cụ tinh chỉnh LLM bằng tệp cấu hình, hỗ trợ nhiều mô hình và kỹ thuật.
+157|Khung ít mã để dựng mô hình AI và LLM tùy chỉnh.
+158|Trợ lý nghiên cứu sâu chạy trên máy, dùng được mô hình cục bộ lẫn trên mây.
+159|Tinh chỉnh, đánh giá và triển khai mô hình mở như Qwen, Gemma một cách dễ dàng.
+160|Tinh chỉnh nhanh mô hình tạo ảnh bằng kỹ thuật LoRA.
+161|Môi trường chạy agent tự cài, có bước con người phê duyệt và lưu vết từng lần chạy.
+162|Nền tảng AI giọng nói mã nguồn mở, tự cài, thay thế Vapi và Retell cho tổng đài.
+163|AI y tế chạy trên máy: nhận diện thực thể lâm sàng và ẩn thông tin bệnh nhân.
+164|Ứng dụng tự cài giúp tìm việc và viết CV, thư xin việc theo từng tin tuyển dụng.
+165|Agent cá nhân mã nguồn mở chạy hoàn toàn trên máy tính của bạn.
+166|Dựng, đánh giá và tối ưu hệ thống AI: đánh giá, RAG, agent, tinh chỉnh, dữ liệu tổng hợp.
+167|Giao diện không cần viết mã để tinh chỉnh LLM, của H2O.
+168|BO
+169|Sách điện tử về mô hình ngôn ngữ lớn của nhóm tác giả Trung Quốc (tiếng Trung).
+170|Máy chủ chạy LLM trên máy Mac chip Apple, tương thích API OpenAI và Anthropic.
+171|Khung lập trình đa agent dùng LLM, gọn và dễ hiểu.
+172|Bộ câu hỏi và đáp án phỏng vấn kỹ sư AI.
+173|Biến kho mã thành trang tài liệu kiểu wiki bằng AI, bản mã nguồn mở của DeepWiki.
+174|Sổ ghi chép AI cá nhân: gom tệp, trang web và tạo ghi chú từ chúng, chạy trên máy.
+175|Giao diện web phổ biến nhất để tạo ảnh bằng Stable Diffusion trên máy.
+176|Giao diện tạo ảnh và video AI dạng nút kéo thả, mạnh và linh hoạt nhất hiện nay.
+177|Thay thế ElevenLabs chạy hoàn toàn trên máy: nhân bản giọng, thiết kế giọng, lồng tiếng.
+178|Hệ thống sản xuất video bằng agent: nhiều quy trình dựng, hàng trăm công cụ.
+179|Chỉ cần 1 phút giọng nói là huấn luyện được mô hình đọc văn bản giống giọng đó.
+180|Chạy Whisper (nhận dạng giọng nói của OpenAI) bằng C/C++ nhanh, nhẹ, trên máy.
+181|Bộ công cụ chuyển văn bản thành giọng nói bằng học sâu, nhiều ngôn ngữ.
+182|Mô hình đọc văn bản nhiều ngôn ngữ, thiết kế giọng và nhân bản giọng tự nhiên.
+183|Mô hình tạo giọng nói cho hội thoại hằng ngày, tự nhiên, có ngắt nghỉ.
+184|Nhân bản giọng nói tức thì, của MIT và MyShell.
+185|Nhân bản giọng trong 5 giây để đọc câu bất kỳ theo thời gian thực.
+186|Thư viện mô hình khuếch tán tạo ảnh, video, âm thanh của Hugging Face.
+187|Công cụ sáng tạo ảnh và video bằng AI cho người làm chuyên nghiệp, giao diện đẹp.
+188|Whisper nhanh gấp nhiều lần nhờ CTranslate2, chép lời từ âm thanh rất nhanh.
+189|Chép lời có mốc thời gian từng chữ và tách người nói, dựa trên Whisper.
+190|Hệ thống đọc văn bản chất lượng cao, điều khiển được, nhân bản giọng không cần huấn luyện.
+191|Bộ phong cách phim viết bằng mã cho Claude Code: 99 kiểu dựng sẵn, tự thêm được.
+192|Dịch video sang ngôn ngữ khác, lồng tiếng và gắn phụ đề tự động.
+193|Mô hình đọc văn bản tạo hội thoại nhiều người cực kỳ chân thật.
+194|Trợ lý cá nhân mã nguồn mở, chạy trên máy chủ của bạn.
+195|Nhận dạng và tổng hợp giọng nói chạy ngoại tuyến trên mọi thiết bị, kể cả điện thoại.
+196|BO
+197|Bộ công cụ nhận dạng giọng nói kinh điển cho nghiên cứu.
+198|Nhận dạng giọng nói ngoại tuyến cho Android, iOS, Raspberry Pi và máy chủ.
+199|Mã mẫu học sâu chuẩn của NVIDIA, dễ huấn luyện và triển khai.
+200|Cách dễ nhất chạy Stable Diffusion trên máy Mac chip Apple.
+201|Giao diện web cho người làm nội dung: đọc văn bản, nhân bản giọng, dịch và lồng tiếng.
+202|Bộ công cụ của Intel tối ưu và chạy mô hình AI nhanh trên CPU, GPU Intel.
+203|Tổng hợp video bài giảng về học sâu, học tăng cường, thị giác máy tính, NLP.
+204|Bộ công cụ giọng nói dễ dùng: nhận dạng, đọc văn bản, có thêm dấu câu tự động.
+205|Dùng giọng đọc neural của Microsoft Edge miễn phí từ Python hoặc dòng lệnh, xuất MP3 và phụ đề.
+206|Bộ công cụ xử lý giọng nói trên PyTorch: nhận dạng, tách người nói, khử nhiễu.
+207|Tổng hợp tài liệu vẽ tranh AI: nền tảng, hướng dẫn, tham số, cách cài (tiếng Trung).
+208|Chép lời giọng nói theo thời gian thực trên máy, có tách người nói và dịch.
+209|Tạo và chỉnh ảnh bằng AI ngay trong phần mềm vẽ Krita.
+210|AI biến tài liệu hoặc chủ đề thành tệp PowerPoint thật, có hình khối và hiệu ứng gốc.
+211|Làm slide thuyết trình bằng Markdown cho lập trình viên, đẹp và tương tác.
+212|Công cụ chuyển đổi định dạng văn bản đa năng: Word, Markdown, PDF, HTML và nhiều loại khác.
+213|Tạo ảnh đẹp từ đoạn mã nguồn để chia sẻ.
+214|Bộ Office dành cho AI agent: đọc, sửa, tự động hóa Word, Excel, PowerPoint.
+215|Tạo slide đẹp trên web bằng kỹ năng làm giao diện của agent lập trình.
+216|Bộ SDK văn phòng để tự dựng ứng dụng bảng tính, văn bản, trình chiếu có AI.
+217|Agent làm lại video viral: đổi khuôn mặt, lời thoại, thương hiệu theo cả quy trình.
+218|Skill cho agent tạo slide HTML đẹp kiểu tạp chí, kiểu Thụy Sĩ, có ảnh.
+219|Bộ máy làm video ngắn tự động hoàn toàn bằng AI.
+220|Trình dựng video mã nguồn mở thay thế CapCut.
+221|Biến dự án bạn vừa làm thành video giới thiệu ngắn để chia sẻ.
+222|Làm video hoạt họa minh họa ý tưởng bằng mã TypeScript.
+223|Làm ảnh chân dung chuyển động, biểu cảm theo video mẫu.
+224|Trình dựng video phi tuyến viết bằng Rust từ đầu.
+225|Mô hình tạo video mã nguồn mở chất lượng cao của Alibaba (Wan).
+226|Biến video mẫu thành đồ họa chuyển động sửa được, thay thế Claude Motion và CapCut.
+227|Bộ công cụ người ảo (avatar) tạo video ngoại tuyến, mã nguồn mở.
+228|Dựng và chỉnh video bằng Python: cắt, ghép, chèn chữ, hiệu ứng.
+229|Nền tảng agent sản xuất phim, video bằng AI theo quy trình chuyên nghiệp.
+230|Dịch và lồng tiếng video cho hơn 120 ngôn ngữ.
+231|Mô hình tạo video từ chữ và ảnh (CogVideoX).
+232|Agent tạo video trọn gói: đạo diễn, biên kịch, sản xuất và dựng.
+233|Mô hình tạo video lớn mã nguồn mở của Tencent.
+234|Làm slide thuyết trình bằng Markdown, xuất PDF, PPTX, HTML.
+235|Tạo bài thuyết trình bằng AI, mã nguồn mở, thay thế Gamma, Canva, có API.
+236|Trình chiếu slide ngay trong cửa sổ dòng lệnh.
+237|Làm slide thuyết trình bằng MDX và React.
+238|Skill cho agent tạo bài trình chiếu sửa được trên trình duyệt, nhiều chủ đề, xuất PPTX.
+239|Thư viện React để làm slide thuyết trình bằng JSX.
+240|Cắt video dài thành các clip dọc 9:16 dễ lan truyền bằng AI, tự tìm khoảnh khắc hay.
+241|Mô hình tạo ảnh và video hiệu quả của NVIDIA.
+242|Ứng dụng trình chiếu trực tuyến mô phỏng gần đủ tính năng PowerPoint.
+243|Skill biến kịch bản thành video hoạt hình người que cho kênh không lộ mặt.
+244|Trình chiếu slide Markdown trong cửa sổ dòng lệnh.
+245|Công cụ của Microsoft chuyển Word, Excel, PowerPoint, PDF sang Markdown cho AI đọc.
+246|Sách lập trình miễn phí bằng tiếng Trung.
+247|Ứng dụng xử lý PDF số 1 trên GitHub: gộp, tách, nén, ký, OCR, tự cài được.
+248|Biến PDF và tài liệu Office phức tạp thành Markdown hoặc JSON sạch cho AI.
+249|Bộ máy nhận dạng chữ (OCR) mã nguồn mở kinh điển, hỗ trợ tiếng Việt.
+250|Chuẩn bị tài liệu cho AI: đọc PDF, Word, bảng biểu thành dữ liệu có cấu trúc.
+251|Phần mềm OCR miễn phí, chạy ngoại tuyến: chụp màn hình, ảnh hàng loạt, PDF.
+252|Hệ thống số hóa giấy tờ: quét, đánh chỉ mục, lưu trữ và tìm kiếm tài liệu.
+253|Phần mềm chụp và quay màn hình miễn phí rất mạnh cho Windows.
+254|Chuyển PDF sang Markdown và JSON nhanh, chính xác.
+255|BO
+256|OCR viết bằng JavaScript, chạy trong trình duyệt, hơn 100 ngôn ngữ.
+257|Dịch bài báo khoa học PDF mà giữ nguyên bố cục, công thức.
+258|Thêm lớp chữ OCR vào PDF scan để tìm kiếm và chép được.
+259|Ứng dụng đọc sách điện tử PDF, EPUB cho máy đọc sách và điện thoại.
+260|OCR dùng ngay, hơn 80 ngôn ngữ.
+261|Mẫu CV LaTeX đẹp và chuyên nghiệp.
+262|Ứng dụng quản lý và đọc sách điện tử, đồng bộ nhiều thiết bị.
+263|BO
+264|Ứng dụng đọc sách điện tử hiện đại, nhiều tính năng, đủ mọi nền tảng.
+265|Trình đọc và sửa PDF mã nguồn mở viết bằng Rust.
+266|OCR, phân tích bố cục, thứ tự đọc và nhận dạng bảng cho hơn 90 ngôn ngữ.
+267|Thư viện Rust kiểm tra, phân loại PDF và trích chữ, tự nhận biết trang scan.
+268|Thay thế DocuSign mã nguồn mở: tạo, điền và ký tài liệu số.
+269|Trình đọc PDF siêu nhẹ cho Windows.
+270|Tạo tệp PDF bằng React.
+271|Chụp ảnh công thức toán và chuyển thành mã LaTeX.
+272|Bộ công cụ PDF đặt quyền riêng tư lên đầu, xử lý ngay trong trình duyệt.
+273|Tạo nhiều mẫu CV đẹp nhanh chóng.
+274|Markdown mở rộng: viết một lần ra bài báo, slide, website, sách.
+275|Thay thế DocuSign mã nguồn mở để ký tài liệu.
+276|Ứng dụng Android chỉnh sửa ảnh nâng cao với hàng chục tính năng.
+277|Chuyển tài liệu thành dữ liệu có cấu trúc để đưa vào LLM.
+278|Ghi chép viết tay và chú thích PDF.
+279|Ứng dụng từ điển và dịch cho macOS, có OCR ngoại tuyến.
+280|Thử thách 100 ngày học lập trình máy học.
+281|Hướng dẫn và ví dụ TensorFlow cho người mới.
+282|Thử thách 100 ngày học máy học, bản tiếng Trung.
+283|Thực hành tốt nhất để làm hệ thống gợi ý.
+284|Giáo trình học sâu của thầy Lý Hoành Nghị (tiếng Trung).
+285|Tuyển tập notebook hướng dẫn các mô hình thị giác máy tính mới nhất.
+286|Bài học học tăng cường đơn giản (tiếng Trung).
+287|Hướng dẫn TensorFlow kèm video YouTube.
+288|Thư viện gradient boosting nhanh của Yandex cho phân loại, hồi quy, xếp hạng.
+289|Học dựng mạng nơ-ron bằng PyTorch nhanh và dễ (tiếng Trung).

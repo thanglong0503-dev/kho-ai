@@ -1,0 +1,140 @@
+0|Cho AI agent phân tích ngược mọi thứ, từ hành vi ứng dụng đến tệp nhị phân, khi không có mã nguồn.
+1|Hệ thống tối ưu cho agent lập trình: hàng trăm skill, agent, lệnh và quy tắc bảo mật cho Claude Code, Codex, Cursor.
+2|Bộ khung chạy AI agent mã nguồn mở của DeepSeek, mọi tính năng đều là plugin.
+3|Trợ lý AI tự học theo thời gian, nhớ thói quen của bạn và tự tạo thêm kỹ năng mới.
+4|Thu thập và tìm kiếm dữ liệu web cho AI agent, biến trang web thành dữ liệu sạch dễ dùng.
+5|Nền tảng tự động hóa quy trình kéo thả có AI, kết nối hàng trăm ứng dụng, tự cài lên máy chủ riêng được.
+6|Skill khiến agent lập trình làm việc như một senior "lười": viết ít mã nhất có thể.
+7|Nền tảng dựng ứng dụng AI kéo thả: workflow, RAG, agent, quản lý mô hình trong một chỗ.
+8|Giao diện trò chuyện AI giống ChatGPT, chạy trên máy riêng, dùng được với Ollama và API OpenAI.
+9|BO
+10|Ứng dụng máy tính quản lý chung Claude Code, Codex, OpenCode: đổi nhà cung cấp, cấu hình, MCP trong một chỗ.
+11|Biến mã nguồn, tài liệu, sơ đồ dữ liệu thành đồ thị tri thức để hỏi đáp và tra cứu nhanh.
+12|Thư viện nổi tiếng nhất để dựng ứng dụng và agent dùng mô hình ngôn ngữ lớn.
+13|Chạy cả đội bot lập trình song song bằng chính tài khoản Claude Code, Codex của bạn.
+14|Skill giúp agent làm giao diện có gu: định hướng thẩm mỹ, ảnh tham khảo và tự kiểm tra trên trình duyệt.
+15|Cho AI tự điều khiển trình duyệt: bấm, gõ, đọc trang để làm việc thay bạn trên web.
+16|Bộ nhớ lâu dài cho Claude Code: ghi lại việc đã làm và nạp lại ngữ cảnh ở phiên sau.
+17|Ứng dụng quản lý nhiều AI agent làm việc như một đội trong công ty.
+18|Cho AI agent đọc và tìm nội dung trên Twitter, Reddit, YouTube, GitHub và nhiều mạng xã hội khác.
+19|Agent AI Gemini chạy ngay trong cửa sổ dòng lệnh, mã nguồn mở của Google.
+20|Khung thu thập dữ liệu web mạnh, từ một trang lẻ đến cả website, tự thích nghi khi trang đổi giao diện.
+21|Biến sóng WiFi thông thường thành cảm biến nhận biết người, chuyển động và nhịp thở theo thời gian thực.
+22|Biến ý tưởng, kế hoạch hay mã nguồn thành sơ đồ tương tác hoặc trang trả lời một trang.
+23|Danh sách tổng hợp các máy chủ MCP để nối AI với công cụ và dữ liệu bên ngoài.
+24|Công cụ RAG mã nguồn mở: đọc hiểu tài liệu phức tạp để AI trả lời có trích nguồn.
+25|Dựng và sửa video bằng AI với Claude Code: video viết bằng HTML rồi xuất MP4.
+26|Bảng theo dõi tin tức và tình hình thế giới theo thời gian thực, có AI tóm tắt.
+27|Cổng AI miễn phí: một địa chỉ API dùng được hàng trăm nhà cung cấp và mô hình.
+28|BO
+29|Thu thập dữ liệu web thân thiện với AI, xuất Markdown sạch để đưa vào mô hình.
+30|Không gian làm việc AI cho nhóm: trò chuyện, agent, plugin, nhiều mô hình.
+31|SuperAgent mã nguồn mở của ByteDance: tự nghiên cứu, viết mã và tạo nội dung cho việc dài hơi.
+32|Điều phối bầy agent cho Claude Code: chạy nhiều agent phối hợp cùng lúc.
+33|Giám sát máy chủ và ứng dụng theo thời gian thực, cài nhanh, biểu đồ đẹp.
+34|Khóa học 18 bài của Microsoft để bắt đầu dựng AI agent.
+35|Skill thiết kế giao diện cho agent: phong cách, bảng màu, phông chữ và quy tắc UX cho nhiều nền tảng.
+36|Skill bắt AI trả lời cực ngắn, tiết kiệm token khi lập trình.
+37|Bộ skill kỹ sư chuẩn sản xuất cho agent lập trình: đặc tả, kế hoạch, test, review, phát hành.
+38|Biến mã nguồn thành đồ thị tri thức tương tác để hiểu nhanh một dự án lạ.
+39|Công cụ dòng lệnh rút gọn đầu ra của các lệnh phát triển, giảm 60–90% token cho AI.
+40|Agent tìm việc: quét tin tuyển dụng, chấm điểm theo CV, soạn hồ sơ ứng tuyển.
+41|Điều khiển Claude Code, Codex từ máy tính khác hoặc điện thoại.
+42|Tự dựng một agent kiểu Claude Code từ con số không để hiểu cách nó hoạt động.
+43|Skill vẽ sơ đồ đẹp kiểu tạp chí cho agent lập trình, hơn 50 loại sơ đồ.
+44|Skill xóa dấu hiệu "văn AI" khỏi bài viết để đọc tự nhiên hơn.
+45|Agent lập trình chạy được với các mô hình mở như Kimi, GLM.
+46|BO
+47|Bộ skill cho nhà thiết kế và kỹ sư giao diện.
+48|Biến các công cụ lập trình AI dạng dòng lệnh thành API tương thích OpenAI, Gemini, Claude.
+49|Danh sách tài nguyên chọn lọc cho Claude Code: skill, hook, lệnh, plugin, công cụ.
+50|Skill nghiên cứu học thuật cho Claude Code: tìm tài liệu, viết, phản biện, sửa bài.
+51|Skill dạy agent dùng Obsidian và các định dạng mở như Markdown, JSON Canvas.
+52|Agent lập trình viết bằng Rust, chạy trên dòng lệnh, web và máy tính, dùng mô hình nào cũng được.
+53|Nền tảng thương mại điện tử mã nguồn mở rất linh hoạt cho lập trình viên và agent.
+54|BO
+55|Bản đồ mã nguồn chạy trên máy cho công cụ AI: giúp agent hiểu dự án mà tốn ít token.
+56|Agent lập trình chạy trong dòng lệnh của đội Qwen (Alibaba).
+57|Lập kế hoạch bằng tệp Markdown cho agent: không mất tiến độ khi phiên bị gián đoạn.
+58|Nền tảng lập trình bằng agent tất cả trong một, dùng được nhiều mô hình.
+59|Nền tảng không cần viết mã để dựng hệ thống quản lý doanh nghiệp, có AI hỗ trợ.
+60|Bộ khung agent lập trình hiệu năng cao viết bằng Rust, cho nhiều agent chạy song song.
+61|Điều phối nhiều agent lập trình chạy song song, thay thế mã nguồn mở cho Codex App.
+62|BO
+63|Lên kế hoạch, chạy và giám sát cả đội agent từ việc cần làm đến khi gộp mã.
+64|MCP tìm kiếm mã cho Claude Code: biến cả kho mã thành ngữ cảnh cho agent.
+65|Trình dựng video chạy trên máy cho agent: 42 công cụ FFmpeg kèm máy chủ MCP.
+66|Theo dõi lượng token và chi phí AI khi lập trình trên nhiều công cụ, chạy trên máy.
+67|Mẫu và công cụ để thiết kế vòng lặp làm việc tự động với agent lập trình.
+68|Xưởng phần mềm mã nguồn mở: mô tả một lần, agent làm ra sản phẩm.
+69|Cấu hình sẵn các agent lập trình bạn đang dùng (Claude Code, Cursor, Codex) theo chuẩn tốt.
+70|Một tệp CLAUDE.md giúp Claude viết mã cẩn thận hơn, rút từ nhận xét của Andrej Karpathy.
+71|Kho skill chính thức của Anthropic: mẫu skill, tài liệu đặc tả và các skill Word, PDF, Excel.
+72|Thư viện prompt cộng đồng lớn nhất (trước là Awesome ChatGPT Prompts), miễn phí.
+73|Khóa học 21 bài của Microsoft để bắt đầu làm ứng dụng AI tạo sinh.
+74|Bộ từ vựng thiết kế cho agent lập trình: chỉnh độ trau chuốt, phê bình và kiểm tra giao diện.
+75|Không gian thiết kế cộng tác với AI: tạo nguyên mẫu, website, chuyển động, chạy trên máy.
+76|Skill nghiên cứu một chủ đề trong 30 ngày qua trên Reddit, X, YouTube rồi tổng hợp lại.
+77|Skill chống thiết kế "nhạt kiểu AI" cho Claude Code, Cursor, Codex.
+78|Thư viện skill khoa học: biến agent thành nhà nghiên cứu với công cụ sinh học, hóa học, dữ liệu.
+79|Công cụ review mã của Alibaba kết hợp kiểm tra cố định và AI.
+80|Tuyển tập hơn 5.400 skill cho OpenClaw, đã lọc và chia theo nhóm.
+81|BO
+82|BO
+83|Kho lớn plugin, agent, skill và lệnh cho Claude Code và nhiều công cụ AI khác.
+84|Công cụ tối ưu prompt: viết lại câu lệnh để AI trả lời tốt hơn.
+85|Kho hướng dẫn, agent và skill cộng đồng cho GitHub Copilot.
+86|Biến Claude Code thành studio làm game với 49 agent và 75 skill quy trình.
+87|Skill "chưng cất" cách nghĩ của một người: mô hình tư duy, cách ra quyết định, cách diễn đạt.
+88|Biến sách kỹ thuật dạng PDF thành skill cho Claude Code để học và tra cứu.
+89|Nền tảng kỹ thuật AI mã nguồn mở: theo dõi agent, đánh giá, quản lý prompt.
+90|Tuyển tập hơn 1.000 skill cho agent từ các đội phát triển chính thức và cộng đồng.
+91|Hơn 800 skill an ninh mạng có cấu trúc cho AI agent, theo các khung MITRE, NIST.
+92|Thư viện prompt và mẫu tạo ảnh bằng GPT Image, hơn 500 ví dụ.
+93|Kho mẫu và công cụ cài agent, lệnh, skill, hook, MCP cho Claude Code.
+94|Bộ nhớ dài hạn cho AI agent dựa trên đồ thị tri thức.
+95|Skill SEO cho Claude Code: SEO kỹ thuật, schema, nội dung, tối ưu cho tìm kiếm AI.
+96|Công cụ dòng lệnh dùng các API Google Workspace: Drive, Gmail, Sheets, Calendar.
+97|Skill thiết kế: gõ một câu là có trang web, nguyên mẫu app, ảnh quảng bá, PPTX, infographic.
+98|Hơn 400 skill và plugin cho Claude Code, chia theo nghề.
+99|Nền tảng quản lý vòng đời mô hình máy học và agent: theo dõi thí nghiệm, đánh giá, triển khai.
+100|BO
+101|Hơn 100 skill cho quản lý sản phẩm: khám phá, chiến lược, thực thi, ra mắt.
+102|Công cụ của NVIDIA quét skill AI tìm lỗ hổng, mã độc và chèn lệnh trái phép.
+103|Bộ skill viết bài, tạo ảnh bìa và đăng bài mạng xã hội bằng AI (tiếng Trung).
+104|Kiểm thử prompt, agent và RAG: so sánh mô hình, dò lỗ hổng bảo mật AI.
+105|Tạo video ngắn HD tự động từ một chủ đề hoặc từ khóa: kịch bản, hình, giọng, phụ đề.
+106|Hơn 100 ứng dụng mẫu về AI agent, skill và RAG, miễn phí.
+107|Bộ công cụ OCR mạnh và nhẹ: biến PDF, ảnh tài liệu thành dữ liệu có cấu trúc, đọc được tiếng Việt.
+108|Giáo trình tự dựng AI agent từ con số không (tiếng Trung).
+109|Cổng gọi hơn 100 API mô hình ngôn ngữ theo một định dạng chung, kèm theo dõi chi phí.
+110|Máy chủ RAG không cần lập trình, tự đồng bộ câu trả lời khi tài liệu thay đổi.
+111|Nền tảng xử lý tài liệu cho AI: đọc, chia nhỏ, đánh chỉ mục để hỏi đáp.
+112|Học cách làm ứng dụng máy học chuẩn sản xuất từ phát triển đến triển khai.
+113|Cơ sở dữ liệu vector hiệu năng cao cho tìm kiếm ngữ nghĩa quy mô lớn.
+114|Dựng agent bền vững có trạng thái bằng đồ thị, của đội LangChain.
+115|Bài hướng dẫn chuyên sâu về LLM, RAG và ứng dụng AI agent thực tế.
+116|Nền tảng dựng công cụ nội bộ, dashboard, ứng dụng doanh nghiệp nhanh, có AI.
+117|RAG đơn giản và nhanh dùng đồ thị tri thức.
+118|Đánh chỉ mục tài liệu dài kiểu mục lục để AI suy luận tìm câu trả lời, không cần vector.
+119|Biến luồng nội dung liên tục thành hệ thống tìm kiếm và theo dõi.
+120|Ứng dụng RAG và agent chạy trên máy với các mô hình Qwen, Llama, ChatGLM.
+121|Nền tảng tri thức của Tencent: biến tài liệu thô thành kho hỏi đáp RAG.
+122|Công cụ hỏi đáp dùng AI tìm kiếm web, giống Perplexity, tự cài được.
+123|"Bộ não thứ hai" AI tự cài: hỏi đáp trên web và tài liệu của bạn, hẹn việc tự động.
+124|Hệ thống RAG dựa trên đồ thị của Microsoft, trả lời tốt câu hỏi tổng quát trên kho lớn.
+125|Giáo trình tự dựng mô hình ngôn ngữ lớn từ con số không (tiếng Trung).
+126|Nền tảng AI chat cho doanh nghiệp, nối với tài liệu nội bộ, dùng mọi mô hình.
+127|Dựng đồ thị tri thức thời gian thực làm bộ nhớ cho AI agent.
+128|Thư viện Python thu thập dữ liệu web bằng AI: mô tả cần gì, AI tự lấy.
+129|Bộ máy chạy workflow và agent bền vững theo sự kiện.
+130|Hơn 1.000 bộ công cụ nối AI agent với ứng dụng thật như Gmail, Slack, GitHub.
+131|Tổng hợp kỹ thuật RAG nâng cao, mỗi kỹ thuật có notebook chạy thử.
+132|Bộ đọc PDF thành dữ liệu sạch cho AI, giữ được bảng và cấu trúc.
+133|Không gian cộng tác dựng, triển khai và theo dõi AI agent và workflow.
+134|Nền tảng hỏi đáp trên kho tri thức bằng LLM, có sẵn RAG và workflow kéo thả.
+135|Nền tảng dựng ứng dụng nội bộ, tự động hóa và AI agent cho vận hành.
+136|Hơn 280 mẫu workflow n8n miễn phí cho Gmail, Telegram, Slack, Google Sheets.
+137|Chia sẻ nguyên lý và kinh nghiệm thực chiến về mô hình ngôn ngữ lớn (tiếng Trung).
+138|Nền tảng chạy quy trình bền vững, không mất trạng thái khi máy chủ lỗi.
+139|Công cụ làm phim ngắn, truyện tranh động bằng AI: kịch bản, phân cảnh, tạo ảnh và video.
