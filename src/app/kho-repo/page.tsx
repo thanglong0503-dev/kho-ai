@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { BoLocRepo } from "@/components/BoLocRepo";
 import { CHU_DE } from "@/lib/chu-de";
 import { REPO } from "@/lib/du-lieu";
@@ -34,7 +35,9 @@ export default function TrangKhoRepo() {
           ))}
         </div>
       </section>
-      <BoLocRepo ds={REPO} />
+      <Suspense fallback={<p className="py-10 text-center text-chu-phu">Đang tải danh sách repo…</p>}>
+        <BoLocRepo ds={REPO} />
+      </Suspense>
     </>
   );
 }

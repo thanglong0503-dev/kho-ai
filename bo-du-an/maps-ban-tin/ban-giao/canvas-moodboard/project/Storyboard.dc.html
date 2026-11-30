@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Storyboard đề xuất 10 khung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 2000px; height: 1800px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 32px; background: #FBFAF7; color: #1A1A1A; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1A1A1A; padding-bottom: 16px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B85A0C;">STORYBOARD ĐỀ XUẤT · 85 GIÂY · 1080×1920</span>
+<h1 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 44px; color: #03294E;">Lãi suất Mỹ có thể tăng tiếp: tỷ giá chịu tác động gì?</h1>
+</div>
+<div style="display: flex; gap: 20px; align-items: center; font-size: 14px; color: #48535B;">
+<span>Mỗi ý 6–8 giây</span><span>·</span><span>Một số ngôi sao mỗi khung</span><span>·</span><span>Phụ đề tại đường vàng</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px;">
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="width: 360px; height: 640px; box-shadow: 0 12px 28px rgba(3,41,78,0.22);"><dc-import name="FrameLT" beat="{{f.n}}" guides="{{guides}}" hint-size="360px,640px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 4px; width: 360px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-size: 16px; font-weight: 800; color: #03294E;">{{f.title}}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #48535B;">{{f.time}}</span></div>
+<span style="font-size: 13px; line-height: 1.45; color: #2A2A2A;"><b>Chuyển động:</b> {{f.motion}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: #6E6F72;"><b style="color: #B85A0C;">Chứng minh:</b> {{f.proves}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"guides":{"editor":"boolean","default":false},"$preview":{"width":2000,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() {
+const F = [
+['01 · Mở đầu', '0:00–0:06', 'Tờ giấy trượt vào, số đếm lên 25.687, vệt highlighter quét ngang, nhãn "cao nhất" bật lên.', 'Tỷ giá trung tâm lập đỉnh (NHNN).'],
+['02 · Nguyên nhân', '0:06–0:14', 'Tiêu đề FT gõ từng chữ, highlighter tô "raise rates"; diều hâu giấy lướt qua góc.', 'Nguồn tin về chiều hướng của Fed.'],
+['03 · Giải nghĩa', '0:14–0:22', 'Mũi tên nét đứt chạy từ châu Á về Mỹ, chấm Mỹ phóng nhẹ.', 'Cơ chế dòng vốn (minh họa, không phải số liệu).'],
+['04 · Lợi suất', '0:22–0:30', 'Đường lợi suất 6 tháng vẽ dần, điểm cuối nhấp cam.', 'Thị trường trái phiếu đã phản ánh.'],
+['05 · DXY', '0:30–0:38', 'Đường DXY vẽ dần, highlighter phủ đoạn 4 tuần cuối.', 'USD mạnh nhất 6 tháng.'],
+['06 · Cầu nối Việt Nam', '0:38–0:46', 'Ba tờ giấy rơi xuống lần lượt, mũi tên cam nối từ trên xuống.', 'Chuỗi nhân quả từ Mỹ tới tỷ giá.'],
+['07 · Tác động', '0:46–0:54', 'Footage cảng container nhuộm navy, pan chậm sang phải.', 'Nhóm chịu ảnh hưởng trước.'],
+['08 · Đối trọng', '0:54–1:02', 'Tờ lịch lật trang, hai dòng sự kiện trượt vào.', 'Điều có thể đảo chiều diễn biến.'],
+['09 · Cần theo dõi', '1:02–1:12', 'Ba thẻ chỉ báo xếp chồng, số cập nhật nhảy nhẹ.', 'Người xem biết theo dõi gì, không có khuyến nghị.'],
+['10 · Mirae Asset', '1:12–1:25', 'Logo hiện ra, bốn con số đếm lên lần lượt.', 'Quy mô tập đoàn (masvn.com, Q2/2026).']
+];
+return {
+guides: this.props.guides ?? false,
+frames: F.map((x, i) => ({ n: i + 1, title: x[0], time: x[1], motion: x[2], proves: x[3] }))
+};
+}
+}
+</script>
+</body>
+</html>

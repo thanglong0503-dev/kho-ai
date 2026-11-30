@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chín bộ màu chủ đạo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1692px; height: 1560px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 28px; background: #FBFAF7; color: #1A1A1A; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1A1A1A; padding-bottom: 14px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B85A0C;">BỘ MÀU CHỦ ĐẠO · CÙNG MỘT KHUNG MỞ ĐẦU</span>
+<h1 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 40px; color: #03294E;">Chín bộ màu để tham khảo, tất cả đã có trong video thử</h1>
+</div>
+<span style="font-size: 15px; color: #48535B; max-width: 520px; text-align: right;">Đổi trong video: tab thứ hai của bảng bên, Theme (Style ở bản cũ). Thẻ số liệu luôn là "giấy" tương phản với nền.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px;">
+<sc-for list="{{pals}}" as="p" hint-placeholder-count="9">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: {{p.g}}; background-image: linear-gradient({{p.grid}} 1px, transparent 1px), linear-gradient(90deg, {{p.grid}} 1px, transparent 1px); background-size: 20px 20px; box-shadow: 0 12px 26px rgba(3,41,78,0.2);">
+<img src="{{p.logo}}" alt="Mirae Asset" style="position: absolute; left: 17px; top: 83px; width: 71px; height: 22px;">
+<span style="position: absolute; right: 36px; top: 87px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: {{p.s}}; opacity: 0.55;">MAPS - Kinh Doanh Số</span>
+<span style="position: absolute; left: 17px; top: 114px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: {{p.soft}};">BẢN TIN THỊ TRƯỜNG · 27.11</span>
+<div style="position: absolute; left: 17px; top: 156px; width: 240px; box-sizing: border-box; padding: 12px 14px; background: {{p.m}}; color: {{p.g}}; transform: rotate(-2deg); box-shadow: 0 10px 22px rgba(0,0,0,0.3);">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 1px; opacity: 0.8;">TỶ GIÁ TRUNG TÂM · 27/11</div>
+<div style="display: inline-block; font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1.05; background-image: linear-gradient({{p.a}}, {{p.a}}); background-repeat: no-repeat; background-position: 0 85%; background-size: 100% 30%;">25.687</div>
+<div style="font-size: 14px; font-weight: 700;">đồng / USD</div>
+</div>
+<span style="position: absolute; left: 17px; top: 296px; padding: 4px 8px; background: {{p.a}}; color: {{p.onA}}; font-size: 11px; font-weight: 800; letter-spacing: 1px;">CAO NHẤT TỪ TRƯỚC ĐẾN NAY</span>
+<div style="position: absolute; left: 17px; right: 39px; top: 333px; text-align: center; font-size: 15px; line-height: 1.4; font-weight: 800; color: {{p.s}};">Tỷ giá trung tâm sáng nay<br>lên <span style="border-bottom: 3px solid {{p.a}};">25.687</span> <span style="color: {{p.dim}};">đồng một USD</span></div>
+<span style="position: absolute; left: 17px; top: 388px; font-size: 11px; color: {{p.soft}};">Nguồn: NHNN qua Thanh Niên · 27/11</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #B85A0C;">{{p.n}}</span><span style="font-size: 17px; font-weight: 800; color: #03294E;">{{p.name}}</span></div>
+<div style="display: flex; height: 14px; width: 300px;"><span style="flex: 1; background: {{p.g}};"></span><span style="flex: 1; background: {{p.m}}; border-top: 1px solid #D9D3C4; border-bottom: 1px solid #D9D3C4;"></span><span style="flex: 1; background: {{p.s}}; border-top: 1px solid #D9D3C4; border-bottom: 1px solid #D9D3C4;"></span><span style="flex: 1; background: {{p.a}};"></span></div>
+<span style="font-size: 13px; line-height: 1.45; color: #48535B; width: 300px;">{{p.use}}</span>
+</div>
+</sc-for>
+<div style="width: 300px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: #03294E; color: #FFFFFF; box-sizing: border-box; height: 533px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #F58220;">GỢI Ý DÙNG</span>
+<span style="font-family: 'Noto Serif', Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 700;">Giữ một màu chủ đạo cố định để người xem nhận ra kênh</span>
+<span style="font-size: 14px; line-height: 1.55; color: #C9D6E4;">01 MAPS Navy làm màu mặc định hằng ngày. Có thể dành một màu riêng cho từng loại bản tin: Cam MAPS cho tin nóng, đột biến; Kem báo cho video giải thích; Cobalt cho tin quốc tế.</span>
+<span style="font-size: 14px; line-height: 1.55; color: #C9D6E4;">Không đổi màu ngẫu nhiên mỗi ngày: nhận diện kênh sẽ mất.</span>
+<span style="font-size: 13px; line-height: 1.5; color: #9FB3C8; margin-top: auto;">05–09 là màu ngoài bộ nhận diện của masvn.com, chỉ để tham khảo; nên hỏi Marketing trước khi dùng chính thức.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1692,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+const W = '/_blob/054ffaf8d89a09b4cd2160da6f20839d', O = '/_blob/0a9f4ee8d615c74170db72688aa3d0be';
+const P = [
+['01', 'MAPS Navy', '#03294E', '#ECEFF4', '#FFFFFF', '#F58220', W, 'Mặc định. Đúng màu chữ chính và nút CTA của masvn.com, nghiêm túc, chuyên nghiệp.'],
+['02', 'Cam MAPS', '#B3540A', '#FFF4EA', '#FFFFFF', '#03294E', W, 'Nhận diện mạnh nhất khi lướt. Hợp với tin nóng, đột biến, kỷ lục.'],
+['03', 'Giấy trắng', '#F5F7F9', '#043B72', '#03294E', '#F58220', O, 'Sáng, sạch, gần giao diện website. Hợp với khung giờ trưa.'],
+['04', 'Than chì', '#1C2128', '#F2F0EB', '#FFFFFF', '#F58220', W, 'Trầm, sang, cam nổi bật nhất. Hợp với phiên tối, khuya.'],
+['05', 'Xanh rêu', '#0E3B36', '#EEF2EE', '#FFFFFF', '#F58220', W, 'Điềm tĩnh, gợi tăng trưởng bền vững. Hợp với vĩ mô, tiết kiệm, ESG.'],
+['06', 'Đỏ rượu', '#4A1426', '#F6EEE6', '#FFFFFF', '#F5B041', W, 'Ấm và đậm, nhấn vàng. Hợp với số đặc biệt cuối tuần, cuối năm.'],
+['07', 'Cobalt', '#0B4FA8', '#EEF4FF', '#FFFFFF', '#FFB020', W, 'Tươi, năng lượng, gợi toàn cầu. Hợp với tin quốc tế, Fed, USD.'],
+['08', 'Kem báo', '#F3EDE2', '#03294E', '#1A1A1A', '#E4700D', O, 'Như tờ báo in, rất "biên tập". Hợp với video giải thích kiến thức.'],
+['09', 'Tím đêm', '#241B4B', '#F1EEFA', '#FFFFFF', '#F58220', W, 'Hiện đại, công nghệ. Hợp với chủ đề AI, bán dẫn, công nghệ.']
+];
+return {
+pals: P.map((x) => ({
+n: x[0], name: x[1], g: x[2], m: x[3], s: x[4], a: x[5], logo: x[6], use: x[7],
+grid: 'color-mix(in srgb, ' + x[4] + ' 8%, transparent)',
+soft: 'color-mix(in srgb, ' + x[4] + ' 70%, ' + x[2] + ')',
+dim: 'color-mix(in srgb, ' + x[4] + ' 50%, ' + x[2] + ')',
+onA: (x[5] === '#03294E') ? '#FFFFFF' : x[2] === '#F5F7F9' || x[2] === '#F3EDE2' ? '#1A1A1A' : x[2]
+}))
+};
+}
+}
+</script>
+</body>
+</html>

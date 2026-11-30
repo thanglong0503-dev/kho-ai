@@ -43,3 +43,4 @@ next-env.d.ts
 # Sinh ra luc build
 /public/tai
 /du-lieu/skill.json
+/du-lieu/bo-du-an.json

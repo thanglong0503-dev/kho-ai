@@ -1,0 +1,178 @@
+{
+ "docx": {
+  "dungLuong": 175746,
+  "soTep": 62
+ },
+ "xlsx": {
+  "dungLuong": 175509,
+  "soTep": 54
+ },
+ "pptx": {
+  "dungLuong": 189571,
+  "soTep": 59
+ },
+ "pdf": {
+  "dungLuong": 25514,
+  "soTep": 13
+ },
+ "doc-coauthoring": {
+  "dungLuong": 6415,
+  "soTep": 2
+ },
+ "campaign-plan": {
+  "dungLuong": 10525,
+  "soTep": 3
+ },
+ "ad-creative": {
+  "dungLuong": 105079,
+  "soTep": 16
+ },
+ "marketing-psychology": {
+  "dungLuong": 12322,
+  "soTep": 4
+ },
+ "marketing-ideas": {
+  "dungLuong": 15855,
+  "soTep": 6
+ },
+ "performance-report": {
+  "dungLuong": 12367,
+  "soTep": 3
+ },
+ "copywriting": {
+  "dungLuong": 31808,
+  "soTep": 7
+ },
+ "draft-content": {
+  "dungLuong": 6944,
+  "soTep": 3
+ },
+ "copy-editing": {
+  "dungLuong": 21770,
+  "soTep": 7
+ },
+ "humanizer": {
+  "dungLuong": 17093,
+  "soTep": 4
+ },
+ "content-strategy": {
+  "dungLuong": 20003,
+  "soTep": 6
+ },
+ "social": {
+  "dungLuong": 57946,
+  "soTep": 15
+ },
+ "seo-audit": {
+  "dungLuong": 36825,
+  "soTep": 11
+ },
+ "ai-seo": {
+  "dungLuong": 86159,
+  "soTep": 19
+ },
+ "brand-review": {
+  "dungLuong": 10464,
+  "soTep": 3
+ },
+ "canvas-design": {
+  "dungLuong": 2719530,
+  "soTep": 84
+ },
+ "theme-factory": {
+  "dungLuong": 124061,
+  "soTep": 14
+ },
+ "frontend-design": {
+  "dungLuong": 8730,
+  "soTep": 3
+ },
+ "baoyu-infographic": {
+  "dungLuong": 52443,
+  "soTep": 52
+ },
+ "baoyu-cover-image": {
+  "dungLuong": 48133,
+  "soTep": 37
+ },
+ "baoyu-slide-deck": {
+  "dungLuong": 63202,
+  "soTep": 37
+ },
+ "process-optimization": {
+  "dungLuong": 5572,
+  "soTep": 3
+ },
+ "process-doc": {
+  "dungLuong": 6073,
+  "soTep": 3
+ },
+ "status-report": {
+  "dungLuong": 6107,
+  "soTep": 3
+ },
+ "task-management": {
+  "dungLuong": 6126,
+  "soTep": 3
+ },
+ "internal-comms": {
+  "dungLuong": 10579,
+  "soTep": 7
+ },
+ "write-spec": {
+  "dungLuong": 10075,
+  "soTep": 3
+ },
+ "call-prep": {
+  "dungLuong": 9599,
+  "soTep": 3
+ },
+ "draft-outreach": {
+  "dungLuong": 9765,
+  "soTep": 3
+ },
+ "handle-objection": {
+  "dungLuong": 9003,
+  "soTep": 3
+ },
+ "draft-response": {
+  "dungLuong": 11017,
+  "soTep": 3
+ },
+ "variance-analysis": {
+  "dungLuong": 9430,
+  "soTep": 3
+ },
+ "financial-statements": {
+  "dungLuong": 10021,
+  "soTep": 3
+ },
+ "analyze": {
+  "dungLuong": 6921,
+  "soTep": 3
+ },
+ "build-dashboard": {
+  "dungLuong": 12789,
+  "soTep": 3
+ },
+ "brainstorming": {
+  "dungLuong": 32467,
+  "soTep": 10
+ },
+ "writing-plans": {
+  "dungLuong": 5744,
+  "soTep": 3
+ },
+ "dispatching-parallel-agents": {
+  "dungLuong": 3835,
+  "soTep": 3
+ },
+ "systematic-debugging": {
+  "dungLuong": 14115,
+  "soTep": 8
+ },
+ "skill-creator": {
+  "dungLuong": 74848,
+  "soTep": 19
+ }
+}

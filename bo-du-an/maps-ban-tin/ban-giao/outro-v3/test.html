@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../.claude/skills/dung-video/template/base.css">
+<style>html,body{margin:0;background:#111}#wrap{width:540px;height:960px;overflow:hidden;position:relative}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform:scale(.5);transform-origin:0 0;--sans:'Inter',sans-serif;--mono:'Roboto Mono',monospace}
+.gold{position:absolute;pointer-events:none;z-index:99}.show .gl{display:block}.gl{display:none}</style>
+<div id="wrap"><div id="stage"></div></div>
+<script src="../../.claude/skills/dung-video/template/shared.js"></script>
+<script>
+// Gia lap kit cua Motion de render thu ngoai trinh phat.
+const stage=document.getElementById('stage');
+const rd=(p)=>{const x=new XMLHttpRequest();x.open('GET',p,false);x.send();return x.responseText;};
+const cl=(x)=>Math.max(0,Math.min(1,x));
+window.kit={stage,W:1080,H:1920,
+ h:(s)=>{const d=document.createElement('div');d.innerHTML=s.trim();return d.firstElementChild;},
+ esc:(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ css:(s)=>{const st=document.createElement('style');st.textContent=s;stage.append(st);},
+ module:(n)=>rd('../../.claude/skills/dung-video/template/'+n),
+ assets:{url:(n)=>n==='flat-asia.png'?n:'../assets/'+n},
+ clamp01:cl,seg:(t,a,b)=>cl((t-a)/(b-a)),lerp:(a,b,p)=>a+(b-a)*p,
+ eo:(x)=>1-Math.pow(1-cl(x),3),ei:(x)=>Math.pow(cl(x),3),eio:(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;},
+ eob:(x,s=1.4)=>{x=cl(x)-1;return 1+x*x*((s+1)*x+s);},
+ scene:(id,def)=>{window.SC=def;}};
+</script>
+<script src="scene-outro.js"></script>
+<script>
+SC.init(kit);
+const m=location.hash.match(/t(\d+)/);const t=m?+m[1]/10:0;
+SC.render(t);
+if(location.hash.includes('g')){stage.insertAdjacentHTML('beforeend','<svg class="gold" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px"><g style="stroke:#0f0;stroke-width:2;stroke-dasharray:10 8;fill:none"><path d="M412.5 0V1920M667.5 0V1920M0 733.4H1080M0 1186.6H1080M0 727.5H1080M0 1022.5H1080"/></g><g style="stroke:#f33;stroke-width:3;fill:rgba(255,0,0,.12)"><rect x="0" y="0" width="1080" height="250"/><rect x="0" y="1500" width="1080" height="420"/><rect x="960" y="250" width="120" height="1250"/></g></svg>');}
+</script>

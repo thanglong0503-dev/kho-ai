@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Brand guideline masvn.com</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#043B72}a:hover{color:#03294E}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2280px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 64px; background: #FFFFFF; color: #48535B; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #E5E4E1; padding-bottom: 32px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<img src="/_blob/2dedc400125411ce52206445def088fd" alt="Mirae Asset" style="width: 229px; height: 72px;">
+<h1 style="margin: 0; font-size: 62px; line-height: 1.1; font-weight: 700; color: #043B72;">Brand guideline</h1>
+<p style="margin: 0; font-size: 20px; color: #48535B;">Hệ màu, chữ và thành phần giao diện trích xuất từ website chính thức masvn.com</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 14px; color: #84888B;">
+<span>Nguồn: masvn.com (main.css, custom-raw.css, logo.svg)</span>
+<span>Trích xuất: 27/11/2026</span>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">01 · Logo</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+<div style="height: 220px; border: 1px solid #E5E4E1; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #FFFFFF;">
+<img src="/_blob/2dedc400125411ce52206445def088fd" alt="Logo Mirae Asset trên nền trắng" style="width: 286px; height: 90px;">
+</div>
+<div style="height: 220px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #ECEFF4;">
+<img src="/_blob/2dedc400125411ce52206445def088fd" alt="Logo Mirae Asset trên nền xám nhạt" style="width: 286px; height: 90px;">
+</div>
+<div style="height: 220px; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 32px; background: #F5F7F9;">
+<div style="display: flex; gap: 12px; align-items: center;"><span style="width: 40px; height: 40px; border-radius: 50%; background: #003F7E;"></span><span style="font-size: 18px; color: #1A1A1A;">Navy logo <b>#003F7E</b></span></div>
+<div style="display: flex; gap: 12px; align-items: center;"><span style="width: 40px; height: 40px; border-radius: 50%; background: #F08200;"></span><span style="font-size: 18px; color: #1A1A1A;">Cam logo <b>#F08200</b></span></div>
+<span style="font-size: 14px; color: #6E6F72;">Màu trong file logo khác nhẹ màu giao diện web, nên dùng đúng file logo gốc, không tô lại.</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; color: #6E6F72;">Chỉ đặt logo trên nền trắng hoặc xám nhạt. Chữ logo màu navy nên không đặt trên nền navy hoặc nền tối khi chưa có bản logo âm bản chính thức.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">02 · Màu sắc</h2>
+<h3 style="margin: 0; font-size: 20px; font-weight: 500; color: #1A1A1A;">Màu thương hiệu</h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;">
+<sc-for list="{{brand}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; border: 1px solid #E5E4E1; border-radius: 4px; overflow: hidden;">
+<div style="height: 120px; background: {{c.hex}};"></div>
+<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 16px; font-weight: 700; color: #1A1A1A;">{{c.name}}</span>
+<span style="font-size: 14px; color: #48535B; font-family: Menlo, Consolas, monospace;">{{c.hex}}</span>
+<span style="font-size: 12px; color: #84888B; font-family: Menlo, Consolas, monospace;">{{c.token}}</span>
+<span style="font-size: 12px; color: #6E6F72;">{{c.use}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 500; color: #1A1A1A;">Màu trung tính</h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;">
+<sc-for list="{{neutral}}" as="c" hint-placeholder-count="10">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid #E5E4E1; border-radius: 4px;">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 3px; border: 1px solid #E5E4E1; background: {{c.hex}};"></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+<span style="font-size: 14px; font-weight: 700; color: #1A1A1A;">{{c.name}}</span>
+<span style="font-size: 12px; color: #48535B; font-family: Menlo, Consolas, monospace;">{{c.hex}}</span>
+<span style="font-size: 12px; color: #6E6F72;">{{c.use}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+<h3 style="margin: 16px 0 0; font-size: 20px; font-weight: 500; color: #1A1A1A;">Màu thị trường <span style="font-size: 14px; font-weight: 400; color: #84888B;">(đề xuất, website không định nghĩa)</span></h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;">
+<sc-for list="{{market}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px dashed #CDCECB; border-radius: 4px;">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 3px; background: {{c.hex}};"></span>
+<span style="display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 14px; font-weight: 700; color: #1A1A1A;">{{c.name}}</span>
+<span style="font-size: 12px; color: #48535B; font-family: Menlo, Consolas, monospace;">{{c.hex}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">03 · Chữ</h2>
+<p style="margin: 0; font-size: 18px;">Website dùng font hệ thống <b style="color: #1A1A1A;">Helvetica Neue, Helvetica, Arial</b>, không nhúng web font riêng. Ba độ đậm: 400, 500, 700. Cỡ chữ thân bài mặc định 18px.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E5E4E1;">
+<sc-for list="{{type}}" as="t" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #E5E4E1;">
+<span style="display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 14px; font-weight: 700; color: #1A1A1A;">{{t.name}}</span>
+<span style="font-size: 12px; color: #84888B; font-family: Menlo, Consolas, monospace;">{{t.spec}}</span>
+</span>
+<span style="font-size: {{t.size}}; font-weight: {{t.weight}}; color: {{t.color}}; line-height: 1.25;">{{t.sample}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;">
+<div style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">04 · Bo góc và đổ bóng</h2>
+<div style="display: flex; gap: 24px; align-items: flex-end;">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center;"><span style="width: 96px; height: 96px; background: #ECEFF4; border: 1px solid #CDCECB; border-radius: 3px;"></span><span style="font-size: 14px;">3px · nút</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center;"><span style="width: 96px; height: 96px; background: #ECEFF4; border: 1px solid #CDCECB; border-radius: 4px;"></span><span style="font-size: 14px;">4px · thẻ</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center;"><span style="width: 140px; height: 52px; background: #ECEFF4; border: 1px solid #CDCECB; border-radius: 26px;"></span><span style="font-size: 14px;">26px · pill</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center;"><span style="width: 96px; height: 96px; background: #ECEFF4; border: 1px solid #CDCECB; border-radius: 50%;"></span><span style="font-size: 14px;">50% · icon tròn</span></div>
+</div>
+<div style="padding: 20px 24px; background: #FFFFFF; box-shadow: rgba(216, 222, 231, 0.5) 0px 1px 0px 0px; border: 1px solid #ECEFF4; font-size: 14px;">Đổ bóng duy nhất: một đường kẻ 1px dưới đáy, <span style="font-family: Menlo, Consolas, monospace;">0 1px 0 rgba(216,222,231,.5)</span>. Giao diện phẳng, gần như không đổ bóng.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">05 · Nút bấm</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+<a href="https://www.masvn.com/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 24px; background: #043B72; color: #FFFFFF; border-radius: 3px; font-size: 18px; text-decoration: none;">Mở tài khoản</a>
+<a href="https://www.masvn.com/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; background: #F58220; color: #FFFFFF; border-radius: 3px; font-size: 16px; text-decoration: none;">MAPS Trade</a>
+<a href="https://www.masvn.com/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; background: #EA730F; color: #FFFFFF; border-radius: 3px; font-size: 16px; text-decoration: none;">Hover</a>
+<a href="https://www.masvn.com/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; background: #FFFFFF; color: #043B72; border: 1px solid #043B72; border-radius: 3px; font-size: 16px; text-decoration: none;">Viền navy</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6E6F72;">Nút chính (CTA mở tài khoản) dùng navy. Nút truy cập nhanh sản phẩm dùng cam. Chữ trắng trên cam #F58220 chỉ đạt tương phản 2,6:1, nên chỉ dùng chữ trắng cỡ lớn hoặc đậm; với chữ nhỏ trên nền cam, dùng màu cam đậm hơn hoặc chữ navy.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px; padding: 32px; background: #ECEFF4; border-radius: 4px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 700; color: #043B72;">06 · Lệch so với Design System hiện có của tổ chức</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; font-size: 16px; background: #FFFFFF; border: 1px solid #E5E4E1;">
+<span style="padding: 12px 16px; font-weight: 700; color: #1A1A1A; border-bottom: 1px solid #E5E4E1;">Thuộc tính</span>
+<span style="padding: 12px 16px; font-weight: 700; color: #1A1A1A; border-bottom: 1px solid #E5E4E1;">Website masvn.com</span>
+<span style="padding: 12px 16px; font-weight: 700; color: #1A1A1A; border-bottom: 1px solid #E5E4E1;">Design System tổ chức (BWTS)</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Cam chính</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1; font-family: Menlo, Consolas, monospace;">#F58220</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1; font-family: Menlo, Consolas, monospace;">#FD7E14 (nội suy)</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Navy</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1; font-family: Menlo, Consolas, monospace;">#043B72</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Không có, dùng teal phụ</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Font</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Helvetica Neue / hệ thống</span>
+<span style="padding: 12px 16px; border-bottom: 1px solid #E5E4E1;">Pretendard</span>
+<span style="padding: 12px 16px;">Logo</span>
+<span style="padding: 12px 16px;">File SVG gốc</span>
+<span style="padding: 12px 16px;">Logo giả lập (placeholder)</span>
+</div>
+<p style="margin: 0; font-size: 16px;">Khuyến nghị: lấy cam <b>#F58220</b>, navy <b>#043B72</b> và logo gốc của website làm chuẩn cho video Bản tin. Cần Marketing xác nhận bộ nhận diện chính thức (brand book), nhất là font, vì website chỉ dùng font hệ thống.</p>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2280}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+brand: [
+{ name: 'Cam MAPS', hex: '#F58220', token: 'color.brand.orange', use: 'Điểm nhấn, nút sản phẩm, đường kẻ (103 lần trong CSS)' },
+{ name: 'Cam hover', hex: '#EA730F', token: 'color.brand.orange-hover', use: 'Trạng thái di chuột' },
+{ name: 'Cam nhấn', hex: '#E4700D', token: 'color.brand.orange-active', use: 'Trạng thái nhấn' },
+{ name: 'Navy MAPS', hex: '#043B72', token: 'color.brand.navy', use: 'Màu chữ chính, nút CTA (55 lần)' },
+{ name: 'Navy đậm', hex: '#03294E', token: 'color.brand.navy-dark', use: 'Hover của navy, nền tối' }
+],
+neutral: [
+{ name: 'Ink', hex: '#1A1A1A', use: 'Chữ đậm nhất' },
+{ name: 'Text', hex: '#48535B', use: 'Chữ thân bài' },
+{ name: 'Text 2', hex: '#6E6F72', use: 'Chữ phụ' },
+{ name: 'Muted', hex: '#84888B', use: 'Chú thích' },
+{ name: 'Disabled', hex: '#A0A6A8', use: 'Vô hiệu, placeholder' },
+{ name: 'Border', hex: '#CDCECB', use: 'Viền ô nhập' },
+{ name: 'Divider', hex: '#E5E4E1', use: 'Đường kẻ' },
+{ name: 'Surface', hex: '#ECEFF4', use: 'Nền khối xám xanh' },
+{ name: 'Surface 2', hex: '#F5F7F9', use: 'Nền phụ' },
+{ name: 'White', hex: '#FFFFFF', use: 'Nền chính' }
+],
+market: [
+{ name: 'Tăng', hex: '#1FAA59' },
+{ name: 'Giảm', hex: '#E5484D' },
+{ name: 'Tham chiếu', hex: '#F5B700' },
+{ name: 'Trần', hex: '#B44BC7' },
+{ name: 'Sàn', hex: '#00B2FF' }
+],
+type: [
+{ name: 'Display', spec: '62 / 700', size: '62px', weight: 700, color: '#043B72', sample: 'Đầu tư bất cứ lúc nào' },
+{ name: 'Heading 1', spec: '42 / 700', size: '42px', weight: 700, color: '#043B72', sample: 'Bản tin thị trường sáng nay' },
+{ name: 'Heading 2', spec: '32 / 700', size: '32px', weight: 700, color: '#043B72', sample: 'Dòng tiền khối ngoại' },
+{ name: 'Title', spec: '20 / 500', size: '20px', weight: 500, color: '#1A1A1A', sample: 'Tỷ giá trung tâm và lãi suất' },
+{ name: 'Body', spec: '18 / 400', size: '18px', weight: 400, color: '#48535B', sample: 'Việc đầu tư chưa bao giờ dễ dàng hơn thế.' },
+{ name: 'Body S', spec: '16 / 400', size: '16px', weight: 400, color: '#48535B', sample: 'Những gì bạn đang tìm kiếm đều có trong một nền tảng.' },
+{ name: 'Label', spec: '14 / 400', size: '14px', weight: 400, color: '#48535B', sample: 'Mirae Asset Securities Vietnam' },
+{ name: 'Caption', spec: '12 / 400', size: '12px', weight: 400, color: '#84888B', sample: 'Nguồn: HOSE, cập nhật 15:00' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

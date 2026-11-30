@@ -22,3 +22,27 @@ export function DongLenh({ lenh }: { lenh: string }) {
     </div>
   );
 }
+
+// Khối chữ nhiều dòng (prompt cài) kèm nút chép nổi bật
+export function KhoiChep({ noiDung, nhan = "Chép prompt" }: { noiDung: string; nhan?: string }) {
+  const [daChep, setDaChep] = useState(false);
+  return (
+    <div className="overflow-hidden rounded-2xl border border-vien">
+      <div className="flex items-center justify-between gap-3 border-b border-vien bg-nen-phu px-4 py-2">
+        <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Prompt cài</span>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(noiDung).then(() => {
+              setDaChep(true);
+              setTimeout(() => setDaChep(false), 1500);
+            });
+          }}
+          className="rounded-full bg-nhan px-4 py-1.5 text-[13px] font-semibold text-nen hover:opacity-90"
+        >
+          {daChep ? "Đã chép" : nhan}
+        </button>
+      </div>
+      <pre className="max-h-80 overflow-auto p-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">{noiDung}</pre>
+    </div>
+  );
+}

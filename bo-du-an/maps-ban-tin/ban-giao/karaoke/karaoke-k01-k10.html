@@ -1,0 +1,226 @@
+<title>Karaoke K01–K10</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Roboto+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: bảng duyệt — thanh điều khiển trên, lưới khung 9:16 chạy thật, mỗi khung một kiểu */
+:root{
+  --bg:#F2F4F7; --card:#FFFFFF; --fg:#0B1B2E; --muted:#56657A; --line:#D6DDE6;
+  --navy:#03294E; --on-navy:#FFFFFF; --accent:#F58220; --pick:#FFF1E5;
+  --f-head:'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --f-body:'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --f-mono:'Roboto Mono','Cascadia Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06121F; --card:#0C1E33; --fg:#E8EDF3; --muted:#94A4B8; --line:#1F3550;
+  --navy:#ECEFF4; --on-navy:#03294E; --pick:#2A1B0E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06121F; --card:#0C1E33; --fg:#E8EDF3; --muted:#94A4B8; --line:#1F3550;
+  --navy:#ECEFF4; --on-navy:#03294E; --pick:#2A1B0E; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:16px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+h1{margin:0;font-family:var(--f-head);font-size:clamp(26px,4vw,38px);line-height:1.15;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+button,.chk{font:600 14px var(--f-body);border:1px solid var(--fg);background:transparent;color:var(--fg);padding:8px 14px;cursor:pointer}
+button.primary{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chk{display:inline-flex;gap:8px;align-items:center}
+#scrub{flex:1 1 200px;min-width:0;accent-color:var(--accent)}
+.picked-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.picked-bar b{font-family:var(--f-mono)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.on .frame{outline:4px solid var(--accent);outline-offset:3px}
+.head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.code{font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--accent)}
+.name{font-family:var(--f-head);font-weight:800;font-size:17px}
+.tag{font:800 10px var(--f-body);letter-spacing:.08em;background:var(--accent);color:#03294E;padding:2px 7px}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.card button{align-self:flex-start;font-size:13px;padding:6px 12px}
+.card.on button{background:var(--accent);border-color:var(--accent);color:#03294E}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* ===== Khung video 1080×1920, thu nhỏ bằng --s ===== */
+.frame{position:relative;width:100%;max-width:100%;aspect-ratio:9/16;overflow:hidden;background:#03294E}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(var(--s,.25));transform-origin:0 0;
+  background-color:#03294E;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:80px 80px;
+  font-family:'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:#fff}
+.logo{position:absolute;left:60px;top:300px;width:254px;height:80px;border:3px dashed rgba(255,255,255,.4);display:grid;place-items:center;font:600 26px 'Roboto Mono','Cascadia Mono','Courier New',monospace;color:rgba(255,255,255,.6)}
+.wm{position:absolute;right:140px;top:262px;font:600 30px 'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;opacity:.5}
+.paper{position:absolute;left:60px;right:120px;top:470px;height:560px;background:#ECEFF4;opacity:.13}
+.paper-t{position:absolute;left:60px;right:120px;top:720px;text-align:center;font:600 30px 'Roboto Mono','Cascadia Mono','Courier New',monospace;letter-spacing:.1em;color:rgba(255,255,255,.35)}
+.safe{display:none;position:absolute;inset:0;pointer-events:none}
+.show-safe .safe{display:block}
+.safe i{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,70,70,.28) 0 14px,transparent 14px 28px)}
+.safe .t{left:0;right:0;top:0;height:250px}.safe .b{left:0;right:0;bottom:0;height:420px}.safe .r{right:0;top:250px;bottom:420px;width:120px}
+.subs{position:absolute;left:60px;right:120px;top:1196px;font-weight:800;font-size:51px;line-height:1.4;text-align:center}
+.subs p{margin:0}
+.w{display:inline-block;margin:0 .13em;padding:0 4px}
+.num{position:absolute;left:60px;right:120px;top:1030px;text-align:center;opacity:0}
+.num span{display:inline-block;background:#F58220;color:#03294E;font:800 112px/1.1 'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-2px;padding:4px 34px;box-shadow:0 22px 44px rgba(0,0,0,.4)}
+
+/* K01 highlighter quét */
+.k01 .w,.k02 .w{color:#7F97B2}
+.k01 .past,.k02 .past{color:#fff}
+.k01 .cur,.k02 .cur{color:#fff;background:linear-gradient(#F58220,#F58220) no-repeat 0 88%/calc(min(1,var(--p,0)*1.6)*100%) 42%}
+/* K03 đổi màu */
+.k03 .w{color:rgba(255,255,255,.42)} .k03 .past{color:#fff} .k03 .cur{color:#F58220}
+/* K04 gạch chân chạy (bản tạm trong template) */
+.k04 .w{padding-bottom:6px}
+.k04 .cur{background:linear-gradient(#F58220,#F58220) no-repeat 0 100%/calc(var(--p,0)*100%) 8px}
+/* K05 băng nền + ô cam */
+.k05 .subs{background:rgba(2,27,51,.9);padding:22px 20px}
+.k05 .w{padding:0 10px} .k05 .fut{color:rgba(255,255,255,.55)} .k05 .cur{background:#F58220;color:#03294E}
+/* K06 cụm bật */
+.k06 .subs{font-size:84px;display:flex;flex-wrap:wrap;justify-content:center;top:1210px}
+.k06 .subs p{display:contents}
+.k06 .hid{display:none} .k06 .fut{color:#7F97B2}
+.k06 .cur{color:#F58220;transform:scale(calc(1 + .15*(1 - var(--p,0))))}
+/* K07 nhãn giấy dán */
+.k07 .subs{text-align:left;font-size:48px}
+.k07 .subs p{width:fit-content;background:#ECEFF4;color:#03294E;padding:8px 22px;box-shadow:0 18px 40px rgba(0,0,0,.38);transform:rotate(-1.5deg)}
+.k07 .subs p+p{margin:22px 0 0 70px;opacity:var(--o,0);transform:translateX(calc((1 - var(--o,0))*-90px)) rotate(1.2deg)}
+.k07 .fut{color:#8996A6}
+.k07 .cur{background:linear-gradient(#F58220,#F58220) no-repeat 0 100%/100% 7px}
+/* K08 lấp đầy trong chữ */
+.k08 .w{text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.k08 .past{color:#F58220}
+.k08 .cur{color:transparent;text-shadow:none;background:linear-gradient(90deg,#F58220 calc(var(--p,0)*100%),#fff calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text}
+/* K09 hiện dần từng từ */
+.k09 .w{opacity:0;transform:translateY(26px) scale(.9)}
+.k09 .past{opacity:1;transform:none}
+.k09 .cur{opacity:min(1,calc(var(--p,0)*3));transform:translateY(calc((1 - min(1,calc(var(--p,0)*3)))*26px)) scale(calc(.9 + .1*min(1,calc(var(--p,0)*3))))}
+/* K10 băng tin nhanh */
+.k10 .subs{left:0;right:0;top:1170px;text-align:left;font:600 44px/1.5 'Roboto Mono','Cascadia Mono','Courier New',monospace;background:#021B33;border-top:6px solid #F58220;padding:66px 150px 24px 60px}
+.k10 .subs::before{content:"TIN NHANH";position:absolute;left:60px;top:18px;font-size:26px;letter-spacing:.16em;color:#F58220}
+.k10 .w{margin:0 .3em 0 0;padding:0} .k10 .fut{opacity:.22} .k10 .cur{color:#F58220}
+.k10 .cur::after{content:"▌";margin-left:4px}
+@media (max-width:520px){
+  body{padding-block:18px 32px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  .card{max-width:340px;width:100%;margin:0 auto}
+  .bar{gap:10px}
+  #scrub{flex-basis:100%;order:3}
+  .card button{padding:10px 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.frame *{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">MAPS · BẢN TIN THỊ TRƯỜNG · PHỤ ĐỀ KARAOKE</span>
+    <h1>Mười kiểu phụ đề karaoke để chốt</h1>
+    <p class="lead">Mỗi khung là khổ 1080×1920 thu nhỏ, phụ đề 2 dòng (≤ 24 ký tự/dòng) bắt đầu ở y 1196. Bật vùng an toàn để thấy phần chừa 250 px trên, 420 px dưới, 120 px phải. Câu mẫu lấy lại từ moodboard cũ, chỉ để xem kiểu chữ.</p>
+  </header>
+
+  <div class="bar">
+    <button class="primary" id="play" type="button">Tạm dừng</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Tua câu mẫu">
+    <label class="chk"><input id="safe" type="checkbox"> Vùng an toàn</label>
+  </div>
+
+  <div class="picked-bar">
+    <span>Anh đang chọn: <b id="picked">chưa chọn</b></span>
+    <button id="copy" type="button">Chép kết quả</button>
+    <span id="copied" class="note" hidden>Đã chép, anh dán vào chat cho em.</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Mọi kiểu đều đồng bộ theo mốc thời gian từng từ của giọng đọc ElevenLabs khi dựng thật. Trên trang này mỗi từ chạy đều 0,42 giây. Font trong video dùng Pretendard, ở đây tạm hiển thị bằng Be Vietnam Pro.</p>
+</div>
+
+<script>
+(function(){
+  var LINES=[["Tỷ","giá","trung","tâm","hôm","nay"],["lên","25.687","đồng","một","USD"]];
+  var WORDS=LINES[0].concat(LINES[1]), N=WORDS.length, NUM_I=7;
+  var STEP=0.42, HOLD=1.4, TOTAL=N*STEP+HOLD;
+  var STYLES=[
+    {k:"k01",n:"Highlighter quét",tag:"ĐỀ XUẤT",d:"Vệt cam quét sau từ đang đọc, đúng ngôn ngữ “tờ báo sống”. Đọc rõ nhất khi tắt tiếng."},
+    {k:"k02",n:"Highlighter + số bật",tag:"ĐỀ XUẤT",d:"Như K01, thêm thẻ cam bật lên khi đọc tới con số chính. Mỗi cảnh chỉ bật một lần."},
+    {k:"k03",n:"Đổi màu từ",d:"Từ đang đọc chuyển cam, từ chưa đọc mờ. Gọn, nhẹ, ít chuyển động nhất."},
+    {k:"k04",n:"Gạch chân chạy",d:"Kiểu đang tạm dùng trong template: gạch cam chạy dưới từ đang đọc."},
+    {k:"k05",n:"Băng nền, ô cam",d:"Phụ đề nằm trên băng tối, từ đang đọc là ô cam chữ navy. Đọc tốt trên mọi nền."},
+    {k:"k06",n:"Cụm 3 từ bật",d:"Mỗi lần 3 từ, chữ to 84 px. Nhịp nhanh kiểu short, nhưng ít chữ trên màn hình."},
+    {k:"k07",n:"Nhãn giấy dán",d:"Mỗi dòng là một mẩu giấy hơi nghiêng, dòng 2 trượt vào. Có cá tính, hợp video giải thích."},
+    {k:"k08",n:"Tô màu trong chữ",d:"Karaoke cổ điển: màu cam lấp dần trong lòng chữ, từ đã đọc giữ màu cam."},
+    {k:"k09",n:"Hiện dần từng từ",d:"Từ chỉ hiện khi được đọc, nảy nhẹ lên. Người xem không đọc trước được."},
+    {k:"k10",n:"Băng tin nhanh",d:"Chữ mono trên băng tối có nhãn TIN NHANH. Chỉ hợp cho tin nóng đột biến."}
+  ];
+  var grid=document.getElementById("grid"), stages=[];
+  var picked=[];
+  try{picked=JSON.parse(localStorage.getItem("karaoke-picked")||"[]")||[]}catch(e){picked=[]}
+
+  STYLES.forEach(function(s){
+    var code=s.k.toUpperCase();
+    var card=document.createElement("article"); card.className="card"; card.dataset.k=code;
+    var subs=LINES.map(function(l){return "<p>"+l.map(function(w){return '<span class="w">'+w+"</span>"}).join("")+"</p>"}).join("");
+    card.innerHTML='<div class="frame"><div class="stage '+s.k+'">'+
+      '<div class="logo">LOGO</div><div class="wm">MAPS - Kinh Doanh Số</div>'+
+      '<div class="paper"></div><div class="paper-t">VÙNG BIỂU ĐỒ</div>'+
+      (s.k==="k02"?'<div class="num"><span>25.687</span></div>':"")+
+      '<div class="subs">'+subs+'</div>'+
+      '<div class="safe"><i class="t"></i><i class="b"></i><i class="r"></i></div></div></div>'+
+      '<div class="head"><span class="code">'+code+'</span><span class="name">'+s.n+'</span>'+(s.tag?'<span class="tag">'+s.tag+"</span>":"")+'</div>'+
+      '<p class="note">'+s.d+'</p><button type="button">Chọn '+code+'</button>';
+    grid.appendChild(card);
+    var st=card.querySelector(".stage");
+    stages.push({k:s.k,st:st,frame:card.querySelector(".frame"),ws:[].slice.call(st.querySelectorAll(".w")),num:st.querySelector(".num")});
+    card.querySelector("button").addEventListener("click",function(){
+      var i=picked.indexOf(code); if(i<0)picked.push(code); else picked.splice(i,1); renderPicked();
+    });
+  });
+
+  function renderPicked(){
+    picked.sort();
+    document.getElementById("picked").textContent=picked.length?picked.join(", "):"chưa chọn";
+    [].forEach.call(grid.children,function(c){c.classList.toggle("on",picked.indexOf(c.dataset.k)>=0)});
+    try{localStorage.setItem("karaoke-picked",JSON.stringify(picked))}catch(e){}
+  }
+  renderPicked();
+
+  document.getElementById("copy").addEventListener("click",function(){
+    var txt="Chốt karaoke: "+(picked.length?picked.join(", "):"chưa chọn");
+    var ok=function(){var n=document.getElementById("copied");n.hidden=false;setTimeout(function(){n.hidden=true},2500)};
+    try{navigator.clipboard.writeText(txt).then(ok,function(){prompt2(txt)})}catch(e){prompt2(txt)}
+  });
+  function prompt2(txt){var b=document.getElementById("picked");b.textContent=txt;var r=document.createRange();r.selectNodeContents(b);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  function fit(){stages.forEach(function(o){o.st.style.setProperty("--s",o.frame.clientWidth/1080)})}
+  if(window.ResizeObserver){new ResizeObserver(fit).observe(grid)} window.addEventListener("resize",fit); fit();
+
+  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  var back=function(x){var s=1.7;x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+  function draw(t){
+    var done=t>=N*STEP, ai=done?N:Math.floor(t/STEP), p=done?1:clamp((t-ai*STEP)/STEP);
+    var chunk=Math.floor(Math.min(ai,N-1)/3);
+    var o2=clamp((t-(6*STEP-0.25))/0.3), np=clamp((t-NUM_I*STEP)/0.35);
+    stages.forEach(function(o){
+      o.st.style.setProperty("--p",p.toFixed(3));
+      if(o.k==="k07")o.st.style.setProperty("--o",back(o2).toFixed(3));
+      o.ws.forEach(function(w,i){
+        var c=i<ai?"w past":(i===ai?"w cur":"w fut");
+        if(o.k==="k06"&&Math.floor(i/3)!==chunk)c+=" hid";
+        if(w.className!==c)w.className=c;
+      });
+      if(o.num){o.num.style.opacity=np.toFixed(2);o.num.style.transform="translateY("+Math.round(40*(1-back(np)))+"px) scale("+(0.8+0.2*back(np)).toFixed(3)+")"}
+    });
+  }
+
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing=!reduce, t=reduce?NUM_I*STEP+0.2:0, last=null;
+  var btn=document.getElementById("play"), scrub=document.getElementById("scrub");
+  function setBtn(){btn.textContent=playing?"Tạm dừng":"Chạy tiếp"}
+  setBtn();
+  btn.addEventListener("click",function(){playing=!playing;last=null;setBtn()});
+  scrub.addEventListener("input",function(){playing=false;setBtn();t=scrub.value/1000*TOTAL;draw(t)});
+  document.getElementById("safe").addEventListener("change",function(e){document.body.classList.toggle("show-safe",e.target.checked)});
+  function loop(ts){
+    if(playing){if(last!==null)t=(t+(ts-last)/1000)%TOTAL;last=ts;scrub.value=Math.round(t/TOTAL*1000);draw(t)}else{last=null}
+    requestAnimationFrame(loop);
+  }
+  draw(t); requestAnimationFrame(loop);
+})();
+</script>

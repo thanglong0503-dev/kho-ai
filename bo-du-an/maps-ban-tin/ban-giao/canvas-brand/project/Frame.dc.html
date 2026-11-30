@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung video Bản tin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Oswald:wght@500;700&amp;family=Playfair+Display:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 640px; overflow: hidden; background: {{t.bgCss}}; font-family: {{t.body}};">
+
+<sc-if value="{{t.split}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 360px; height: 395px; background: #043B72;"></div>
+</sc-if>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; align-items: center;">
+<img src="{{t.logo}}" alt="Mirae Asset" style="width: 83px; height: 26px;">
+<span style="font-size: 11px; letter-spacing: 1px; color: {{t.muted}};">BẢN TIN · 27.11 · {{b.num}}/10</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 64px; height: 300px; display: flex; flex-direction: column; justify-content: center; gap: 12px; color: {{t.text}};">
+
+<sc-if value="{{b.isHook}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 11px; letter-spacing: 2px; font-weight: 700; color: {{t.accentText}};">BẢN TIN SÁNG</span>
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; text-transform: {{t.upper}}; font-size: 30px; line-height: 1.15; color: {{t.text}};">Lãi suất Mỹ có thể tăng tiếp: tỷ giá chịu tác động gì?</span>
+<span style="width: 56px; height: 4px; background: {{t.accent}};"></span>
+</sc-if>
+
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: {{t.head}}; font-size: 72px; line-height: 0.6; color: {{t.accent}};">“</span>
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; font-size: 22px; line-height: 1.3; color: {{t.text}};">Fed nghiêng về tăng lãi suất dù thị trường chứng khoán biến động</span>
+<span style="font-size: 12px; color: {{t.muted}};">Financial Times · 26/11/2026</span>
+</sc-if>
+
+<sc-if value="{{b.isStat}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: {{t.muted}};">Tỷ giá trung tâm</span>
+<span style="font-family: {{t.num}}; font-size: 64px; line-height: 1; font-weight: 700; color: {{t.numColor}};">25.687</span>
+<span style="font-size: 16px; color: {{t.text}};">đồng/USD · sáng 27/11</span>
+<span style="align-self: flex-start; padding: 4px 10px; border: 1px solid {{t.accent}}; border-radius: {{t.radius}}; font-size: 12px; color: {{t.text}};">Cao nhất từ trước đến nay</span>
+</sc-if>
+
+<sc-if value="{{b.isChain}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{chain}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: {{t.accent}}; color: {{t.onAccent}}; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{c.i}}</span>
+<span style="flex: 1; padding: 9px 12px; background: {{t.card}}; color: {{t.cardText}}; border: 1px solid {{t.line}}; border-radius: {{t.radius}}; font-size: 14px; font-weight: 700;">{{c.label}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{b.isTiles}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{tiles}}" as="k" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 12px; background: {{t.card}}; color: {{t.cardText}}; border: 1px solid {{t.line}}; border-radius: {{t.radius}};">
+<span style="font-size: 11px; letter-spacing: 1px;">{{k.label}}</span>
+<span style="font-family: {{t.num}}; font-size: 30px; font-weight: 700;">{{k.value}}</span>
+<span style="font-size: 11px;">{{k.when}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{b.isChart}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline;">
+<span style="font-size: 14px; font-weight: 700; color: {{t.text}};">Chỉ số DXY · 1 tháng</span>
+<span style="font-family: {{t.num}}; font-size: 24px; font-weight: 700; color: {{t.numColor}};">+1,7%</span>
+</div>
+<svg width="320" height="170" viewBox="0 0 320 170" role="img" aria-label="Đường minh họa xu hướng chỉ số DXY">
+<line x1="0" y1="150" x2="320" y2="150" stroke="{{t.line}}" stroke-width="1"></line>
+<line x1="0" y1="100" x2="320" y2="100" stroke="{{t.line}}" stroke-width="1" stroke-dasharray="3 4"></line>
+<line x1="0" y1="50" x2="320" y2="50" stroke="{{t.line}}" stroke-width="1" stroke-dasharray="3 4"></line>
+<polyline points="0,128 30,120 60,124 90,110 120,114 150,98 180,102 210,86 240,90 270,70 300,64 320,58" fill="none" stroke="{{t.accent}}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<circle cx="320" cy="58" r="5" fill="{{t.accent}}"></circle>
+</svg>
+<span style="font-size: 11px; color: {{t.muted}};">Đường minh họa, khi dựng thật sẽ vẽ từ dữ liệu</span>
+</sc-if>
+
+<sc-if value="{{b.isList}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; text-transform: {{t.upper}}; font-size: 24px; color: {{t.text}};">Cần theo dõi</span>
+<sc-for list="{{watch}}" as="w" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid {{t.line}};">
+<span style="font-family: {{t.num}}; font-size: 18px; font-weight: 700; color: {{t.accentText}};">{{w.i}}</span>
+<span style="font-size: 15px; color: {{t.text}};">{{w.label}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{b.isTerm}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 11px; letter-spacing: 2px; font-weight: 700; color: {{t.accentText}};">THUẬT NGỮ</span>
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; font-size: 80px; line-height: 1; color: {{t.text}};">DXY</span>
+<span style="font-size: 16px; line-height: 1.45; color: {{t.text}};">Chỉ số đo sức mạnh của USD so với rổ 6 đồng tiền chủ chốt: EUR, JPY, GBP, CAD, SEK, CHF.</span>
+</sc-if>
+
+<sc-if value="{{b.isSummary}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; text-transform: {{t.upper}}; font-size: 24px; color: {{t.text}};">Tóm lại</span>
+<sc-for list="{{summary}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: {{t.card}}; color: {{t.cardText}}; border-radius: {{t.radius}}; border: 1px solid {{t.line}};">
+<span style="flex: none; width: 8px; height: 8px; background: {{t.accent}};"></span>
+<span style="font-size: 15px; font-weight: 700;">{{s}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{b.isBrand}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 11px; letter-spacing: 2px; font-weight: 700; color: {{t.accentText}};">TẬP ĐOÀN TÀI CHÍNH MIRAE ASSET</span>
+<span style="font-family: {{t.head}}; font-weight: {{t.hw}}; font-size: 22px; line-height: 1.25; color: {{t.text}};">Thành lập tại châu Á năm 1997, hiện diện tại 21 quốc gia</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{mas}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px; background: {{t.card}}; color: {{t.cardText}}; border: 1px solid {{t.line}}; border-radius: {{t.radius}};">
+<span style="font-family: {{t.num}}; font-size: 22px; font-weight: 700;">{{m.value}}</span>
+<span style="font-size: 11px;">{{m.label}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+
+<div style="position: absolute; left: 14px; right: 14px; top: 371px; height: 48px; display: flex; align-items: center; justify-content: center;">
+<p style="margin: 0; padding: 6px 10px; background: {{t.subBox}}; border-radius: 4px; text-align: center; font-size: 15px; line-height: 1.5; font-weight: 700; color: {{t.subFg}};">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="10"><span style="{{w.style}}">{{w.text}}</span> </sc-for>
+</p>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 440px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 700; color: {{t.text2}};">{{b.lowerTitle}}</span>
+<span style="font-size: 12px; line-height: 1.5; color: {{t.muted2}};">{{b.lowerText}}</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 14px; display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: {{t.muted2}};">
+<span>{{b.source}}</span>
+<sc-if value="{{b.disclaimer}}" hint-placeholder-val="{{ false }}"><span>Thông tin tham khảo, không phải khuyến nghị đầu tư.</span></sc-if>
+</div>
+
+<sc-if value="{{guides}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 137px; top: 0; width: 1px; height: 640px; background: {{t.guide}};"></div>
+<div style="position: absolute; left: 222px; top: 0; width: 1px; height: 640px; background: {{t.guide}};"></div>
+<div style="position: absolute; left: 0; top: 244px; width: 360px; height: 1px; background: {{t.guide}};"></div>
+<div style="position: absolute; left: 0; top: 395px; width: 360px; height: 1px; background: {{t.guide}};"></div>
+<span style="position: absolute; right: 6px; top: 381px; font-size: 11px; color: {{t.guide}};">φ 0,618</span>
+<span style="position: absolute; right: 6px; top: 230px; font-size: 11px; color: {{t.guide}};">φ 0,382</span>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"int","default":1,"min":1,"max":10},"beat":{"editor":"int","default":1,"min":1,"max":10},"guides":{"editor":"boolean","default":true},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+const H = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+const VN = "'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif";
+const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
+const OS = "'Oswald', 'Arial Narrow', Arial, sans-serif";
+const PF = "'Playfair Display', Georgia, serif";
+const LOGO = '/_blob/2dedc400125411ce52206445def088fd';
+const LOGO_W = '/_blob/9ac4ea1040225690f4055506a8d48966';
+const LOGO_N = '/_blob/638c376e6864e04a69ed972457e89a16';
+const base = { logo: LOGO, body: H, head: H, num: H, hw: 700, upper: 'none', split: false, radius: '3px', plate: 'transparent', onAccent: '#FFFFFF', subMode: 'color', guide: 'rgba(245,130,32,0.45)' };
+const V = {
+1: { logo: LOGO_W, bgCss: '#03294E', text: '#FFFFFF', muted: '#9FB3C8', accent: '#F58220', accentText: '#F58220', numColor: '#F58220', line: '#1E4D7E', card: '#043B72', cardText: '#FFFFFF', num: MONO, plate: '#FFFFFF', subBox: 'rgba(0,0,0,0.45)', subFg: '#FFFFFF', subDim: '#9FB3C8', subActive: '#F58220' },
+2: { bgCss: '#FFFFFF', text: '#043B72', muted: '#6E6F72', accent: '#F58220', accentText: '#B85A0C', numColor: '#043B72', line: '#E5E4E1', card: '#F5F7F9', cardText: '#043B72', subBox: 'transparent', subFg: '#1A1A1A', subDim: '#84888B', subActive: '#043B72', subMode: 'pill' },
+3: { logo: LOGO_N, bgCss: '#F58220', text: '#03294E', muted: '#4A2608', accent: '#03294E', accentText: '#03294E', numColor: '#03294E', line: '#FFB36B', card: '#FFFFFF', cardText: '#03294E', plate: '#FFFFFF', subBox: '#03294E', subFg: '#FFFFFF', subDim: '#A0B4C8', subActive: '#F58220', guide: 'rgba(3,41,78,0.45)' },
+4: { logo: LOGO_W, bgCss: '#0B1220', text: '#E8EEF6', muted: '#8A97AB', accent: '#00B2FF', accentText: '#00B2FF', numColor: '#00B2FF', line: '#22304A', card: '#131C2E', cardText: '#E8EEF6', body: VN, head: VN, num: MONO, plate: '#FFFFFF', subBox: 'rgba(255,255,255,0.08)', subFg: '#E8EEF6', subDim: '#8A97AB', subActive: '#00B2FF', radius: '6px', guide: 'rgba(0,178,255,0.45)' },
+5: { bgCss: '#ECEFF4', text: '#1A1A1A', muted: '#6E6F72', accent: '#F58220', accentText: '#B85A0C', numColor: '#1A1A1A', line: '#CDCECB', card: '#FFFFFF', cardText: '#1A1A1A', subBox: '#FFFFFF', subFg: '#1A1A1A', subDim: '#84888B', subActive: '#F58220', subMode: 'underline', radius: '0px' },
+6: { logo: LOGO_W, bgCss: '#FFFFFF', split: true, text: '#FFFFFF', muted: '#9FB3C8', text2: '#043B72', muted2: '#6E6F72', accent: '#F58220', accentText: '#F58220', numColor: '#F58220', line: '#1E4D7E', card: '#03294E', cardText: '#FFFFFF', plate: '#FFFFFF', subBox: '#FFFFFF', subFg: '#043B72', subDim: '#84888B', subActive: '#043B72', subMode: 'pill' },
+7: { bgCss: '#F5F7F9 radial-gradient(#CDCECB 1px, transparent 1px) 0 0 / 12px 12px', text: '#043B72', muted: '#6E6F72', accent: '#F58220', accentText: '#B85A0C', numColor: '#043B72', line: '#CDCECB', card: '#FFFFFF', cardText: '#043B72', subBox: '#FFFFFF', subFg: '#1A1A1A', subDim: '#84888B', subActive: '#043B72', subMode: 'pill', radius: '26px' },
+8: { bgCss: '#FCFAF5', text: '#1A1A1A', muted: '#6E6F72', accent: '#F58220', accentText: '#B85A0C', numColor: '#1A1A1A', line: '#D9D3C4', card: '#FFFFFF', cardText: '#1A1A1A', head: PF, num: PF, subBox: 'transparent', subFg: '#1A1A1A', subDim: '#84888B', subActive: '#F58220', subMode: 'underline', radius: '0px' },
+9: { logo: LOGO_W, bgCss: '#021B33', text: '#F5F1E8', muted: '#9AA7B5', accent: '#F08200', accentText: '#F08200', numColor: '#F08200', line: '#2A3F57', card: 'transparent', cardText: '#F5F1E8', body: VN, head: VN, num: VN, hw: 300, plate: '#FFFFFF', subBox: 'transparent', subFg: '#F5F1E8', subDim: '#6F7F92', subActive: '#F08200', guide: 'rgba(240,130,0,0.4)' },
+10: { bgCss: '#FFFFFF', text: '#1A1A1A', muted: '#6E6F72', accent: '#F58220', accentText: '#B85A0C', numColor: '#1A1A1A', line: '#1A1A1A', card: '#1A1A1A', cardText: '#FFFFFF', head: OS, num: OS, upper: 'uppercase', subBox: 'transparent', subFg: '#1A1A1A', subDim: '#A0A6A8', subActive: '#043B72', subMode: 'pill', radius: '0px' }
+};
+const v = Math.min(10, Math.max(1, Number(this.props.variant ?? 1)));
+const t = Object.assign({}, base, V[v]);
+if (!t.text2) t.text2 = t.text;
+if (!t.muted2) t.muted2 = t.muted;
+const n = Math.min(10, Math.max(1, Number(this.props.beat ?? 1)));
+const B = {
+1: { kind: 'Hook', sub: 'Lãi suất Mỹ có thể tăng tiếp. Tỷ giá trong nước chịu tác động thế nào?', at: 6, lowerTitle: 'Hôm nay: Fed, USD và tỷ giá', lowerText: 'Bản tin 75–90 giây, cập nhật trước giờ mở cửa.', source: 'MAPS · Bản tin thị trường' },
+2: { kind: 'Quote', sub: 'Theo Financial Times, Fed nghiêng về tăng lãi suất dù chứng khoán biến động.', at: 7, lowerTitle: 'Bối cảnh', lowerText: 'Lạm phát Mỹ vẫn là mối lo chính của Fed.', source: 'Nguồn: Financial Times, 26/11/2026' },
+3: { kind: 'Stat', sub: 'Sáng 27/11, tỷ giá trung tâm lên 25.687 đồng mỗi USD, cao nhất từ trước đến nay.', at: 8, lowerTitle: 'Tỷ giá trung tâm', lowerText: 'Do Ngân hàng Nhà nước công bố mỗi sáng.', source: 'Nguồn: NHNN qua Thanh Niên, 27/11/2026' },
+4: { kind: 'Chain', sub: 'Lãi suất Mỹ cao giữ đồng USD mạnh, gây áp lực lên tiền đồng.', at: 5, lowerTitle: 'Chuỗi tác động', lowerText: 'Từ chính sách của Fed tới tỷ giá trong nước.', source: 'MAPS tổng hợp' },
+5: { kind: 'Tiles', sub: 'Chỉ số DXY quanh 103,65 điểm, lợi suất trái phiếu Mỹ 10 năm khoảng 4,85%.', at: 4, lowerTitle: 'Hai chỉ báo chính', lowerText: 'DXY đo sức mạnh USD; lợi suất UST phản ánh lãi suất dài hạn.', source: 'Nguồn: Yahoo Finance, 26–27/11/2026' },
+6: { kind: 'Chart', sub: 'Trong một tháng, chỉ số DXY tăng khoảng 1,7%.', at: 5, lowerTitle: 'Xu hướng', lowerText: 'USD vẫn giữ vị thế mạnh.', source: 'Nguồn: Yahoo Finance, 27/11/2026' },
+7: { kind: 'List', sub: 'Ba điều cần theo dõi: tỷ giá trung tâm, cuộc họp Fed và dòng vốn khối ngoại.', at: 7, lowerTitle: 'Lịch theo dõi', lowerText: 'Tỷ giá trung tâm công bố mỗi sáng.', source: 'MAPS tổng hợp' },
+8: { kind: 'Term', sub: 'DXY là chỉ số đo sức mạnh đồng USD so với rổ sáu đồng tiền chủ chốt.', at: 6, lowerTitle: 'Giải thích nhanh', lowerText: 'DXY tăng nghĩa là USD mạnh lên so với các đồng tiền lớn.', source: 'Nguồn: ICE' },
+9: { kind: 'Summary', sub: 'Tóm lại: USD mạnh, tỷ giá chịu áp lực, cần theo dõi sát chính sách.', at: 9, lowerTitle: 'Bản tin tiếp theo', lowerText: '9h30 sáng mai.', source: 'MAPS · Bản tin thị trường', disclaimer: true },
+10: { kind: 'Brand', sub: 'Mirae Asset hiện diện tại 21 quốc gia với 67 văn phòng trên toàn cầu.', at: 8, lowerTitle: 'MAPS · Mirae Asset Securities Vietnam', lowerText: 'Thành viên Tập đoàn Tài chính Mirae Asset.', source: 'Nguồn: masvn.com', disclaimer: true }
+};
+const raw = B[n];
+const b = Object.assign({}, raw, { num: String(n).padStart(2, '0'), isHook: raw.kind === 'Hook', isQuote: raw.kind === 'Quote', isStat: raw.kind === 'Stat', isChain: raw.kind === 'Chain', isTiles: raw.kind === 'Tiles', isChart: raw.kind === 'Chart', isList: raw.kind === 'List', isTerm: raw.kind === 'Term', isSummary: raw.kind === 'Summary', isBrand: raw.kind === 'Brand', disclaimer: !!raw.disclaimer });
+const words = raw.sub.split(' ').map((text, i) => {
+let style;
+if (i < raw.at) style = 'color: ' + t.subFg + ';';
+else if (i === raw.at) {
+if (t.subMode === 'pill') style = 'color: #FFFFFF; background: ' + t.subActive + '; padding: 1px 4px; border-radius: 3px;';
+else if (t.subMode === 'underline') style = 'color: ' + t.subFg + '; border-bottom: 3px solid ' + t.subActive + ';';
+else style = 'color: ' + t.subActive + ';';
+} else style = 'color: ' + t.subDim + '; font-weight: 400;';
+return { text, style };
+});
+return {
+t, b, words, guides: this.props.guides ?? true,
+chain: [
+{ i: '1', label: 'Fed giữ lãi suất cao' },
+{ i: '2', label: 'USD mạnh lên' },
+{ i: '3', label: 'Áp lực lên tiền đồng' },
+{ i: '4', label: 'Dư địa giảm lãi suất hẹp lại' }
+],
+tiles: [
+{ label: 'DXY', value: '103,65', when: '27/11 · 9h47' },
+{ label: 'UST 10 NĂM', value: '4,85%', when: '26/11' }
+],
+watch: [
+{ i: '01', label: 'Tỷ giá trung tâm NHNN mỗi sáng' },
+{ i: '02', label: 'Cuộc họp chính sách của Fed' },
+{ i: '03', label: 'Dòng vốn khối ngoại' }
+],
+summary: ['USD giữ vị thế mạnh', 'Tỷ giá chịu áp lực tăng', 'Theo dõi Fed và NHNN'],
+mas: [
+{ value: '976,4 tỷ USD', label: 'Tài sản quản lý (Q2/2026)' },
+{ value: '67', label: 'Văn phòng toàn cầu' },
+{ value: '21', label: 'Quốc gia hiện diện' },
+{ value: '1997', label: 'Năm thành lập' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

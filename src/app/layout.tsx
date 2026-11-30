@@ -6,13 +6,14 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "vietnamese"] });
 
 export const metadata: Metadata = {
-  title: { default: "Kho AI · Kho repo và Kho skill cho Claude", template: "%s · Kho AI" },
+  title: { default: "Kho AI · Kho skill, Kho repo và Tool AI", template: "%s · Kho AI" },
   description: "Tuyển tập repo GitHub mã nguồn mở có giới thiệu tiếng Việt, và kho skill dùng chung để cài cho Claude.",
 };
 
 const MENU = [
   { href: "/kho-skill", ten: "Kho skill" },
   { href: "/kho-repo", ten: "Kho repo" },
+  { href: "/kho-tool-ai", ten: "Tool AI" },
   { href: "/huong-dan", ten: "Hướng dẫn" },
 ];
 
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16">{children}</main>
         <footer className="border-t border-vien py-6 text-center text-[13px] text-chu-phu">
-          Kho AI · Số sao lấy từ GitHub · Skill bên ngoài thuộc về tác giả gốc, xem giấy phép tại kho nguồn
+          Kho AI · Số sao lấy từ GitHub, làm mới hằng tuần · Skill, repo và tin bên ngoài thuộc về tác giả gốc, xem giấy phép tại nguồn
         </footer>
       </body>
     </html>

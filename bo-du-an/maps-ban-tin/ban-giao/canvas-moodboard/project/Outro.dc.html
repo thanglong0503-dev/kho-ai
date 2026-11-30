@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mười phương án outro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1692px; height: 1980px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 26px; background: #FBFAF7; color: #1A1A1A; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid #1A1A1A; padding-bottom: 14px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B85A0C;">OUTRO 16 GIÂY · BẢN ĐỒ NATURAL EARTH · CHẠY THẬT · KHUNG 1080×1920</span>
+<h1 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 40px; color: #03294E;">Mười cách đi từ bản đồ thế giới về Việt Nam</h1>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-shrink: 0;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: #03294E; min-width: 92px; text-align: right;">{{clock}}</span>
+<button type="button" onClick="{{j1}}" style="height: 40px; padding: 0 12px; border: 1px solid #03294E; background: #FFFFFF; color: #03294E; font-size: 13px; font-weight: 700; cursor: pointer;">Toàn cầu</button>
+<button type="button" onClick="{{j2}}" style="height: 40px; padding: 0 12px; border: 1px solid #03294E; background: #FFFFFF; color: #03294E; font-size: 13px; font-weight: 700; cursor: pointer;">Chuyển cảnh</button>
+<button type="button" onClick="{{j3}}" style="height: 40px; padding: 0 12px; border: 1px solid #03294E; background: #FFFFFF; color: #03294E; font-size: 13px; font-weight: 700; cursor: pointer;">Việt Nam</button>
+<button type="button" onClick="{{safeToggle}}" style="height: 40px; padding: 0 12px; border: 1px solid #C0392B; background: {{safeBg}}; color: {{safeFg}}; font-size: 13px; font-weight: 700; cursor: pointer;">Vùng an toàn</button>
+<button type="button" onClick="{{toggle}}" style="height: 40px; padding: 0 18px; border: 1px solid #03294E; background: #03294E; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; min-width: 96px;">{{btn}}</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, 300px); gap: 28px 24px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background: #03294E;">
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: scale(0.277778); overflow: hidden; color: #FFFFFF; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px); background-size: 72px 72px;">
+
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 800px; backface-visibility: hidden; {{o.wg}}">
+<img src="/_blob/3347ad58941678b971464f5bd0a64e18" alt="Bản đồ thế giới Natural Earth, Việt Nam tô cam" style="position: absolute; left: 0; top: 0; width: 1800px; height: 745px; max-width: none; transform-origin: 0 0; {{o.world}}">
+<div style="position: absolute; left: 0; top: 0; width: 1400px; height: 1241px; transform-origin: 0 0; {{o.asia}}"><img src="/_blob/38db02dd457a9d5dccf262c51d1019e3" alt="Bản đồ châu Á Natural Earth" style="display: block; width: 1400px; height: 1241px; max-width: none; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 47% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 70% 70% at 47% 52%, #000 55%, transparent 100%);"></div>
+<div style="position: absolute; left: 40px; top: 480px; width: 520px; height: 520px; background-image: url('/_blob/2df696928d3f0832483c0bcb73284af9'); background-repeat: no-repeat; background-size: 12480px 520px; transform-origin: 260px 251px; {{o.globe}}"></div>
+<div style="position: absolute; left: 60px; top: 410px; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: 4px; color: #F58220; {{o.gk}}">TẬP ĐOÀN TÀI CHÍNH MIRAE ASSET</div>
+<div style="position: absolute; {{o.hero}}"><div style="font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1;">{{o.hv}}</div><div style="margin-top: 10px; font-size: 28px; line-height: 1.3; color: #C9D6E4;">{{o.hls}}</div></div>
+<div style="position: absolute; display: grid; gap: 20px; {{o.row}}"><sc-for list="{{o.stats}}" as="s" hint-placeholder-count="3"><div style="border-top: 4px solid #F58220; padding-top: 12px; {{s.st}}"><div style="font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1;">{{s.v}}</div><div style="margin-top: 6px; font-size: 24px; color: #C9D6E4;">{{s.l}}</div></div></sc-for></div>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 800px; backface-visibility: hidden; {{o.wv}}">
+<div style="position: absolute; left: 0; top: 0; width: 1000px; height: 1150px; transform-origin: 0 0; {{o.vn}}">
+<img src="/_blob/47bcf7f1dd9c7a5b1c3a78435f1a5330" alt="Bản đồ Việt Nam Natural Earth" style="position: absolute; left: 0; top: 0; width: 1000px; height: 1150px; max-width: none; -webkit-mask-image: radial-gradient(ellipse 72% 68% at 42% 47%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 72% 68% at 42% 47%, #000 70%, transparent 100%);">
+<svg width="1000" height="1150" style="position: absolute; left: 0; top: 0; overflow: visible; {{o.vnd}}">
+<circle cx="318" cy="190" r="10" fill="#FFFFFF"></circle><text x="338" y="202" fill="#FFFFFF" font-size="34" font-weight="700" font-family="Inter, Arial, sans-serif">Hà Nội</text>
+<circle cx="453" cy="531" r="10" fill="#FFFFFF"></circle><text x="473" y="543" fill="#FFFFFF" font-size="34" font-weight="700" font-family="Inter, Arial, sans-serif">Đà Nẵng</text>
+<circle cx="365" cy="891" r="10" fill="#FFFFFF"></circle><text x="345" y="903" fill="#FFFFFF" font-size="34" font-weight="700" text-anchor="end" font-family="Inter, Arial, sans-serif">TP.HCM</text>
+<circle cx="674" cy="500" r="26" fill="none" stroke="#F58220" stroke-width="4" opacity="0.6"></circle><circle cx="674" cy="500" r="11" fill="#F58220"></circle><text x="674" y="452" fill="#F58220" font-size="36" font-weight="800" text-anchor="middle" font-family="Inter, Arial, sans-serif">QĐ Hoàng Sa</text>
+<circle cx="793" cy="945" r="26" fill="none" stroke="#F58220" stroke-width="4" opacity="0.6"></circle><circle cx="793" cy="945" r="11" fill="#F58220"></circle><text x="793" y="1010" fill="#F58220" font-size="36" font-weight="800" text-anchor="middle" font-family="Inter, Arial, sans-serif">QĐ Trường Sa</text>
+</svg>
+</div>
+<img src="/_blob/cc7f79c1afb6bbe8479e32d112ceaebf" alt="Hình Việt Nam tách khỏi bản đồ" style="position: absolute; left: 0; top: 0; width: 1000px; height: 1150px; max-width: none; transform-origin: 0 0; {{o.solo}}">
+<div style="position: absolute; left: 60px; top: 410px; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: 4px; color: #F58220; {{o.vk}}">CHỨNG KHOÁN MIRAE ASSET VIỆT NAM</div>
+<div style="position: absolute; left: 580px; top: 476px; width: 380px; display: flex; flex-direction: column; gap: 14px;"><sc-for list="{{o.cards}}" as="c" hint-placeholder-count="4"><div style="box-sizing: border-box; padding: 14px 0 14px 22px; border-left: 5px solid #F58220; background: rgba(255,255,255,0.07); {{c.st}}"><div style="font-size: 60px; font-weight: 800; letter-spacing: -2px; line-height: 1;">{{c.v}}</div><div style="margin-top: 6px; font-size: 24px; color: #C9D6E4;">{{c.l}}</div></div></sc-for></div>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; width: 1400px; height: 1241px; transform-origin: 0 0; {{o.arc}}"><svg width="1400" height="1241" style="position: absolute; left: 0; top: 0; overflow: visible;"><path d="M989 276 Q1080 640 659 697" fill="none" stroke="#F58220" stroke-width="7" stroke-linecap="round" stroke-dasharray="720 720" style="stroke-dashoffset: {{o.dash}};"></path></svg></div>
+<div style="position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 7px rgba(255,255,255,0.25); {{o.pin}}"><span style="position: absolute; left: 32px; top: -9px; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: 2px; color: #FFFFFF;">{{o.pint}}</span></div>
+<div style="position: absolute; box-sizing: border-box; border-radius: 50%; border: 5px solid #F58220; {{o.ring}}"></div>
+<div style="position: absolute; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: 2px; color: #F58220; {{o.rlab}}">{{o.rlt}}</div>
+<div style="position: absolute; box-sizing: border-box; border: 5px solid #F58220; transform-origin: 50% 50%; {{o.inset}}"><span style="position: absolute; left: -5px; top: -44px; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: 2px; color: #F58220;">VIỆT NAM</span></div>
+<div style="position: absolute; box-sizing: border-box; border-radius: 50%; border: 6px solid transparent; box-shadow: 0 0 0 4000px #03294E; {{o.iris}}"></div>
+<div style="position: absolute; top: 250px; height: 930px; width: 3px; background: #F58220; {{o.vl}}"></div>
+<div style="position: absolute; height: 3px; background: #F58220; {{o.hline}}"></div>
+<div style="position: absolute; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; color: #F58220; {{o.vlab}}">106°Đ</div>
+<div style="position: absolute; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; color: #F58220; {{o.hlab}}">16°B</div>
+<div style="position: absolute; left: 560px; top: 1104px; width: 400px; text-align: right; font-family: 'IBM Plex Mono', monospace; color: #F58220; {{o.hud}}"><div style="font-size: 30px; font-weight: 600; letter-spacing: 2px;">16°B · 106°Đ</div><div style="margin-top: 6px; font-size: 24px; color: #C9D6E4;">THU PHÓNG {{o.hudt}}</div></div>
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 470px; {{o.tl}}">
+<span style="position: absolute; left: 60px; top: 392px; font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; {{o.ty0}}">1997</span>
+<span style="position: absolute; left: 370px; top: 392px; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; {{o.ty1}}">2007</span>
+<span style="position: absolute; right: 120px; top: 392px; font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; {{o.ty2}}">2026</span>
+<div style="position: absolute; left: 60px; top: 446px; width: 900px; height: 3px; background: rgba(255,255,255,0.35);"></div>
+<div style="position: absolute; top: 436px; width: 22px; height: 22px; border-radius: 50%; background: #F58220; {{o.tlm}}"></div>
+</div>
+
+<img src="/_blob/054ffaf8d89a09b4cd2160da6f20839d" alt="Mirae Asset" style="position: absolute; left: 60px; top: 300px; width: 254px; height: 80px;">
+<div style="position: absolute; right: 140px; top: 318px; white-space: nowrap; font-size: 26px; font-weight: 700; letter-spacing: 1px; opacity: 0.5;">MAPS - Kinh Doanh Số</div>
+<div style="position: absolute; left: 60px; top: 1196px; width: 900px; text-align: center; font-size: 54px; font-weight: 800; line-height: 1.4; {{o.subSt}}"><sc-for list="{{o.subLines}}" as="ln" hint-placeholder-count="2"><div><sc-for list="{{ln.ws}}" as="w" hint-placeholder-count="5"><span style="padding: 0 5px; {{w.st}}">{{w.w}}</span></sc-for></div></sc-for></div>
+<div style="position: absolute; left: 60px; top: 1392px; width: 900px; font-size: 24px; line-height: 1.4; color: #9FB3C8; {{o.srcSt}}">{{o.src}}</div>
+
+<div style="position: absolute; inset: 0; pointer-events: none; {{safe}}">
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 250px; background: rgba(231,76,60,0.28); border-bottom: 4px dashed #E74C3C;"></div>
+<div style="position: absolute; left: 0; top: 1500px; width: 1080px; height: 420px; background: rgba(231,76,60,0.28); border-top: 4px dashed #E74C3C;"></div>
+<div style="position: absolute; left: 960px; top: 250px; width: 120px; height: 1250px; background: rgba(231,76,60,0.28); border-left: 4px dashed #E74C3C;"></div>
+<div style="position: absolute; left: 0; top: 1187px; width: 1080px; height: 0; border-top: 4px dashed #F5C518;"></div>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: baseline;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #B85A0C;">{{o.no}}</span><span style="font-size: 16px; line-height: 1.3; font-weight: 800; color: #03294E;">{{o.name}}</span><span style="padding: 2px 8px; font-size: 11px; font-weight: 800; white-space: nowrap; {{o.tagSt}}">{{o.tag}}</span></div>
+<span style="min-height: 78px; font-size: 13px; line-height: 1.5; color: #48535B;">{{o.desc}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px; border-top: 1px solid #D9D4C7; padding-top: 8px;"><sc-for list="{{o.beats}}" as="b" hint-placeholder-count="3"><span style="font-size: 12px; line-height: 1.45; color: #1A1A1A;"><b style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #B85A0C;">{{b.t}}</b> {{b.d}}</span></sc-for></div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; padding: 26px 30px; background: #03294E; color: #FFFFFF;">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #F58220;">ĐỀ XUẤT CỦA EM</span>
+<span style="font-family: 'Noto Serif', Georgia, serif; font-size: 26px; line-height: 1.3; font-weight: 700;">Phương án 02 làm chuẩn: địa cầu Natural Earth xoay về Việt Nam</span>
+<span style="font-size: 14px; line-height: 1.6; color: #C9D6E4;">Dự phòng: 01 nếu muốn gọn nhất, 03 khi cần kể chuyện Seoul 1997 → Việt Nam 2007.</span>
+</div>
+<span style="font-size: 15px; line-height: 1.6; color: #C9D6E4;">Địa cầu thật cho cảm giác "tập đoàn toàn cầu" rõ nhất mà không cần thêm chữ. Bố cục trái là bản đồ, phải là số liệu được giữ nguyên từ đầu đến cuối, nên mắt người xem không phải tìm lại. Cả 10 phương án kết thúc ở cùng một khung Việt Nam: bản đồ có Hà Nội, Đà Nẵng, TP.HCM, quần đảo Hoàng Sa, Trường Sa và 4 thẻ số liệu. Vì vậy đổi phương án chỉ thay 2–3 giây chuyển cảnh. Bấm "Vùng an toàn" để soát bố cục: chữ, logo và phụ đề đều nằm ngoài vùng đỏ.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1692,"height":1980}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, playing: true, safe: false }; }
+componentDidMount() { this.timer = setInterval(() => { if (this.state.playing) this.setState({ t: (this.state.t + 0.08) % 16 }); }, 80); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const t = this.state.t;
+const cl = (x) => Math.max(0, Math.min(1, x)), seg = (x, a, b) => cl((x - a) / (b - a));
+const eio = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = (x) => 1 - Math.pow(1 - x, 3);
+const eob = (x) => { const s = 1.6; x = cl(x) - 1; return 1 + x * x * ((s + 1) * x + s); };
+const lerp = (a, b, u) => a + (b - a) * u, lg = (a, b, u) => a * Math.pow(b / a, u), l2 = (A, B, u) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u)];
+const f = (n) => n.toFixed(1) + 'px', op = (v) => 'opacity:' + cl(v).toFixed(3) + ';', HIDE = 'display:none;';
+// Ba lop ban do cung phep chieu Natural Earth, neo tai Viet Nam (106E, 16N). k = do phong tuong doi.
+const WM = { k: 1, ax: 683, ay: 330 }, AS = { k: 3.368, ax: 659, ay: 697 }, VM = { k: 11.8, ax: 325, ay: 535 };
+const Z0 = 0.5, S0 = [401.5, 635], Z1 = 6.136, S1 = [209, 748];
+const tf = (m, Z, S) => { const s = Z / m.k; return 'transform:translate(' + f(S[0] - m.ax * s) + ',' + f(S[1] - m.ay * s) + ') scale(' + s.toFixed(4) + ');'; };
+const camOp = (Z) => { const a = eio(seg(Z, 2.0, 2.8)), b = eio(seg(Z, 4.6, 6.0)); return [1 - a, a * (1 - b), b]; };
+const cam = (o, Z, S, m) => { const c = camOp(Z); o.world = tf(WM, Z, S) + op(c[0] * m[0]); o.asia = tf(AS, Z, S) + op(c[1] * m[1]); o.vn = tf(VM, Z, S) + op(c[2] * m[2]); };
+const drift = (x, end) => Z0 * (0.965 + 0.035 * eio(seg(x, 0, end || 5.6)));
+const fadeIn = eo(seg(t, 0, 0.6));
+const glob = (o, a, b, lay) => {
+  const out = 1 - seg(t, a, b), h = eob(seg(t, 0.8, 1.6)), G = lay === 'globe';
+  o.gk = op(eo(seg(t, 0.2, 0.7)) * out);
+  o.hero = (G ? 'left:600px;top:480px;width:360px;text-align:left;' : 'left:60px;top:856px;width:900px;text-align:center;') + op(eo(seg(t, 0.8, 1.1)) * out) + 'transform:translateY(' + f(lerp(50, 0, h)) + ');';
+  o.hv = G ? '976,4' : '976,4 tỷ USD';
+  o.hls = G ? 'tỷ USD tài sản quản lý · Q2/2026' : 'tài sản quản lý · Q2/2026';
+  o.row = G ? 'left:600px;top:700px;width:360px;grid-template-columns:minmax(0,1fr);text-align:left;' : 'left:60px;top:1030px;width:900px;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;';
+  o.stats = [[67, 'văn phòng'], [21, 'quốc gia'], [1997, 'năm thành lập']].map((v, i) => {
+    const s = seg(t, 2 + 0.3 * i, 2.6 + 0.3 * i);
+    return { v: i < 2 ? String(Math.round(v[0] * eo(seg(t, 2 + 0.3 * i, 3.2 + 0.3 * i)))) : '1997', l: v[1], st: op(eo(s) * out) + 'transform:translateY(' + f(lerp(30, 0, eob(s))) + ');' };
+  });
+};
+const vt = (o, a) => {
+  o.vk = op(eo(seg(t, a, a + 0.5)));
+  o.cards = [['2007', 'thành lập tại Việt Nam'], ['6.590,5', 'tỷ đồng vốn điều lệ'], ['100%', 'vốn nước ngoài'], ['10', 'chi nhánh']].map((c, i) => {
+    const s = seg(t, a + 0.3 + 0.3 * i, a + 0.9 + 0.3 * i), n = eo(seg(t, a + 0.3 + 0.3 * i, a + 1.5 + 0.3 * i));
+    const v = i === 2 ? Math.round(100 * n) + '%' : (i === 3 ? String(Math.round(10 * n)) : c[0]);
+    return { v, l: c[1], st: op(eo(s)) + 'transform:translateX(' + f(lerp(60, 0, eob(s))) + ');' };
+  });
+  o.vnd = op(eo(seg(t, a + 0.4, a + 1)));
+};
+const ring = (o, S, a, b, label) => {
+  if (t < a || t > b) return;
+  const ph = ((t - a) % 1.4) / 1.4, r = 14 + 44 * ph, fd = seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b));
+  o.ring = 'display:block;left:' + f(S[0] - r) + ';top:' + f(S[1] - r) + ';width:' + f(2 * r) + ';height:' + f(2 * r) + ';' + op((1 - ph) * fd);
+  if (label) { o.rlab = 'display:block;left:' + f(S[0] + 34) + ';top:' + f(S[1] - 17) + ';' + op(fd); o.rlt = label; }
+};
+const pin = (o, Z, S, v, label) => { const p = [S[0] + 110 * Z, S[1] - 125 * Z]; o.pin = 'display:block;left:' + f(p[0] - 9) + ';top:' + f(p[1] - 9) + ';' + op(v); o.pint = label; };
+const G = [['Quản', 'lý', '976,4', 'tỷ', 'USD,'], ['có', 'mặt', 'tại', '21', 'quốc', 'gia']];
+const V = [['Tại', 'Việt', 'Nam', 'từ', '2007,'], ['vốn', '6.590,5', 'tỷ', 'đồng']];
+const subs = (sw) => {
+  const isV = t >= sw, L = isV ? V : G, a = isV ? sw + 0.6 : 0.8, b = isV ? sw + 4.6 : 5.0;
+  const p = seg(t, a, b) * (L[0].length + L[1].length); let k = 0;
+  const vis = isV ? eo(seg(t, sw, sw + 0.3)) : 1 - seg(t, sw - 1.2, sw - 0.8);
+  return { st: op(vis), lines: L.map((ws) => ({ ws: ws.map((w) => { const d = p - k++; return { w, st: d >= 1 ? 'color:#FFFFFF;' : (d > 0 ? 'color:#FFFFFF;background-image:linear-gradient(#F58220,#F58220);background-repeat:no-repeat;background-position:0 88%;background-size:' + Math.round(100 * Math.min(1, d * 1.6)) + '% 40%;' : 'color:#7F97B2;') }; }) })) };
+};
+const base = () => ({ wg: '', wv: '', world: HIDE, asia: HIDE, globe: HIDE, vn: HIDE, vnd: 'opacity:0;', solo: HIDE, arc: HIDE, dash: '720', pin: HIDE, pint: '', ring: HIDE, rlab: HIDE, rlt: '', inset: HIDE, iris: HIDE, vl: HIDE, hline: HIDE, vlab: HIDE, hlab: HIDE, tl: HIDE, tlm: '', ty0: '', ty1: '', ty2: '', hud: HIDE, hudt: '' });
+const OPTS = [
+  { name: 'Đẩy máy thẳng vào Việt Nam', tag: 'AN TOÀN', desc: 'Camera đẩy liền mạch qua 3 lớp bản đồ Natural Earth: thế giới → châu Á → Việt Nam. Gọn, dễ dựng hằng ngày, không bao giờ lỗi.', beats: [['0–5,6s', 'số tập đoàn trên bản đồ thế giới'], ['5,6–8,4s', 'đẩy máy, vòng cam giữ ở Việt Nam'], ['8,4s→', 'bản đồ VN + 4 thẻ số liệu']], fn: (o) => {
+    const u = eio(seg(t, 5.6, 8.4)), Z = t < 5.6 ? drift(t) : lg(Z0, Z1, u), S = l2(S0, S1, u);
+    cam(o, Z, S, [fadeIn, 1, 1]); glob(o, 5.2, 5.8, 'w'); ring(o, S, 1, 5.6, 'VIỆT NAM'); vt(o, 8.4); return 7.0; } },
+  { name: 'Địa cầu xoay về Việt Nam', tag: 'ĐỀ XUẤT', desc: 'Quả địa cầu Natural Earth xoay từ châu Mỹ qua châu Âu về châu Á trong khi số tập đoàn hiện bên phải, rồi lao thẳng vào Việt Nam.', beats: [['0–5,2s', 'địa cầu xoay, số tập đoàn đếm lên'], ['5,6–8,6s', 'phóng vào VN, đổi sang bản đồ phẳng'], ['8,6s→', 'giữ bố cục trái bản đồ, phải số liệu']], fn: (o) => {
+    const fr = Math.round(23 * eio(seg(t, 0.3, 5.2))), gs = lg(1, 3.3, eio(seg(t, 5.6, 7.0)));
+    o.globe = 'display:block;background-position:' + (-fr * 520) + 'px 0;transform:scale(' + gs.toFixed(4) + ');' + op(fadeIn * (1 - seg(t, 6.6, 7.1)));
+    const u = eio(seg(t, 6.6, 8.6)), Z = lg(2.5, Z1, u), S = l2([300, 731], S1, u), b = eio(seg(Z, 4.6, 6.0));
+    o.asia = tf(AS, Z, S) + op(seg(t, 6.5, 7.0) * (1 - b)); o.vn = tf(VM, Z, S) + op(b);
+    glob(o, 5.2, 5.8, 'globe'); ring(o, [300, 731], 4.4, 5.8, ''); vt(o, 8.6); return 7.0; } },
+  { name: 'Đường bay Seoul → Việt Nam', tag: '', desc: 'Kể câu chuyện: trụ sở Seoul thành lập 1997, vệt cam bay xuống Việt Nam năm 2007, rồi camera hạ cánh vào bản đồ Việt Nam.', beats: [['0–5,4s', 'bản đồ thế giới, chấm Seoul sáng'], ['5,4–7,6s', 'thu về châu Á, vệt bay Seoul → VN'], ['7,8s→', 'hạ cánh vào bản đồ Việt Nam']], fn: (o) => {
+    const M = [400, 960], u1 = eio(seg(t, 5.4, 6.6)), u2 = eio(seg(t, 7.8, 9.2)); let Z, S;
+    if (t < 7.8) { Z = t < 5.4 ? drift(t, 5.4) : lg(Z0, 2.9, u1); S = l2(S0, M, u1); } else { Z = lg(2.9, Z1, u2); S = l2(M, S1, u2); }
+    cam(o, Z, S, [fadeIn, 1, 1]);
+    o.arc = 'display:block;' + tf(AS, Z, S) + op(seg(t, 6.2, 6.5) * (1 - seg(t, 8.8, 9.2))); o.dash = (720 * (1 - eio(seg(t, 6.4, 7.6)))).toFixed(1);
+    pin(o, Z, S, seg(t, 1, 1.4) * (1 - seg(t, 8.6, 9)), 'SEOUL · 1997'); ring(o, S, 6.8, 9.2, 'VIỆT NAM · 2007');
+    glob(o, 5.0, 5.6, 'w'); vt(o, 9.0); return 7.8; } },
+  { name: 'Khung kính lúp', tag: '', desc: 'Khung cam khoanh Việt Nam trên bản đồ thế giới rồi nở ra thành bản đồ Việt Nam, như trang bản đồ phụ trong atlas.', beats: [['0–5,2s', 'số tập đoàn trên bản đồ thế giới'], ['5,2–7,8s', 'khung cam khoanh rồi nở to'], ['8,2s→', 'khung tan, hiện số liệu VN']], fn: (o) => {
+    o.world = tf(WM, drift(t), S0) + op(fadeIn * (1 - 0.75 * seg(t, 5.6, 6.2)) * (1 - seg(t, 7.0, 7.8)));
+    const r0 = [367.7, 579, 104, 120], r1 = [40, 470, 520, 598], u = eio(seg(t, 6.3, 7.8)), r = r0.map((v, i) => lerp(v, r1[i], u)), ap = seg(t, 5.2, 5.6);
+    o.inset = 'display:block;left:' + f(r[0]) + ';top:' + f(r[1]) + ';width:' + f(r[2]) + ';height:' + f(r[3]) + ';transform:scale(' + (t < 6.3 ? lerp(1.5, 1, eob(ap)) : 1).toFixed(3) + ');' + op(ap * (1 - seg(t, 8.0, 8.6)));
+    o.vn = 'transform:translate(' + f(r[0]) + ',' + f(r[1]) + ') scale(' + (r[2] / 1000).toFixed(4) + ');' + op(seg(t, 6.2, 6.7));
+    glob(o, 5.0, 5.6, 'w'); vt(o, 8.2); return 7.2; } },
+  { name: 'Cuộn dọc như lướt tin', tag: '', desc: 'Trang toàn cầu trượt lên, trang Việt Nam đẩy lên từ dưới, đúng thói quen vuốt video ngắn. Nhịp nhanh nhất trong 10 phương án.', beats: [['0–5,8s', 'trang toàn cầu'], ['5,8–7,2s', 'cuộn lên, vạch cam nối hai trang'], ['7,0s→', 'thẻ số liệu VN trượt vào']], fn: (o) => {
+    const u = eio(seg(t, 5.8, 7.2));
+    o.world = tf(WM, drift(t), S0) + op(fadeIn); o.vn = tf(VM, Z1, S1) + op(1);
+    o.wg = 'transform:translateY(' + f(-1920 * u) + ');'; o.wv = 'transform:translateY(' + f(1920 * (1 - u)) + ');';
+    o.hline = 'display:block;left:0;width:1080px;top:' + f(1920 * (1 - u) + 392) + ';' + op(seg(t, 5.8, 6.0) * (1 - seg(t, 7.1, 7.4)));
+    glob(o, 99, 100, 'w'); vt(o, 7.0); return 6.6; } },
+  { name: 'Lật trang', tag: '', desc: 'Trang toàn cầu lật như một tờ báo, mặt sau là trang Việt Nam. Hợp với ngôn ngữ "tờ báo sống" đã duyệt.', beats: [['0–5,8s', 'trang toàn cầu'], ['5,8–7,5s', 'lật trang quanh trục giữa'], ['7,2s→', 'trang Việt Nam, thẻ trượt vào']], fn: (o) => {
+    const a = eio(seg(t, 5.8, 6.6)), b = eo(seg(t, 6.6, 7.5));
+    o.wg = 'transform:perspective(2400px) rotateY(' + (-90 * a).toFixed(2) + 'deg);' + (t >= 6.6 ? 'visibility:hidden;' : '');
+    o.wv = 'transform:perspective(2400px) rotateY(' + (90 * (1 - b)).toFixed(2) + 'deg);' + (t < 6.6 ? 'visibility:hidden;' : '');
+    o.world = tf(WM, drift(t), S0) + op(fadeIn); o.vn = tf(VM, Z1, S1) + op(1);
+    glob(o, 99, 100, 'w'); vt(o, 7.2); return 6.6; } },
+  { name: 'Dòng thời gian 1997 → 2026', tag: '', desc: 'Thước năm dưới logo dẫn đường cho bản đồ: 1997 Seoul, 2007 Việt Nam, 2026 hôm nay. Biến số liệu thành một câu chuyện phát triển.', beats: [['0–5,4s', '1997 · Seoul trên bản đồ thế giới'], ['5,4–7,4s', '2007 · thu về châu Á, VN nhấp nháy'], ['7,4s→', '2026 · bản đồ VN + số liệu']], fn: (o) => {
+    const M = [430, 880], u1 = eio(seg(t, 5.4, 6.6)), u2 = eio(seg(t, 7.4, 8.6)); let Z, S;
+    if (t < 7.4) { Z = t < 5.4 ? drift(t, 5.4) : lg(Z0, 2.9, u1); S = l2(S0, M, u1); } else { Z = lg(2.9, Z1, u2); S = l2(M, S1, u2); }
+    cam(o, Z, S, [fadeIn, 1, 1]);
+    const X = [71, 370.3, 949], mx = t < 7.4 ? lerp(X[0], X[1], u1) : lerp(X[1], X[2], u2), yi = t < 6.0 ? 0 : (t < 8.0 ? 1 : 2);
+    o.tl = 'display:block;' + op(eo(seg(t, 0.2, 0.7))); o.tlm = 'left:' + f(mx - 11) + ';';
+    o.ty0 = yi === 0 ? 'color:#F58220;' : 'color:#7F97B2;'; o.ty1 = yi === 1 ? 'color:#F58220;' : 'color:#7F97B2;'; o.ty2 = yi === 2 ? 'color:#F58220;' : 'color:#7F97B2;';
+    pin(o, Z, S, seg(t, 0.8, 1.2) * (1 - seg(t, 5.4, 5.8)), 'SEOUL · 1997'); ring(o, S, 6.0, 7.8, 'VIỆT NAM · 2007');
+    glob(o, 5.0, 5.6, 'w'); o.gk = 'opacity:0;'; vt(o, 8.4); o.vk = 'opacity:0;'; return 7.4; } },
+  { name: 'Tọa độ 16°B · 106°Đ', tag: '', desc: 'Kinh tuyến và vĩ tuyến cam quét tìm Việt Nam như máy định vị, đồng hồ phóng đại chạy theo camera. Cảm giác dữ liệu, chính xác.', beats: [['0–4,9s', 'số tập đoàn trên bản đồ thế giới'], ['4,9–6,0s', 'hai đường cam quét, chốt tọa độ'], ['6,2–8,6s', 'phóng theo tâm ngắm vào VN']], fn: (o) => {
+    const u = eio(seg(t, 6.2, 8.6)), Z = t < 6.2 ? drift(t, 6.2) : lg(Z0, Z1, u), S = l2(S0, S1, u);
+    cam(o, Z, S, [fadeIn, 1, 1]);
+    const vf = seg(t, 4.9, 5.1) * (1 - seg(t, 8.6, 9.2)), hf = seg(t, 5.3, 5.5) * (1 - seg(t, 8.6, 9.2));
+    const vx = t < 6.2 ? lerp(60, S[0], eio(seg(t, 4.9, 5.7))) : S[0], hy = t < 6.2 ? lerp(250, S[1], eio(seg(t, 5.3, 6.0))) : S[1];
+    if (vf > 0) { o.vl = 'display:block;left:' + f(vx - 1.5) + ';' + op(vf); o.vlab = 'display:block;left:' + f(vx + 12) + ';top:262px;' + op(vf); }
+    if (hf > 0) { o.hline = 'display:block;left:0;width:960px;top:' + f(hy - 1.5) + ';' + op(hf); o.hlab = 'display:block;left:70px;top:' + f(hy - 44) + ';' + op(hf); }
+    o.hud = 'display:block;' + op(seg(t, 5.8, 6.2) * (1 - seg(t, 8.6, 9.2))); o.hudt = '×' + (Z / Z0).toFixed(1).replace('.', ',');
+    glob(o, 5.0, 5.6, 'w'); vt(o, 8.6); return 7.2; } },
+  { name: 'Màn mống mắt', tag: '', desc: 'Vòng tròn khép lại trên Việt Nam như ống kính điện ảnh, bên trong lỗ nhỏ camera phóng nhanh, rồi mở ra bản đồ Việt Nam.', beats: [['0–5,4s', 'số tập đoàn, vòng cam nhấp ở VN'], ['5,4–7,2s', 'khép vòng, phóng bên trong'], ['7,2–8,2s', 'mở vòng ra bản đồ VN']], fn: (o) => {
+    const u = eio(seg(t, 6.0, 7.2)), Z = t < 6.0 ? drift(t) : lg(Z0, Z1, u), S = l2(S0, S1, u);
+    cam(o, Z, S, [fadeIn, 1, 1]);
+    if (t >= 5.4 && t < 8.2) { const r = t < 6.2 ? lg(1500, 80, eio(seg(t, 5.4, 6.2))) : (t < 7.2 ? 80 : lg(80, 1500, eio(seg(t, 7.2, 8.2))));
+      o.iris = 'display:block;left:' + f(S[0] - r) + ';top:' + f(S[1] - r) + ';width:' + f(2 * r) + ';height:' + f(2 * r) + ';border-color:rgba(245,130,32,' + (seg(t, 5.9, 6.2) * (1 - seg(t, 7.2, 7.6))).toFixed(2) + ');'; }
+    ring(o, S, 1, 5.4, 'VIỆT NAM'); glob(o, 5.4, 6.0, 'w'); vt(o, 8.0); return 7.4; } },
+  { name: 'Hình chữ S nhấc khỏi bản đồ', tag: '', desc: 'Riêng hình Việt Nam nhấc khỏi bản đồ thế giới với bóng đổ, bay lên phóng to vào vị trí, rồi các nước láng giềng hiện mờ quanh.', beats: [['0–5,4s', 'số tập đoàn trên bản đồ thế giới'], ['5,4–7,8s', 'hình VN nhấc lên, bay vào vị trí'], ['7,8s→', 'bản đồ đủ, số liệu VN']], fn: (o) => {
+    o.world = tf(WM, drift(t), S0) + op(fadeIn * (1 - 0.8 * seg(t, 5.4, 6.0)) * (1 - seg(t, 6.8, 7.6)));
+    const u = eio(seg(t, 6.0, 7.8)), Z = lg(Z0, Z1, u), S = l2(S0, S1, u), sc = Z / VM.k, lift = Math.sin(Math.PI * seg(t, 5.4, 8.0));
+    if (t >= 5.3) o.solo = 'display:block;' + tf(VM, Z, S) + 'filter:drop-shadow(0 ' + (30 * lift / sc).toFixed(0) + 'px ' + (40 * lift / sc).toFixed(0) + 'px rgba(0,0,0,0.55));' + op(seg(t, 5.3, 5.5) * (1 - seg(t, 7.8, 8.4)));
+    o.vn = tf(VM, Z1, S1) + op(seg(t, 7.8, 8.4));
+    glob(o, 5.2, 5.8, 'w'); vt(o, 8.2); return 7.2; } }
+];
+const opts = OPTS.map((d, i) => {
+  const o = base(); const sw = d.fn(o);
+  const isV = t >= sw;
+  const sb = subs(sw); o.subSt = sb.st; o.subLines = sb.lines;
+  o.src = isV ? 'Nguồn: masvn.com · Bản đồ: Natural Earth · Thông tin tham khảo, không phải khuyến nghị đầu tư' : 'Nguồn: masvn.com, Q2/2026 · Bản đồ: Natural Earth';
+  o.srcSt = op(isV ? eo(seg(t, sw, sw + 0.3)) : 1 - seg(t, sw - 1.2, sw - 0.8));
+  o.no = String(i + 1).padStart(2, '0'); o.name = d.name; o.desc = d.desc; o.tag = d.tag;
+  o.tagSt = d.tag === 'ĐỀ XUẤT' ? 'background:#F58220;color:#03294E;' : (d.tag ? 'background:#03294E;color:#FFFFFF;' : 'display:none;');
+  o.beats = d.beats.map((b) => ({ t: b[0], d: b[1] }));
+  return o;
+});
+const jump = (x) => () => this.setState({ t: x, playing: false });
+return { opts, clock: t.toFixed(1).replace('.', ',') + ' / 16 giây', btn: this.state.playing ? 'Tạm dừng' : 'Chạy tiếp', toggle: () => this.setState({ playing: !this.state.playing }),
+  j1: jump(3.6), j2: jump(6.6), j3: jump(12), safe: this.state.safe ? 'display:block;' : 'display:none;', safeBg: this.state.safe ? '#C0392B' : '#FFFFFF', safeFg: this.state.safe ? '#FFFFFF' : '#C0392B', safeToggle: () => this.setState({ safe: !this.state.safe }) };
+}
+}
+</script>
+</body>
+</html>

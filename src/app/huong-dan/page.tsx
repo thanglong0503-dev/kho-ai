@@ -85,6 +85,35 @@ export default function HuongDan() {
         </Buoc>
       </ol>
 
+      <h2 className="mt-8 text-2xl font-bold">Skill miễn phí của cộng đồng</h2>
+      <ol className="mt-5">
+        <Buoc so={1} tieuDe="Claude Code: chép prompt cài">
+          <p>
+            Mở một skill trong mục <Link href="/kho-skill#mien-phi" className="text-nhan underline">Skill miễn phí</Link>, bấm <b>Chép prompt</b>, dán
+            vào khung chat của Claude Code. Claude tự tải skill từ kho gốc trên GitHub và đặt vào <code>~/.claude/skills/</code>.
+          </p>
+        </Buoc>
+        <Buoc so={2} tieuDe="Ứng dụng Claude: tải zip">
+          <p>Skill dùng được trên ứng dụng có thêm nút tải zip. Tải lên theo đúng các bước ở phần Ứng dụng Claude phía trên.</p>
+        </Buoc>
+      </ol>
+
+      <h2 className="mt-8 text-2xl font-bold">Bộ dự án (ví dụ bộ MAPS bản tin)</h2>
+      <p className="mt-2 text-[14px] text-chu-phu">
+        Bộ dự án là cả một thư mục làm việc: CLAUDE.md, skill, agent và các tệp mẫu đi kèm, nên không cài như skill lẻ.
+      </p>
+      <ol className="mt-5">
+        <Buoc so={1} tieuDe="Tải và giải nén">
+          <p>Tải file zip ở trang bộ dự án, giải nén ra một thư mục riêng.</p>
+        </Buoc>
+        <Buoc so={2} tieuDe="Mở thư mục bằng Claude Code">
+          <p>Trong ứng dụng Claude trên máy tính, vào tab Code và chọn thư mục vừa giải nén (hoặc mở cửa sổ dòng lệnh ở thư mục đó rồi gõ claude).</p>
+        </Buoc>
+        <Buoc so={3} tieuDe="Gõ câu bắt đầu">
+          <p>Mỗi bộ dự án có một câu bắt đầu ghi ở trang chi tiết. Claude đọc CLAUDE.md và làm theo quy trình của bộ.</p>
+        </Buoc>
+      </ol>
+
       <h2 className="mt-8 text-2xl font-bold">Lưu ý an toàn</h2>
       <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] text-chu-phu">
         <li>Skill có thể kèm mã chạy trên máy. Chỉ cài skill từ nguồn tin cậy và đọc qua SKILL.md trước khi cài.</li>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ngữ pháp chuyển động</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1440px; height: 1080px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 28px; background: #FBFAF7; color: #1A1A1A; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1A1A1A; padding-bottom: 14px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B85A0C;">NGỮ PHÁP CHUYỂN ĐỘNG · CHẠY LẶP 8 GIÂY</span>
+<h1 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 40px; color: #03294E;">Chuyển động chỉ để chỉ ra điều đang được nói</h1>
+</div>
+<button type="button" onClick="{{toggle}}" style="height: 44px; padding: 0 20px; border: 1px solid #03294E; background: #03294E; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">{{btn}}</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 22px; right: 22px; top: 150px; transform: rotate(-1.5deg); background: #ECEFF4; color: #03294E; padding: 14px 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.35);">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #48535B;">TỶ GIÁ TRUNG TÂM</div>
+<div style="position: relative; display: inline-block; font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1.05;"><span style="position: absolute; left: -4px; bottom: 4px; height: 22px; width: {{hlW}}; background: rgba(245,130,32,0.85);"></span><span style="position: relative;">{{count}}</span></div>
+<div style="font-size: 14px; font-weight: 700;">đồng / USD</div>
+</div>
+<span style="position: absolute; left: 22px; top: 300px; padding: 5px 10px; background: #F58220; color: #03294E; font-size: 11px; font-weight: 800; letter-spacing: 1px; opacity: {{tagOp}}; transform: translateY({{tagY}});">CAO NHẤT TỪ TRƯỚC ĐẾN NAY</span>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">A · Số đếm + highlighter</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Số đếm 3 giây theo out-expo, vệt cam quét 1 giây, nhãn bật lên sau 0,2 giây. Dùng cho con số ngôi sao.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 18px; top: 140px; background: #ECEFF4; color: #03294E; padding: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.35);">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #48535B;">CHỈ SỐ DXY · 6 THÁNG</div>
+<div style="font-size: 36px; font-weight: 800;">103,7</div>
+<svg width="240" height="110" viewBox="0 0 240 110" role="img" aria-label="Đường DXY vẽ dần">
+<polyline points="{{tail}}" fill="none" stroke="rgba(245,130,32,0.55)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="{{tailOp}}"></polyline>
+<polyline points="{{line}}" fill="none" stroke="#03294E" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="{{len}}" stroke-dashoffset="{{off}}"></polyline>
+<circle cx="{{end.x}}" cy="{{end.y}}" r="5" fill="#F58220" opacity="{{tailOp}}"></circle>
+</svg>
+</div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">B · Đường vẽ dần</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Đường dữ liệu thật vẽ trong 1,2–4 giây, rồi highlighter phủ đoạn đang được nhắc tới và điểm cuối nhấp cam.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 22px; right: 22px; top: 170px; padding: 18px; background: #ECEFF4; color: #03294E; font-size: 22px; font-weight: 800; box-shadow: 0 10px 24px rgba(0,0,0,0.35); transform: perspective(700px) rotateX({{c1}}); transform-origin: top center;">Lãi suất Mỹ cao</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 170px; padding: 18px; background: #F5F1E8; color: #03294E; font-size: 22px; font-weight: 800; box-shadow: 0 10px 24px rgba(0,0,0,0.35); transform: perspective(700px) rotateX({{c2}}); transform-origin: bottom center;">USD mạnh lên</div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">C · Lật giấy giữa hai ý</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Chỉ dùng ở ranh giới giữa hai ý, 0,4 giây, ease-in-out. Không lật giữa chừng một ý.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 0; right: 0; top: 330px; height: 1px; background: rgba(245,130,32,0.6);"></div>
+<span style="position: absolute; right: 8px; top: 314px; font-size: 11px; color: #F58220;">φ 0,618</span>
+<div style="position: absolute; left: 14px; right: 14px; top: 334px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; font-size: 17px; line-height: 1.45; font-weight: 800; text-shadow: 0 2px 0 #021B33;">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="10"><span style="color: {{w.color}};">{{w.text}}</span></sc-for>
+</div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">D · Phụ đề karaoke</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Đồng bộ theo mốc thời gian từng từ của ElevenLabs. Từ đã đọc màu trắng, từ đang đọc màu cam, từ sắp đọc xanh xám. Không cắt dòng giữa một con số.</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #D9D3C4; padding-top: 16px; font-size: 13px; line-height: 1.5; color: #48535B;">
+<span><b style="color: #1A1A1A;">Easing:</b> out-expo cho vào cảnh, ease-in-out cho lật giấy; không bounce, không glow.</span>
+<span><b style="color: #1A1A1A;">Nhịp:</b> mỗi ý 6–8 giây; chuyển cảnh chỉ ở ranh giới ý.</span>
+<span><b style="color: #1A1A1A;">Âm thanh:</b> tiếng giấy nhẹ khi lật, tiếng tick khi số dừng; nhạc nền thấp hơn giọng đọc 18 dB.</span>
+<span><b style="color: #1A1A1A;">Dựng:</b> Remotion, 30 fps, tất cả từ code và dữ liệu JSON đã kiểm chứng.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, playing: true }; }
+componentDidMount() { this.timer = setInterval(() => { if (this.state.playing) this.setState({ t: (this.state.t + 1) % 80 }); }, 100); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const t = this.state.t;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const pc = ease(clamp(t / 30));
+const count = Math.round(25600 + 87 * pc).toLocaleString('vi-VN');
+const hl = clamp((t - 30) / 10);
+const tagOn = t >= 42;
+const data = [98.91,100.07,99.75,100.85,101.36,100.86,100.97,100.75,101.47,99.8,99.6,99.67,98.8,99.7,99.16,99.12,100.22,100.97,101.93,102.21,101.84,101.81,101.88,102.3,103.41,103.81,103.67,103.69];
+const lo = Math.min.apply(null, data), hi = Math.max.apply(null, data);
+const pts = data.map((v, i) => ({ x: Math.round(i * (236 / (data.length - 1)) * 10) / 10 + 2, y: Math.round((8 + 94 * (1 - (v - lo) / (hi - lo))) * 10) / 10 }));
+let len = 0;
+for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+len = Math.ceil(len);
+const pd = ease(clamp(t / 40));
+const str = (p) => p.map((q) => q.x + ',' + q.y).join(' ');
+const r1 = t < 36 ? 0 : (t < 44 ? -90 * (t - 36) / 8 : -90);
+const r2 = t < 44 ? 90 : (t < 52 ? 90 - 90 * (t - 44) / 8 : 0);
+const sentence = ['Lãi', 'suất', 'USD', 'cao', 'khiến', 'dòng', 'vốn', 'có', 'xu', 'hướng', 'về', 'Mỹ'];
+const ai = Math.floor(t / 6) % sentence.length;
+return {
+count, hlW: Math.round(hl * 100) + '%', tagOp: tagOn ? 1 : 0, tagY: tagOn ? '0px' : '10px',
+line: str(pts), tail: str(pts.slice(-5)), end: pts[pts.length - 1], len, off: Math.round(len * (1 - pd)), tailOp: t >= 44 ? 1 : 0,
+c1: r1 + 'deg', c2: r2 + 'deg',
+words: sentence.map((text, i) => ({ text, color: i < ai ? '#FFFFFF' : (i === ai ? '#F58220' : '#7F97B2') })),
+btn: this.state.playing ? 'Tạm dừng' : 'Chạy tiếp',
+toggle: () => this.setState({ playing: !this.state.playing })
+};
+}
+}
+</script>
+</body>
+</html>

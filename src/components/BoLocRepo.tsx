@@ -1,9 +1,10 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CHU_DE, tenChuDe } from "@/lib/chu-de";
 import type { Repo } from "@/lib/du-lieu";
-import { ngayVN, saoGon } from "@/lib/dinh-dang";
+import { TheRepo } from "@/components/TheRepo";
 
 const MOI_TRANG = 24;
 const SAP_XEP = { sao: "Nhiều sao nhất", moi: "Mới thêm", capNhat: "Mới cập nhật", ten: "Tên A–Z" } as const;
@@ -14,7 +15,12 @@ const khongDau = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
 export function BoLocRepo({ ds }: { ds: Repo[] }) {
-  const [chuDe, setChuDe] = useState("");
+  // Mở sẵn theo chủ đề khi đi từ trang chi tiết repo (?chu-de=...)
+  const thamSo = useSearchParams();
+  const [chuDe, setChuDe] = useState(() => {
+    const c = thamSo.get("chu-de") ?? "";
+    return CHU_DE.some((x) => x.ma === c) ? c : "";
+  });
   const [tuKhoa, setTuKhoa] = useState("");
   const [ngonNgu, setNgonNgu] = useState("");
   const [sap, setSap] = useState<KieuSap>("sao");
@@ -153,32 +159,9 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
           {loc.length.toLocaleString("vi-VN")} repo phù hợp · trang {trangHien}/{soTrang}
         </p>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {loc.slice((trangHien - 1) * MOI_TRANG, trangHien * MOI_TRANG).map((r) => (
-            <article key={r.ten} className="flex flex-col rounded-2xl border border-vien p-4">
-              <div className="flex items-start justify-between gap-3">
-                <span className="rounded-full bg-nen-noi px-2.5 py-0.5 text-[12px] text-chu-phu">{tenChuDe(r.chuDe)}</span>
-                <span className="text-[13px] font-semibold whitespace-nowrap text-sao so">★ {saoGon(r.sao)}</span>
-              </div>
-              <a href={`https://github.com/${r.ten}`} target="_blank" rel="noopener" className="mt-2 font-semibold break-all hover:text-nhan">
-                {r.ten}
-              </a>
-              <p className="mt-1 flex-1 text-[14px] text-chu-phu">{r.moTa}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-chu-phu">
-                {r.ngonNgu && <span>{r.ngonNgu}</span>}
-                {r.giayPhep && r.giayPhep !== "NOASSERTION" && <span>{r.giayPhep}</span>}
-                <span>cập nhật {ngayVN(r.capNhat)}</span>
-                <span className="flex-1" />
-                {r.trangChu && (
-                  <a href={r.trangChu} target="_blank" rel="noopener" className="hover:text-chu">
-                    Trang chủ
-                  </a>
-                )}
-                <a href={`https://github.com/${r.ten}`} target="_blank" rel="noopener" className="font-semibold text-chu hover:text-nhan">
-                  GitHub →
-                </a>
-              </div>
-            </article>
+            <TheRepo key={r.ten} r={r} />
           ))}
         </div>
         {loc.length === 0 && <p className="mt-10 text-center text-chu-phu">Không có repo nào khớp. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>}

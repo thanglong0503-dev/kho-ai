@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phương án 11 Mix Kinetic Cam Song sắc</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Oswald:wght@500;700&amp;family=Playfair+Display:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1992px; height: 1640px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 32px; background: #FFFFFF; color: #48535B; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+<div style="display: flex; justify-content: space-between; gap: 48px; align-items: flex-end;">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 1150px;">
+<span style="font-size: 14px; letter-spacing: 2px; font-weight: 700; color: #B85A0C;">PHƯƠNG ÁN 11 · KẾT HỢP</span>
+<h1 style="margin: 0; font-size: 42px; font-weight: 700; color: #043B72;">Kinetic Type + Cam Năng lượng + Song sắc</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5;">Một video, ba kiểu khung. Kinetic Type (10) là mẫu chính, chiếm 6/10 khung, giữ nhịp nhanh. Cam Năng lượng (03) bật lên ở con số chính và thuật ngữ. Song sắc (06) dùng cho dữ liệu so sánh và khung giới thiệu MAS. Logo đặt trực tiếp trên nền, tự đổi bản màu theo nền.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; font-size: 14px;">
+<div style="display: flex; gap: 8px; align-items: center;"><span style="padding: 4px 10px; background: #1A1A1A; color: #FFFFFF; font-weight: 700;">10 · chính</span><span style="padding: 4px 10px; background: #F58220; color: #03294E; font-weight: 700;">03 · điểm nhấn</span><span style="padding: 4px 10px; background: #043B72; color: #FFFFFF; font-weight: 700;">06 · điểm nhấn</span></div>
+<span>Nhịp: chính, chính, nhấn, chính, nhấn, chính, chính, nhấn, chính, nhấn</span>
+<span>Chữ: Oswald + Helvetica Neue</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 24px;">
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<dc-import name="Frame" variant="{{f.v}}" beat="{{f.n}}" guides="{{guides}}" hint-size="360px,640px"></dc-import>
+<span style="font-size: 14px; color: #1A1A1A;"><b>{{f.label}}</b> · <span style="color: #6E6F72;">{{f.role}}</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"guides":{"editor":"boolean","default":true},"$preview":{"width":1992,"height":1640}}'>
+class Component extends DCLogic {
+renderVals() {
+const labels = ['01 · Hook', '02 · Bối cảnh', '03 · Con số chính', '04 · Chuỗi tác động', '05 · Hai chỉ báo', '06 · Biểu đồ', '07 · Cần theo dõi', '08 · Thuật ngữ', '09 · Tóm tắt', '10 · Giới thiệu MAS'];
+const mix = [10, 10, 3, 10, 6, 10, 10, 3, 10, 6];
+const role = { 10: 'mẫu 10 (chính)', 3: 'mẫu 03 (điểm nhấn)', 6: 'mẫu 06 (điểm nhấn)' };
+return { guides: this.props.guides ?? true, frames: labels.map((label, i) => ({ n: i + 1, v: mix[i], label, role: role[mix[i]] })) };
+}
+}
+</script>
+</body>
+</html>

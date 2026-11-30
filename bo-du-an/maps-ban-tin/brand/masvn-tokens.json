@@ -1,0 +1,25 @@
+{
+  "_source": "Trích xuất từ masvn.com (main.css, custom-raw.css, logo.svg) ngày 27/11/2026. market.* là đề xuất, website không định nghĩa.",
+  "color": {
+    "brand": { "orange": "#F58220", "orange-hover": "#EA730F", "orange-active": "#E4700D", "navy": "#043B72", "navy-dark": "#03294E" },
+    "logo": { "navy": "#003F7E", "orange": "#F08200" },
+    "text": { "ink": "#1A1A1A", "body": "#48535B", "secondary": "#6E6F72", "muted": "#84888B", "disabled": "#A0A6A8" },
+    "surface": { "white": "#FFFFFF", "gray": "#ECEFF4", "gray-2": "#F5F7F9" },
+    "border": { "default": "#CDCECB", "divider": "#E5E4E1" },
+    "accent": { "sky": "#00B2FF", "sky-dark": "#0C9ED4" },
+    "market": { "up": "#1FAA59", "down": "#E5484D", "reference": "#F5B700", "ceiling": "#B44BC7", "floor": "#00B2FF" }
+  },
+  "font": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weight": { "regular": 400, "medium": 500, "bold": 700 },
+    "size": { "display": 62, "h1": 42, "h2": 32, "title": 20, "body": 18, "body-s": 16, "label": 14, "caption": 12 }
+  },
+  "radius": { "button": "3px", "card": "4px", "pill": "26px", "circle": "50%" },
+  "shadow": { "hairline": "0 1px 0 0 rgba(216,222,231,0.5)" },
+  "video": {
+    "frame": { "width": 1080, "height": 1920 },
+    "golden": { "x": [413, 667], "y": [733, 1187] },
+    "subtitle_center_y": 1187
+  },
+  "logo": { "primary": "https://www.masvn.com/images/logo.svg", "footer": "https://www.masvn.com/images/logo-footer.svg" }
+}

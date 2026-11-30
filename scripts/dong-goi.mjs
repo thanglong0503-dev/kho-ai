@@ -71,4 +71,51 @@ fs.writeFileSync(
     2,
   ) + "\n",
 );
+// ---------- Bộ dự án: cả một thư mục dự án Claude Code (CLAUDE.md, .claude/skills, .claude/agents, mã đi kèm) ----------
+// Mỗi bộ nằm ở bo-du-an/<tên>/ kèm tệp giới thiệu bo-du-an/<tên>.json
+const BO = path.join(GOC, "bo-du-an");
+const dsBo = [];
+const docDau = (tep) => {
+  const m = fs.readFileSync(tep, "utf8").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---/);
+  if (!m) return {};
+  try {
+    return YAML.parse(m[1]);
+  } catch {
+    // Mô tả có dấu hai chấm không đặt trong ngoặc: Claude Code vẫn đọc được, nên đọc dễ dãi từng dòng
+    return Object.fromEntries(m[1].split("\n").map((d) => d.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((x) => [x[1], x[2].replace(/^["']|["']$/g, "")]));
+  }
+};
+if (fs.existsSync(BO)) {
+  for (const ten of fs.readdirSync(BO).filter((f) => fs.statSync(path.join(BO, f)).isDirectory()).sort()) {
+    const thuMuc = path.join(BO, ten);
+    const gioiThieu = JSON.parse(fs.readFileSync(path.join(BO, `${ten}.json`), "utf8"));
+    const tep = lietKe(thuMuc);
+    const zip = zipSync(Object.fromEntries(tep.map((t) => [`${ten}/${t}`, fs.readFileSync(path.join(thuMuc, t))])), { level: 9 });
+    fs.writeFileSync(path.join(TAI, `${ten}.zip`), zip);
+    const skill = tep
+      .filter((t) => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(t))
+      .map((t) => {
+        const d = docDau(path.join(thuMuc, t));
+        return { ten: d.name ?? t.split("/")[2], moTa: String(d.description ?? "").replace(/\s+/g, " ").trim() };
+      });
+    const agent = tep
+      .filter((t) => /^\.claude\/agents\/[^/]+\.md$/.test(t))
+      .map((t) => {
+        const d = docDau(path.join(thuMuc, t));
+        return { ten: d.name ?? path.basename(t, ".md"), moTa: String(d.description ?? "").replace(/\s+/g, " ").trim() };
+      });
+    dsBo.push({
+      ...gioiThieu,
+      ten,
+      skill,
+      agent,
+      soTep: tep.length,
+      dungLuongZip: zip.length,
+      capNhat: ngayGit(thuMuc) || new Date().toISOString().slice(0, 10),
+    });
+  }
+}
+fs.writeFileSync(path.join(GOC, "du-lieu", "bo-du-an.json"), JSON.stringify(dsBo, null, 1));
+console.log(`Đã đóng gói ${dsBo.length} bộ dự án:`, dsBo.map((b) => `${b.ten} (${b.skill.length} skill, ${b.agent.length} agent, ${(b.dungLuongZip / 1048576).toFixed(1)} MB)`).join(", "));
+
 console.log(`Đã đóng gói ${ds.length} skill:`, ds.map((s) => `${s.ten} (${(s.dungLuongZip / 1024).toFixed(0)} KB)`).join(", "));

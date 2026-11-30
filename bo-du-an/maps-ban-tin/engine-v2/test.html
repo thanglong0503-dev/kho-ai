@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Serif:wght@700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>html,body{margin:0;background:#111}#wrap{width:540px;height:960px;overflow:hidden;position:relative}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform:scale(.5);transform-origin:0 0;--sans:'Inter',sans-serif;--serif:'Noto Serif',serif;--mono:'Roboto Mono',monospace}
+.ground0{position:absolute;inset:0;background:#03294E}</style>
+<div id="wrap"><div id="stage"></div></div>
+<pre id="audit" style="display:none"></pre>
+<script src="shared.js"></script>
+<script>
+// Trang thu engine v2. #<id>-t<giay*10> : chup mot canh. #audit : tu kiem tra moi canh o trang thai cuoi.
+const stage = document.getElementById('stage'), SC = {};
+const rd = (p) => { const x = new XMLHttpRequest(); x.open('GET', p, false); x.send(); return x.responseText; };
+const cl = (x) => Math.max(0, Math.min(1, x)), MAPS = '../../../.claude/skills/dung-video/natural-earth/maps/';
+window.kit = { stage, W: 1080, H: 1920,
+  h: (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; },
+  esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+  css: (s) => { const st = document.createElement('style'); st.textContent = s; stage.append(st); },
+  module: (n) => rd(n), json: (n) => JSON.parse(rd(n)), assets: { url: (n) => MAPS + n },
+  clamp01: cl, seg: (t, a, b) => cl((t - a) / (b - a)), lerp: (a, b, p) => a + (b - a) * p,
+  eo: (x) => 1 - Math.pow(1 - cl(x), 3), ei: (x) => Math.pow(cl(x), 3), eio: (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+  eob: (x, s = 1.4) => { x = cl(x) - 1; return 1 + x * x * ((s + 1) * x + s); },
+  TextFx: { fadeFromRight: (el, t, t0) => { const p = cl((t - t0) / 0.6); el.style.opacity = p; el.style.transform = 'translateX(' + (30 * (1 - p)) + 'px)'; } },
+  count: () => {}, rng: (s) => { let a = s; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; },
+  scene: (id, def) => { SC[id] = def; } };
+const B = kit.json('beats.json');
+const ascii = (s) => s.replace(/[\u0080-￿]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+async function one(id, t) {
+  stage.innerHTML = '<div class="ground0"></div>';
+  let def;
+  if (id === 'outro') { await new Promise((r) => { const s = document.createElement('script'); s.src = 'scene-outro.js'; s.onload = r; document.body.append(s); }); def = SC.outro; }
+  else def = W.beat(id);
+  const b = B.beats.find((x) => x.id === id); kit.dur = b.dur;
+  await def.init.call(def, kit); def.render.call(def, t, kit); return def;
+}
+(async () => {
+  const h = location.hash;
+  if (h === '#audit') {
+    const res = {};
+    for (const b of B.beats) { if (b.id === 'outro') continue; const def = await one(b.id, b.dur - 0.3); res[b.id] = { kind: def.kind, sig: def.v && def.v.sig, issues: W.audit(kit, b, def.kind) }; }
+    const pre = document.getElementById('audit'); pre.textContent = ascii(JSON.stringify(res)); pre.style.display = 'block';
+  } else {
+    const m = h.match(/#([a-z0-9]+)-t(\d+)/) || [0, B.beats[0].id, '30'];
+    await one(m[1], +m[2] / 10);
+  }
+})();
+</script>

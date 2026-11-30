@@ -1,0 +1,307 @@
+<title>Outro Đêm Trái Đất</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Roboto+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: trình phát một khung 9:16 co theo màn hình, thanh điều khiển bên dưới. Giao diện tối cố định như màn hình dựng phim. */
+:root{
+  --bg:#071322; --panel:#0D1F33; --fg:#E9EEF4; --muted:#93A4B8; --line:#21384F; --accent:#F58220;
+  --sans:'Be Vietnam Pro','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --mono:'Roboto Mono','Cascadia Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;gap:12px}
+.top{width:100%;max-width:720px;display:flex;flex-direction:column;gap:2px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;color:var(--accent)}
+h1{margin:0;font-size:20px;font-weight:800;text-wrap:balance}
+#view{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center}
+#frame{position:relative;overflow:hidden;background:#03294E;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#03294E;color:#fff;font-family:var(--sans)}
+.ctl{width:100%;max-width:720px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:600 14px var(--sans);color:var(--fg);background:transparent;border:1px solid var(--line);padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#03294E}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 160px;min-width:0;accent-color:var(--accent)}
+#time{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 10px;font:600 12px var(--mono)}
+.chips button.on{border-color:var(--accent);color:var(--accent)}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.note{width:100%;max-width:720px;margin:0;font-size:12px;color:var(--muted)}
+@media (max-width:520px){h1{font-size:17px}#time{min-width:0}}
+
+/* ===== Khung 1080×1920 ===== */
+.abs{position:absolute}
+.img{position:absolute;max-width:none;will-change:transform,opacity}
+.mono{font-family:var(--mono);font-weight:600}
+.ov{position:absolute;inset:0;pointer-events:none}
+.grid{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px}
+.lab{position:absolute;font:600 22px/1.3 var(--mono);letter-spacing:1px;color:#F58220}
+.subs{position:absolute;left:60px;right:140px;top:1196px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 24px;font-size:84px;line-height:1.25;font-weight:800;letter-spacing:-1px;text-shadow:0 4px 0 #021226}
+.subs span{display:inline-block;transform-origin:50% 70%}
+.safe{display:none;position:absolute;inset:0;pointer-events:none;z-index:50}
+.show-safe .safe{display:block}
+.safe i{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,60,60,.3) 0 14px,transparent 14px 28px)}
+.safe .t{left:0;right:0;top:0;height:250px}.safe .b{left:0;right:0;bottom:0;height:420px}.safe .r{right:0;top:250px;bottom:420px;width:120px}
+</style>
+
+<div class="top">
+  <span class="eyebrow">MAPS · OUTRO HƯỚNG A · 16 GIÂY</span>
+  <h1>Đêm Trái Đất: từ tập đoàn toàn cầu về Mirae Asset Việt Nam</h1>
+</div>
+
+<div id="view"><div id="frame"><div id="stage">
+  <!-- Địa cầu A1, A2 -->
+  <img id="g1" class="img" src="assets/globe-a1.png" alt="Địa cầu hướng về châu Á, Việt Nam tô cam" style="left:-760px;top:80px;width:2600px;height:2600px;transform-origin:1279px 1401px">
+  <img id="g2" class="img" src="assets/globe-a2.png" alt="Địa cầu xoay Việt Nam vào giữa khung" style="left:-716px;top:-345px;width:2600px;height:2600px;transform-origin:1212px 1414px;opacity:0">
+  <div id="ovG" class="ov" style="background:radial-gradient(ellipse 70% 45% at 85% 8%,rgba(245,130,32,.10),transparent 70%),linear-gradient(180deg,#03294E 0%,rgba(3,41,78,.9) 26%,rgba(3,41,78,.35) 46%,rgba(3,41,78,0) 58%)"></div>
+  <!-- Việt Nam A3, A4 -->
+  <div id="gridVN" class="ov grid" style="opacity:0"></div>
+  <img id="vn" class="img" src="assets/vn-hero.png" alt="Bản đồ Việt Nam gồm quần đảo Hoàng Sa và Trường Sa" style="left:219px;top:611px;width:880px;height:943px;transform-origin:286px 396px;opacity:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%),linear-gradient(90deg,transparent 0%,#000 16%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 14%),linear-gradient(90deg,transparent 0%,#000 16%,#000 92%,transparent 100%);mask-composite:intersect">
+  <div class="ov" style="background:radial-gradient(ellipse 85% 70% at 50% 52%,transparent 56%,rgba(2,28,54,.85) 100%)"></div>
+  <div class="ov" style="top:1120px;height:400px;bottom:auto;background:linear-gradient(180deg,rgba(2,28,54,0) 0%,rgba(2,28,54,.72) 30%,rgba(2,28,54,.72) 75%,rgba(2,28,54,0) 100%)"></div>
+
+  <!-- A1 -->
+  <div id="seoul1" style="opacity:0">
+    <div class="abs" style="left:763px;top:1058px;width:14px;height:14px;border-radius:50%;background:#F58220"></div>
+    <div id="ring1" class="abs" style="left:744px;top:1039px;width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(245,130,32,.6)"></div>
+    <span class="abs mono" style="left:806px;top:1050px;font-size:24px;letter-spacing:2px">SEOUL</span>
+  </div>
+  <div id="is1" style="opacity:0">
+    <div class="lab" style="left:682px;top:1490px;font-size:20px">QĐ. HOÀNG SA<br>(VIỆT NAM)</div>
+    <div class="lab" style="left:722px;top:1632px;font-size:20px">QĐ. TRƯỜNG SA<br>(VIỆT NAM)</div>
+  </div>
+  <span id="k1" class="abs mono" style="left:60px;top:424px;font-size:26px;letter-spacing:4px;color:#F58220;opacity:0">TẬP ĐOÀN MIRAE ASSET · 1997 · SEOUL</span>
+  <div id="n1" class="abs" style="left:52px;top:462px;font-size:264px;font-weight:800;letter-spacing:-10px;line-height:1;font-variant-numeric:tabular-nums;opacity:0">0</div>
+  <span id="u1" class="abs" style="left:60px;top:742px;font-size:44px;font-weight:700;opacity:0">tỷ USD tài sản quản lý</span>
+  <span id="u1b" class="abs" style="left:60px;top:806px;font-size:30px;font-weight:500;color:#C4CEDD;opacity:0">toàn tập đoàn · Q2/2026</span>
+  <div id="u1c" class="abs mono" style="left:60px;top:884px;display:flex;gap:28px;align-items:center;font-size:26px;letter-spacing:2px;color:#ECEFF4;opacity:0"><span>21 QUỐC GIA</span><span style="width:1px;height:26px;background:rgba(236,239,244,.5)"></span><span>67 VĂN PHÒNG</span></div>
+
+  <!-- A2 -->
+  <svg id="arc" class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;opacity:0" aria-hidden="true">
+    <path id="arcP" d="M917 505 Q760 640 548 984" fill="none" stroke="#F58220" stroke-width="6" stroke-linecap="round"/>
+    <path id="arcG" d="M917 505 Q760 640 548 984" fill="none" stroke="#F58220" stroke-width="18" stroke-linecap="round" opacity=".15"/>
+    <circle cx="917" cy="505" r="9" fill="#FFFFFF"/>
+    <g id="vnDot" opacity="0"><circle cx="540" cy="1000" r="11" fill="#FFFFFF"/><circle cx="540" cy="1000" r="34" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".6"/><circle cx="540" cy="1000" r="62" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".3"/></g>
+  </svg>
+  <div id="seoul2" class="abs" style="left:480px;top:438px;width:410px;text-align:right;display:flex;flex-direction:column;gap:4px;opacity:0">
+    <span style="font-size:48px;font-weight:800;letter-spacing:-1px;line-height:1">Seoul</span>
+    <span class="mono" style="font-size:22px;letter-spacing:2px;color:#ECEFF4">1997 · TRỤ SỞ TẬP ĐOÀN</span>
+  </div>
+  <div id="vn2" class="abs" style="left:40px;top:958px;width:460px;text-align:right;display:flex;flex-direction:column;gap:4px;opacity:0">
+    <span style="font-size:48px;font-weight:800;letter-spacing:-1px;line-height:1">Việt Nam</span>
+    <span class="mono" style="font-size:22px;letter-spacing:2px;color:#F58220">2007 · MIRAE ASSET VIỆT NAM</span>
+  </div>
+  <div id="is2" style="opacity:0">
+    <div class="lab" style="left:712px;top:940px;font-size:20px">QĐ. HOÀNG SA<br>(VIỆT NAM)</div>
+    <div class="lab" style="left:745px;top:1112px;font-size:20px">QĐ. TRƯỜNG SA<br>(VIỆT NAM)</div>
+  </div>
+  <div id="small976" class="abs" style="left:60px;top:420px;display:flex;flex-direction:column;gap:6px;opacity:0">
+    <span class="mono" style="font-size:20px;letter-spacing:3px;color:#C4CEDD">TOÀN TẬP ĐOÀN</span>
+    <span style="font-size:72px;font-weight:800;letter-spacing:-2px;line-height:1;color:#ECEFF4">976,4 <span style="font-size:36px;letter-spacing:0">tỷ USD</span></span>
+  </div>
+
+  <!-- A3, A4 -->
+  <div id="is3" style="opacity:0">
+    <div class="lab" style="left:662px;top:900px;width:260px;text-align:center">QĐ. HOÀNG SA<br>(VIỆT NAM)</div>
+    <div class="lab" style="left:500px;top:1392px;width:252px;text-align:right">QĐ. TRƯỜNG SA<br>(VIỆT NAM)</div>
+    <svg class="abs" width="1080" height="1920" style="left:0;top:0" aria-hidden="true"><circle cx="516" cy="772" r="8" fill="#FFFFFF"/><circle cx="622" cy="1040" r="8" fill="#FFFFFF"/><circle cx="553" cy="1323" r="8" fill="#FFFFFF"/></svg>
+  </div>
+  <div id="hn" style="opacity:0">
+    <span class="abs" style="left:380px;top:758px;width:120px;text-align:right;font-size:26px;font-weight:700">Hà Nội</span>
+  </div>
+  <span id="k3" class="abs mono" style="left:60px;top:424px;font-size:26px;letter-spacing:4px;color:#F58220;opacity:0">CHỨNG KHOÁN MIRAE ASSET VIỆT NAM</span>
+  <div id="y2007" class="abs" style="left:50px;top:456px;font-size:180px;font-weight:800;letter-spacing:-6px;line-height:1;opacity:0">2007</div>
+  <div id="b300" class="abs" style="left:540px;top:482px;width:420px;display:flex;flex-direction:column;gap:6px;border-left:2px solid #F58220;padding-left:24px;box-sizing:border-box;opacity:0">
+    <span class="mono" style="font-size:20px;letter-spacing:2px;color:#C4CEDD">THÀNH LẬP 18.12.2007</span>
+    <span style="font-size:30px;font-weight:500;color:#ECEFF4">vốn ban đầu</span>
+    <span style="font-size:60px;font-weight:800;letter-spacing:-1.5px;line-height:1">300 <span style="font-size:32px;letter-spacing:0">tỷ đồng</span></span>
+  </div>
+  <div id="n4" class="abs" style="left:50px;top:456px;font-size:172px;font-weight:800;letter-spacing:-6px;line-height:1;font-variant-numeric:tabular-nums;opacity:0">300</div>
+  <div id="u4" class="abs" style="left:744px;top:494px;width:216px;display:flex;flex-direction:column;gap:4px;opacity:0">
+    <span style="font-size:44px;font-weight:800;letter-spacing:-.5px;line-height:1.05">tỷ đồng</span>
+    <span style="font-size:30px;font-weight:500;color:#ECEFF4">vốn điều lệ</span>
+  </div>
+  <div class="abs" style="left:60px;top:724px;width:270px;display:flex;flex-direction:column">
+    <div id="st1" style="display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:2px solid #F58220;opacity:0">
+      <span class="mono" style="font-size:19px;letter-spacing:2px;color:#C4CEDD">GẤP GẦN</span>
+      <span style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1">22 lần</span>
+      <span style="font-size:21px;line-height:1.35;color:#C4CEDD">vốn ban đầu 300 tỷ đồng năm 2007</span>
+    </div>
+    <div id="st2" style="display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid rgba(236,239,244,.45);opacity:0">
+      <span class="mono" style="font-size:19px;letter-spacing:2px;color:#C4CEDD">VỐN NƯỚC NGOÀI</span>
+      <span style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1">100%</span>
+    </div>
+    <div id="st3" style="display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid rgba(236,239,244,.45);opacity:0">
+      <span class="mono" style="font-size:19px;letter-spacing:2px;color:#C4CEDD">CHI NHÁNH</span>
+      <span style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1">10</span>
+    </div>
+  </div>
+
+  <!-- Khung chung -->
+  <img class="abs" src="assets/masvn-logo-white.svg" alt="Mirae Asset" style="left:60px;top:300px;width:254px;height:80px">
+  <span class="abs" style="right:140px;top:318px;font-size:26px;font-weight:700;letter-spacing:1px;opacity:.5">MAPS - Kinh Doanh Số</span>
+  <div id="subs"></div>
+  <span id="cmp" class="abs" style="left:60px;top:1462px;font-size:24px;font-weight:700;color:#ECEFF4;opacity:0">Thông tin tham khảo, không phải khuyến nghị đầu tư</span>
+  <div class="safe"><i class="t"></i><i class="b"></i><i class="r"></i></div>
+</div></div></div>
+
+<div class="ctl">
+  <button id="play" class="primary" type="button">Tạm dừng</button>
+  <button id="again" type="button">Phát lại</button>
+  <input id="scrub" type="range" min="0" max="1600" value="0" aria-label="Tua outro">
+  <span id="time">0,0 / 16,0 s</span>
+</div>
+<div class="ctl">
+  <div class="chips" id="chips"></div>
+  <label class="chk"><input id="safe" type="checkbox"> Vùng an toàn</label>
+</div>
+<p class="note">Bản dựng xem thử, chưa có giọng đọc: phụ đề K06 chạy theo nhịp ước lượng. Số liệu từ masvn.com ngày 27.11.2026, 976,4 tỷ USD là của toàn tập đoàn.</p>
+
+<script>
+(function(){
+  var T=16, $=function(id){return document.getElementById(id)};
+  var stage=$("stage"), frame=$("frame"), view=$("view");
+  function fit(){
+    var w=view.clientWidth, h=view.clientHeight||window.innerHeight*0.7;
+    var s=Math.min(w/1080,h/1920); if(!(s>0))s=0.3;
+    frame.style.width=Math.floor(1080*s)+"px"; frame.style.height=Math.floor(1920*s)+"px";
+    stage.style.transform="scale("+s+")";
+  }
+  window.addEventListener("resize",fit); if(window.ResizeObserver)new ResizeObserver(fit).observe(view); fit();
+
+  var cl=function(x){return Math.max(0,Math.min(1,x))};
+  var seg=function(t,a,b){return cl((t-a)/(b-a))};
+  var eo=function(x){return 1-Math.pow(1-x,3)};
+  var io=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  var vis=function(t,a,b,c,d){return eo(seg(t,a,b))*(1-seg(t,c,d))};
+  function fmt(v,dec){var s=v.toFixed(dec).split(".");s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return s.join(",")}
+  function op(id,v){$(id).style.opacity=v.toFixed(3)}
+
+  /* Phụ đề K06: cụm ≤ 3 từ, ≤ 16 ký tự, không vượt dòng, ngắt theo dấu |, không có | thì chia đều */
+  function part(ws){
+    var len=function(g){return g.join(" ").length}, ok=function(g){return g.length===1||(g.length<=3&&len(g)<=16)};
+    var singles=function(a){return a.filter(function(g){return g.length===1}).length};
+    var better=function(a,b){var sa=singles(a),sb=singles(b);if(sa!==sb)return sa<sb;for(var i=0;i<a.length;i++)if(a[i].length!==b[i].length)return a[i].length>b[i].length;return false};
+    for(var k=1;k<=ws.length;k++){
+      var best=null;
+      var rec=function(s,left,acc){
+        if(left===1){var g=ws.slice(s);if(!ok(g))return;var al=acc.concat([g]);if(!best||better(al,best))best=al;return}
+        for(var e=s+1;e<=ws.length-left+1;e++){var g2=ws.slice(s,e);if(ok(g2))rec(e,left-1,acc.concat([g2]))}
+      };
+      rec(0,k,[]); if(best)return best;
+    }
+    return ws.map(function(w){return [w]});
+  }
+  var SUBS=[
+    {l:["Mirae Asset toàn cầu","quản lý | 976,4 tỷ USD"],a:.5,b:5.4,s:0,e:6.0},
+    {l:["Từ Seoul | năm 1997","đến Việt Nam | năm 2007"],a:6.3,b:9.6,s:6.0,e:10.0},
+    {l:["Mirae Asset | Việt Nam","thành lập | năm 2007"],a:10.1,b:12.3,s:10.0,e:12.5},
+    {l:["Vốn điều lệ | MASVN đạt","6.590,5 tỷ đồng"],a:12.7,b:15.0,s:12.5,e:16.01}
+  ];
+  SUBS.forEach(function(S){
+    var all=[],chunks=[];
+    S.l.forEach(function(line){
+      var marked=line.indexOf("|")>=0;
+      line.split("|").forEach(function(seg_){
+        var ws=seg_.split(/\s+/).filter(Boolean); if(!ws.length)return;
+        (marked?[ws]:part(ws)).forEach(function(g){chunks.push(g.map(function(w){return all.push(w)-1}))});
+      });
+    });
+    var box=document.createElement("div");box.className="subs";
+    box.innerHTML=all.map(function(w){return "<span>"+w+"</span>"}).join("");
+    $("subs").appendChild(box);
+    S.box=box;S.words=[].slice.call(box.children);S.n=all.length;S.step=(S.b-S.a)/S.n;
+    S.chunkOf=all.map(function(_,i){for(var k=0;k<chunks.length;k++)if(chunks[k].indexOf(i)>=0)return k});
+  });
+  function drawSubs(t){
+    SUBS.forEach(function(S){
+      var on=t>=S.s&&t<S.e; S.box.style.display=on?"flex":"none"; if(!on)return;
+      S.box.style.opacity=eo(seg(t,S.s,S.s+.25)).toFixed(3);
+      var k=Math.floor((t-S.a)/S.step); if(t<S.a)k=-1; if(k>S.n-1)k=S.n-1;
+      var done=t>=S.b, ch=S.chunkOf[Math.max(0,k)], p=k<0||done?1:cl((t-S.a-k*S.step)/S.step);
+      S.words.forEach(function(s,i){
+        s.style.display=S.chunkOf[i]===ch?"":"none";
+        var cur=i===k&&!done;
+        s.style.color=cur?"#F58220":(i<=k?"#FFFFFF":"#7F97B2");
+        s.style.transform=cur?"scale("+(1+.15*(1-p)).toFixed(3)+")":"";
+      });
+    });
+  }
+
+  var arcLen=0; try{arcLen=$("arcP").getTotalLength()}catch(e){arcLen=640}
+  ["arcP","arcG"].forEach(function(id){$(id).style.strokeDasharray=arcLen});
+
+  function draw(t){
+    /* Địa cầu: quay chậm (A1), trượt xuống đưa Việt Nam vào giữa (A2), lao vào Việt Nam (A3) */
+    var m=io(seg(t,6,7.4));
+    $("g1").style.transform="translateY("+(-412*m).toFixed(1)+"px) rotate("+(-1.5+.35*Math.min(t,6)).toFixed(3)+"deg)";
+    op("g1",1-seg(t,6.5,7.3));
+    var z=io(seg(t,9.8,10.9));
+    $("g2").style.transform="translateY("+(412*(1-m)).toFixed(1)+"px) scale("+(1+3.2*z).toFixed(3)+")";
+    op("g2",eo(seg(t,6.1,7.0))*(1-seg(t,10.3,10.9)));
+    op("ovG",1-seg(t,10.2,10.8));
+    var vz=io(seg(t,9.9,10.9));
+    $("vn").style.transform="scale("+(.5+.5*vz).toFixed(3)+")";
+    op("vn",eo(seg(t,10.1,10.8)));
+    op("gridVN",seg(t,10.4,11.2));
+
+    /* A1 */
+    op("seoul1",vis(t,.8,1.3,5.8,6.3)); op("is1",vis(t,1.0,1.5,5.8,6.3));
+    var r=(t*1.2)%1; $("ring1").style.transform="scale("+(1+r*.8).toFixed(3)+")"; $("ring1").style.opacity=(1-r).toFixed(3);
+    op("k1",vis(t,.2,.7,5.9,6.4));
+    var c1=eo(seg(t,.4,1.9)); $("n1").textContent=fmt(976.4*c1,1); op("n1",vis(t,.3,.6,5.9,6.4));
+    op("u1",vis(t,1.4,1.9,5.9,6.4)); op("u1b",vis(t,1.7,2.2,5.9,6.4)); op("u1c",vis(t,2.0,2.5,5.9,6.4));
+
+    /* A2 */
+    op("arc",vis(t,6.8,7.0,9.8,10.2));
+    var d=arcLen*(1-io(seg(t,7.0,8.3))); $("arcP").style.strokeDashoffset=d; $("arcG").style.strokeDashoffset=d;
+    $("vnDot").setAttribute("opacity",eo(seg(t,8.1,8.5)).toFixed(3));
+    op("seoul2",vis(t,6.9,7.4,9.8,10.2)); op("vn2",vis(t,8.2,8.7,9.8,10.2));
+    op("is2",vis(t,8.5,9.0,9.8,10.2)); op("small976",vis(t,6.4,7.0,9.8,10.2));
+
+    /* A3 */
+    op("k3",eo(seg(t,10.4,10.9)));
+    op("y2007",vis(t,10.5,11.0,12.4,12.8)); op("b300",vis(t,10.9,11.4,12.4,12.8));
+    op("is3",eo(seg(t,11.0,11.5))); op("hn",vis(t,11.2,11.7,12.4,12.8));
+
+    /* A4: 300 đếm lên 6.590,5 rồi giữ tĩnh để đọc */
+    var c4=io(seg(t,12.8,14.3)); $("n4").textContent=fmt(300+6290.5*c4,c4>=1?1:0);
+    op("n4",eo(seg(t,12.6,12.9))); op("u4",eo(seg(t,12.8,13.3)));
+    op("st1",eo(seg(t,13.3,13.8))); op("st2",eo(seg(t,13.6,14.1))); op("st3",eo(seg(t,13.9,14.4)));
+    op("cmp",eo(seg(t,13.0,13.5)));
+    drawSubs(t);
+  }
+
+  /* Điều khiển */
+  var chips=$("chips"), MARK=[["A1",0],["A2",6],["A3",10],["A4",12.5]];
+  MARK.forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m[0]+" · "+String(m[1]).replace(".",",")+"s";b.addEventListener("click",function(){seek(m[1]+.01,true)});chips.appendChild(b)});
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playing=!reduce, t=reduce?15.5:0, last=null;
+  var btn=$("play"), scrub=$("scrub");
+  function ui(){
+    btn.textContent=playing?"Tạm dừng":(t>=T?"Xem lại":"Phát");
+    scrub.value=Math.round(t*100);
+    $("time").textContent=t.toFixed(1).replace(".",",")+" / 16,0 s";
+    [].forEach.call(chips.children,function(b,i){var a=MARK[i][1],e=i<3?MARK[i+1][1]:T+1;b.classList.toggle("on",t>=a&&t<e)});
+  }
+  function seek(v,pause){t=Math.max(0,Math.min(T,v));if(pause)playing=false;last=null;draw(t);ui()}
+  btn.addEventListener("click",function(){if(t>=T)t=0;playing=!playing;last=null;ui()});
+  $("again").addEventListener("click",function(){t=0;playing=true;last=null;draw(0);ui()});
+  scrub.addEventListener("input",function(){seek(scrub.value/100,true)});
+  $("safe").addEventListener("change",function(e){document.body.classList.toggle("show-safe",e.target.checked)});
+  function loop(ts){
+    if(playing){if(last!==null){t+=(ts-last)/1000;if(t>=T){t=T;playing=false}}last=ts;draw(t);ui()}else last=null;
+    requestAnimationFrame(loop);
+  }
+  /* #a1..#a4 nhảy tới khung, #t125 = giây 12,5 (dừng) */
+  function fromHash(){var h=location.hash.toLowerCase(),m;
+    if((m=h.match(/^#a([1-4])$/)))seek(MARK[m[1]-1][1]+.01,true);
+    else if((m=h.match(/^#t(\d{1,3})$/)))seek(+m[1]/10,true);}
+  window.addEventListener("hashchange",fromHash);
+  draw(t);ui();fromHash();requestAnimationFrame(loop);
+})();
+</script>

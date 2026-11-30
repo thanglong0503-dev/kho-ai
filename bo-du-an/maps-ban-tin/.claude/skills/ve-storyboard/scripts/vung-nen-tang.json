@@ -1,0 +1,18 @@
+{
+  "ghi_chu": "Anh chot 30.11.2026: GIU bo cuc da chot (chu trong y 250-1440, x 60-960). So lieu tung nen tang (quang cao chinh thuc) chi de tham khao: ban-giao/vung-an-toan-nen-tang.md.",
+  "chung": { "tren": 250, "duoi": 480, "trai": 60, "phai": 120 },
+  "nen_tang": [
+    { "ten": "MAPS da chot", "tren": 250, "duoi": 480, "trai": 50, "phai": 120 }
+  ],
+  "cat": [
+    { "ten": "Feed 4:5 (IG, FB)", "y0": 285, "y1": 1635, "bat_buoc": true },
+    { "ten": "Luoi IG 3:4", "y0": 240, "y1": 1680, "bat_buoc": true }
+  ],
+  "tham_khao": [
+    { "ten": "TikTok", "tren": 240, "duoi": 660, "trai": 120, "phai": 120 },
+    { "ten": "TikTok cot nut", "phai": 300, "tu_y": 840 },
+    { "ten": "Instagram/Facebook Reels", "tren": 269, "duoi": 672, "trai": 65, "phai": 65 },
+    { "ten": "Reels goc phai duoi", "phai": 230, "tu_y": 1152 },
+    { "ten": "YouTube Shorts", "tren": 288, "duoi": 672, "trai": 48, "phai": 192 }
+  ]
+}

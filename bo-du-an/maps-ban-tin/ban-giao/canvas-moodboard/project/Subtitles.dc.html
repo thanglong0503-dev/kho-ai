@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sáu kiểu phụ đề karaoke</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1692px; height: 1160px; box-sizing: border-box; padding: 48px; display: flex; flex-direction: column; gap: 26px; background: #FBFAF7; color: #1A1A1A; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1A1A1A; padding-bottom: 14px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B85A0C;">PHỤ ĐỀ KARAOKE · 6 KIỂU · CHẠY THẬT</span>
+<h1 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 40px; color: #03294E;">Cùng một câu, sáu cách dẫn mắt người xem</h1>
+</div>
+<button type="button" onClick="{{toggle}}" style="height: 44px; padding: 0 20px; border: 1px solid #03294E; background: #03294E; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;">{{btn}}</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px;">
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 34px; top: 150px; height: 150px; background: #ECEFF4; opacity: 0.18;"></div>
+<div style="position: absolute; left: 14px; right: 34px; top: 330px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; font-size: 19px; line-height: 1.45; font-weight: 800;">
+<sc-for list="{{a}}" as="w" hint-placeholder-count="11"><span style="{{w.st}}">{{w.text}}</span></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;"><span style="font-size: 16px; font-weight: 800; color: #03294E;">A · Highlighter quét</span><span style="padding: 2px 8px; background: #F58220; color: #03294E; font-size: 11px; font-weight: 800;">ĐỀ XUẤT</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Vệt cam quét sau từ đang đọc, đúng ngôn ngữ "tờ báo sống" của kênh. Dễ đọc nhất khi tắt tiếng.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 34px; top: 150px; height: 150px; background: #ECEFF4; opacity: 0.18;"></div>
+<div style="position: absolute; left: 10px; right: 30px; top: 318px; height: 60px; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px;">
+<sc-for list="{{b}}" as="w" hint-placeholder-count="3"><span style="{{w.st}}">{{w.text}}</span></sc-for>
+</div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">B · Từng cụm bật</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Mỗi lần 2–3 từ, chữ to, từ đang đọc phóng nhẹ. Nhịp nhanh kiểu short, nhưng đọc được ít chữ hơn mỗi lúc.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 34px; top: 150px; height: 150px; background: #ECEFF4; opacity: 0.18;"></div>
+<sc-for list="{{c}}" as="ln" hint-placeholder-count="2">
+<div style="position: absolute; left: 14px; top: {{ln.top}}; padding: 6px 12px; background: #ECEFF4; color: #03294E; box-shadow: 0 6px 14px rgba(0,0,0,0.35); font-size: 18px; font-weight: 800; transform: {{ln.tf}}; opacity: {{ln.op}}; white-space: nowrap;"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="5"><span style="{{w.st}}">{{w.text}} </span></sc-for></div>
+</sc-for>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">C · Nhãn giấy dán</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Mỗi dòng là một mẩu giấy trượt vào và hơi nghiêng. Rất có cá tính, hợp video giải thích.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 34px; top: 150px; height: 120px; background: #ECEFF4; opacity: 0.18;"></div>
+<div style="position: absolute; left: 0; right: 20px; top: 262px; display: flex; justify-content: center; opacity: {{d.op}}; transform: {{d.tf}};"><span style="padding: 4px 14px; background: #F58220; color: #03294E; font-size: 40px; font-weight: 800; letter-spacing: -1px; box-shadow: 0 8px 18px rgba(0,0,0,0.35);">25.687</span></div>
+<div style="position: absolute; left: 14px; right: 34px; top: 330px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; font-size: 19px; line-height: 1.45; font-weight: 800;">
+<sc-for list="{{d.words}}" as="w" hint-placeholder-count="11"><span style="{{w.st}}">{{w.text}}</span></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;"><span style="font-size: 16px; font-weight: 800; color: #03294E;">D · Con số bật lên</span><span style="padding: 2px 8px; background: #F58220; color: #03294E; font-size: 11px; font-weight: 800;">KẾT HỢP VỚI A</span></div>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Khi đọc tới con số chính, số đó bật thành thẻ cam phía trên. Nối lời đọc với dữ liệu, giúp người xem nhớ số.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 533px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+<div style="position: absolute; left: 18px; right: 34px; top: 150px; height: 150px; background: #ECEFF4; opacity: 0.18;"></div>
+<div style="position: absolute; left: 0; right: 0; top: 318px; padding: 8px 14px; background: #021B33; border-top: 2px solid #F58220; display: flex; flex-direction: column; gap: 4px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #F58220;">TIN NHANH</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; line-height: 1.45; color: #FFFFFF; min-height: 46px;">{{e.text}}<span style="color: #F58220; opacity: {{e.caret}};">▌</span></span>
+</div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">E · Máy chữ tin nhanh</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Chữ gõ ra từng ký tự trên băng tối, kiểu màn hình điện tín. Mạnh cho tin nóng, nhưng khó khớp nhịp giọng đọc.</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; width: 300px; height: 150px; overflow: hidden; background: #03294E;">
+<div style="position: absolute; left: 150px; top: 30px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid #F58220; transform: translateX(-8px);"></div>
+<div style="position: absolute; left: 150px; top: 52px; white-space: nowrap; font-size: 26px; font-weight: 800; transform: translateX({{f.x}});"><sc-for list="{{f.words}}" as="w" hint-placeholder-count="11"><span style="{{w.st}}">{{w.text}} </span></sc-for></div>
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 60px; background: linear-gradient(90deg, #03294E, rgba(3,41,78,0));"></div>
+<div style="position: absolute; right: 0; top: 0; bottom: 0; width: 60px; background: linear-gradient(270deg, #03294E, rgba(3,41,78,0));"></div>
+</div>
+<span style="font-size: 16px; font-weight: 800; color: #03294E;">F · Một dòng trượt</span>
+<span style="font-size: 13px; line-height: 1.5; color: #48535B;">Một dòng chạy ngang, từ đang đọc luôn ở giữa dưới mũi tên cam. Gọn, nhưng người xem chỉ thấy vài từ mỗi lúc.</span>
+</div>
+<div style="padding: 22px 26px; background: #03294E; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #F58220;">ĐỀ XUẤT CỦA EM</span>
+<span style="font-family: 'Noto Serif', Georgia, serif; font-size: 24px; line-height: 1.3; font-weight: 700;">A làm chuẩn hằng ngày, thêm D cho con số chính của mỗi cảnh</span>
+<span style="font-size: 15px; line-height: 1.6; color: #C9D6E4;">Vệt highlighter quét đúng ngôn ngữ hình ảnh đã duyệt và đọc rõ nhất khi tắt tiếng. Mỗi cảnh chỉ một lần con số bật lên, nên không rối. B và F hợp với video nhịp nhanh nhưng ít chữ; C hợp với số giải thích; E chỉ nên dùng cho tin nóng đột biến. Mọi kiểu đều đồng bộ theo mốc thời gian từng từ của ElevenLabs khi có giọng đọc.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1692,"height":1160}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, playing: true }; }
+componentDidMount() { this.timer = setInterval(() => { if (this.state.playing) this.setState({ t: (this.state.t + 1) % 90 }); }, 100); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const t = this.state.t;
+const words = ['Tỷ', 'giá', 'trung', 'tâm', 'sáng', 'nay', 'lên', '25.687', 'đồng', 'một', 'USD'];
+const step = 6, ai = Math.min(words.length - 1, Math.floor(t / step)), sub = (t % step) / step, done = t >= words.length * step;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const eob = (x) => { const s = 1.7; x = clamp(x) - 1; return 1 + x * x * ((s + 1) * x + s); };
+const past = 'color: #FFFFFF;', fut = 'color: #7F97B2;';
+const a = words.map((text, i) => ({ text, st: i < ai || done ? past : (i === ai ? 'color: #FFFFFF; padding: 0 3px; background-image: linear-gradient(#F58220, #F58220); background-repeat: no-repeat; background-position: 0 88%; background-size: ' + Math.round(100 * Math.min(1, sub * 1.6)) + '% 42%;' : fut) }));
+const ch = Math.floor(ai / 3), chunk = words.slice(ch * 3, ch * 3 + 3);
+const b = chunk.map((text, j) => { const i = ch * 3 + j; return { text, st: i === ai ? 'color: #F58220; display: inline-block; transform: scale(' + (1 + 0.15 * (1 - sub)).toFixed(3) + ');' : (i < ai ? 'color: #FFFFFF;' : 'color: #7F97B2;') }; });
+const mk = (from, to, top, rot, enter) => {
+const e = clamp((t - enter) / 4);
+return { top: top + 'px', op: e.toFixed(2), tf: 'translateX(' + Math.round(-60 * (1 - eob(e))) + 'px) rotate(' + rot + 'deg)', words: words.slice(from, to).map((text, j) => { const i = from + j; return { text, st: i === ai ? 'border-bottom: 3px solid #F58220;' : (i > ai ? 'color: #6E6F72;' : '') }; }) };
+};
+const c = [mk(0, 6, 318, -1.5, 0), mk(6, 11, 362, 1.2, 6 * step - 3)];
+const kp = clamp((t - 7 * step) / 5);
+const d = { op: kp.toFixed(2), tf: 'translateY(' + Math.round(30 * (1 - eob(kp))) + 'px) scale(' + (0.8 + 0.2 * eob(kp)).toFixed(3) + ')', words: a };
+const full = words.join(' '), n = Math.min(full.length, Math.floor(t * 0.75));
+const e = { text: full.slice(0, n), caret: Math.floor(t / 5) % 2 ? 1 : 0 };
+let x = 0; const widths = words.map((w) => (w.length * 0.58 + 0.5) * 26);
+for (let i = 0; i < ai; i++) x += widths[i];
+x += widths[ai] * Math.min(1, sub);
+const f = { x: (-Math.round(x - widths[ai] * 0.5)) + 'px', words: words.map((text, i) => ({ text, st: i === ai ? 'color: #F58220;' : (i < ai ? 'color: #FFFFFF;' : 'color: #7F97B2;') })) };
+return { a, b, c, d, e, f, btn: this.state.playing ? 'Tạm dừng' : 'Chạy tiếp', toggle: () => this.setState({ playing: !this.state.playing }) };
+}
+}
+</script>
+</body>
+</html>

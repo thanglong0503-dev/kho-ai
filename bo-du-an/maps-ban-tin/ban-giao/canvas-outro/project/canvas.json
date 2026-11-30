@@ -1,0 +1,100 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "A1.dc.html": {
+      "h": 1920,
+      "title": "A1 · 0–6s · Toàn cầu",
+      "w": 1080,
+      "x": 1520,
+      "y": 0
+    },
+    "A2.dc.html": {
+      "h": 1920,
+      "title": "A2 · 6–10s · Seoul 1997 → Việt Nam 2007",
+      "w": 1080,
+      "x": 2680,
+      "y": 0
+    },
+    "A3.dc.html": {
+      "h": 1920,
+      "title": "A3 · 10–12,5s · Việt Nam sáng lên",
+      "w": 1080,
+      "x": 3840,
+      "y": 0
+    },
+    "A4.dc.html": {
+      "h": 1920,
+      "title": "A4 · 12,5–16s · Khung khóa",
+      "w": 1080,
+      "x": 5000,
+      "y": 0
+    },
+    "B1.dc.html": {
+      "h": 1920,
+      "title": "B1 · Atlas · Toàn cầu",
+      "w": 1080,
+      "x": 1520,
+      "y": 2340
+    },
+    "B2.dc.html": {
+      "h": 1920,
+      "title": "B2 · Atlas · Việt Nam",
+      "w": 1080,
+      "x": 2680,
+      "y": 2340
+    },
+    "Main.dc.html": {
+      "h": 1920,
+      "title": "Bàn tròn: Đạo diễn hình ảnh × Tổng biên tập",
+      "w": 1400,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-27T16:30:00+07:00",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/6TXxg7sWpWHJU9uNJTaEqP",
+      "copiedAt": "2026-11-27T16:30:00+07:00",
+      "namespace": "mirae-asset-securities",
+      "title": "Mirae Asset Securities Design System",
+      "version": "1793772408-0c55"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "titleA": {
+      "kind": "title1",
+      "maxW": 4560,
+      "text": "Hướng chính A · Đêm Trái Đất (Đạo diễn 8/10 · Biên tập chọn)",
+      "w": 240,
+      "x": 1520,
+      "y": -300
+    },
+    "titleB": {
+      "kind": "title1",
+      "maxW": 2240,
+      "text": "Dự phòng B · Atlas biên tập (an toàn nhất)",
+      "w": 240,
+      "x": 1520,
+      "y": 2040
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "A1.dc.html",
+    "A2.dc.html",
+    "A3.dc.html",
+    "A4.dc.html",
+    "B1.dc.html",
+    "B2.dc.html"
+  ],
+  "pages": [],
+  "title": "Outro MAPS – thiết kế lại"
+}

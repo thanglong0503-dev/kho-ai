@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung Tờ báo sống</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Noto+Serif:wght@700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 640px; overflow: hidden; background-color: #03294E; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 24px 24px; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: #FFFFFF;">
+
+<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.06) 0.6px, transparent 0.8px); background-size: 3px 3px;"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 100px; display: flex; justify-content: space-between; align-items: center;">
+<img src="/_blob/054ffaf8d89a09b4cd2160da6f20839d" alt="Mirae Asset" style="width: 89px; height: 28px;">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #F58220; font-weight: 600;">BẢN TIN THỊ TRƯỜNG</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9FB3C8;">27.11.2026 · {{b.time}}</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 140px; height: 250px; display: flex; flex-direction: column; justify-content: center; gap: 10px;">
+
+<sc-if value="{{b.k1}}" hint-placeholder-val="{{ true }}">
+<div style="transform: rotate(-1.5deg); background: #ECEFF4; color: #03294E; padding: 16px 18px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #48535B;">TỶ GIÁ TRUNG TÂM · SÁNG 27/11</span>
+<span style="position: relative; align-self: flex-start; font-size: 66px; line-height: 1; font-weight: 800; letter-spacing: -2px;"><span style="position: absolute; left: -4px; right: -4px; bottom: 4px; height: 26px; background: rgba(245,130,32,0.85);"></span><span style="position: relative;">25.687</span></span>
+<span style="font-size: 15px; font-weight: 700;">đồng / USD</span>
+</div>
+<span style="align-self: flex-start; margin-top: 8px; padding: 5px 10px; background: #F58220; color: #03294E; font-size: 11px; font-weight: 800; letter-spacing: 1px;">CAO NHẤT TỪ TRƯỚC ĐẾN NAY</span>
+</sc-if>
+
+<sc-if value="{{b.k2}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; transform: rotate(1deg); background: #F5F1E8; color: #1A1A1A; padding: 18px 18px 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 10px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6E6F72;">FINANCIAL TIMES · 26/11/2026</span>
+<span style="font-family: 'Noto Serif', Georgia, serif; font-size: 22px; line-height: 1.2; font-weight: 700;">Hawkish Fed poised to <span style="background: rgba(245,130,32,0.7);">raise rates</span> despite stock market turmoil</span>
+<span style="font-size: 12px; color: #48535B; border-top: 1px solid #D9D3C4; padding-top: 8px;">Fed nghiêng về tăng lãi suất dù chứng khoán biến động. Tiêu đề dựng lại bằng chữ, không dùng ảnh bài báo.</span>
+</div>
+<div style="position: absolute; right: 6px; top: 130px; display: flex; flex-direction: column; align-items: center; gap: 2px;">
+<svg width="78" height="56" viewBox="0 0 78 56" aria-hidden="true"><polygon points="2,30 38,22 30,40" fill="#ECEFF4"></polygon><polygon points="38,22 76,4 50,30" fill="#FFFFFF"></polygon><polygon points="30,40 38,22 50,30" fill="#CDCECB"></polygon><polygon points="50,30 62,34 46,40" fill="#F58220"></polygon><polygon points="30,40 46,40 36,52" fill="#A0A6A8"></polygon></svg>
+<span style="font-size: 11px; color: #9FB3C8;">minh họa</span>
+</div>
+</sc-if>
+
+<sc-if value="{{b.k3}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 20px; font-weight: 800; line-height: 1.2;">Lãi suất USD cao hút vốn về Mỹ</span>
+<div style="position: relative; width: 320px; height: 133px; margin-top: 14px;">
+<img src="/_blob/35ec38126f542408ca038d7546b1348b" alt="Bản đồ thế giới Natural Earth, Việt Nam tô cam, Mỹ tô sáng" style="position: absolute; inset: 0; width: 320px; height: 133px;">
+<svg width="320" height="133" viewBox="0 0 320 133" style="position: absolute; inset: 0; overflow: visible;" role="img" aria-label="Mũi tên minh họa dòng vốn từ châu Á về Mỹ">
+<path d="M121 59 C 150 10, 220 4, 252 31" fill="none" stroke="#F58220" stroke-width="2.5" stroke-dasharray="5 4"></path>
+<path d="M150 38 C 175 12, 225 10, 251 31" fill="none" stroke="#F58220" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"></path>
+<path d="M98 52 C 140 0, 225 0, 250 32" fill="none" stroke="#F58220" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"></path>
+<circle cx="121" cy="59" r="4" fill="#F58220"></circle>
+<circle cx="252" cy="35" r="5" fill="#FFFFFF"></circle>
+</svg>
+<span style="position: absolute; left: 238px; top: -14px; font-size: 13px; font-weight: 800; color: #FFFFFF;">Mỹ</span>
+<span style="position: absolute; left: 70px; top: 70px; font-size: 11px; color: #9FB3C8;">Châu Á · Việt Nam</span>
+</div>
+<span style="align-self: flex-start; font-size: 11px; color: #9FB3C8; border: 1px solid #2C5A88; padding: 2px 6px;">bản đồ Natural Earth · mũi tên minh họa</span>
+</sc-if>
+
+<sc-if value="{{b.k4}}" hint-placeholder-val="{{ false }}">
+<div style="background: #ECEFF4; color: #03294E; padding: 14px 14px 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 4px;">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #48535B;">LỢI SUẤT TRÁI PHIẾU MỸ 10 NĂM</span>
+<span style="font-size: 44px; font-weight: 800; line-height: 1;">4,85%</span>
+<span style="font-size: 12px; color: #48535B;">giảm từ đỉnh 5,28% (tuần 28/09)</span>
+<svg width="292" height="96" viewBox="0 0 292 96" role="img" aria-label="Lợi suất 10 năm 6 tháng qua">
+<polyline points="{{ust}}" fill="none" stroke="#03294E" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<circle cx="{{ustEnd.x}}" cy="{{ustEnd.y}}" r="5" fill="#F58220"></circle>
+</svg>
+</div>
+</sc-if>
+
+<sc-if value="{{b.k5}}" hint-placeholder-val="{{ false }}">
+<div style="background: #ECEFF4; color: #03294E; padding: 14px 14px 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 4px; transform: rotate(-1deg);">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #48535B;">CHỈ SỐ DXY · 6 THÁNG</span>
+<span style="font-size: 44px; font-weight: 800; line-height: 1;">103,7</span>
+<span style="font-size: 12px; color: #48535B;">cao nhất trong 6 tháng qua</span>
+<svg width="292" height="96" viewBox="0 0 292 96" role="img" aria-label="Chỉ số DXY 6 tháng qua">
+<polyline points="{{dxyTail}}" fill="none" stroke="rgba(245,130,32,0.55)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<polyline points="{{dxy}}" fill="none" stroke="#03294E" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<circle cx="{{dxyEnd.x}}" cy="{{dxyEnd.y}}" r="5" fill="#F58220"></circle>
+</svg>
+</div>
+</sc-if>
+
+<sc-if value="{{b.k6}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{chain}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: {{c.align}}; gap: 2px;">
+<div style="background: #ECEFF4; color: #03294E; padding: 10px 14px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); transform: rotate({{c.rot}}); font-size: 17px; font-weight: 800;">{{c.label}}</div>
+<span style="font-size: 18px; color: #F58220; font-weight: 800; padding: 0 40px;">{{c.arrow}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{b.k7}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.25;">Doanh nghiệp nhập khẩu và vay ngoại tệ cảm nhận trước</span>
+<svg width="320" height="150" viewBox="0 0 320 150" role="img" aria-label="Phác thảo khung footage cảng container nhuộm navy">
+<rect x="0" y="0" width="320" height="150" fill="#0B2F57"></rect>
+<rect x="10" y="80" width="60" height="22" fill="#1E4D7E"></rect><rect x="72" y="80" width="60" height="22" fill="#2C5A88"></rect><rect x="134" y="80" width="60" height="22" fill="#1E4D7E"></rect>
+<rect x="40" y="56" width="60" height="22" fill="#2C5A88"></rect><rect x="102" y="56" width="60" height="22" fill="#F58220"></rect>
+<rect x="210" y="20" width="6" height="90" fill="#9FB3C8"></rect><rect x="180" y="20" width="110" height="6" fill="#9FB3C8"></rect>
+<rect x="0" y="104" width="320" height="46" fill="#021B33"></rect>
+</svg>
+<span style="align-self: flex-start; font-size: 11px; color: #9FB3C8; border: 1px solid #2C5A88; padding: 2px 6px;">vị trí footage cảng container · có bản quyền · nhuộm navy</span>
+</sc-if>
+
+<sc-if value="{{b.k8}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 19px; font-weight: 800;">Điều có thể thay đổi diễn biến</span>
+<div style="background: #ECEFF4; color: #03294E; box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column;">
+<div style="background: #F58220; color: #03294E; padding: 6px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;">LỊCH SỰ KIỆN</div>
+<div style="display: flex; gap: 12px; padding: 12px; border-bottom: 1px solid #CDCECB;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;">[NGÀY]</span><span style="font-size: 14px; font-weight: 700;">Chỉ số giá tiêu dùng CPI Mỹ · BLS</span></div>
+<div style="display: flex; gap: 12px; padding: 12px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;">[NGÀY]</span><span style="font-size: 14px; font-weight: 700;">Họp chính sách FOMC · Fed</span></div>
+</div>
+<span style="font-size: 11px; color: #9FB3C8;">Ngày điền tự động từ lịch công bố chính thức</span>
+</sc-if>
+
+<sc-if value="{{b.k9}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 19px; font-weight: 800;">3 chỉ báo cần theo dõi</span>
+<sc-for list="{{watch}}" as="w" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; background: #ECEFF4; color: #03294E; box-shadow: 0 6px 14px rgba(0,0,0,0.25);">
+<span style="font-size: 13px; font-weight: 700;">{{w.label}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600;">{{w.value}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{b.k10}}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/054ffaf8d89a09b4cd2160da6f20839d" alt="Mirae Asset" style="width: 190px; height: 60px;">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{mas}}" as="m" hint-placeholder-count="4">
+<div style="background: #ECEFF4; color: #03294E; padding: 10px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 6px 14px rgba(0,0,0,0.25);">
+<span style="font-size: 22px; font-weight: 800;">{{m.value}}</span>
+<span style="font-size: 11px; color: #48535B;">{{m.label}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 398px; display: flex; flex-direction: column; align-items: center; gap: 0;">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="2">
+<p style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 800; text-align: center; text-shadow: 0 2px 0 #021B33;"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="4"><span style="color: {{w.color}};">{{w.text}} </span></sc-for></p>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 462px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9FB3C8;">{{b.source}}</div>
+
+<sc-if value="{{guides}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 360px; height: 83px; background: rgba(229,72,77,0.18);"></div>
+<div style="position: absolute; left: 0; top: 480px; width: 360px; height: 160px; background: rgba(229,72,77,0.18);"></div>
+<div style="position: absolute; left: 0; top: 396px; width: 360px; height: 1px; background: rgba(245,130,32,0.8);"></div>
+<div style="position: absolute; left: 0; top: 245px; width: 360px; height: 1px; background: rgba(245,130,32,0.5);"></div>
+<div style="position: absolute; left: 222px; top: 0; width: 1px; height: 640px; background: rgba(245,130,32,0.5);"></div>
+<span style="position: absolute; left: 6px; top: 600px; font-size: 11px; color: #F7C1C1;">vùng giao diện nền tảng</span>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"beat":{"editor":"int","default":1,"min":1,"max":10},"guides":{"editor":"boolean","default":false},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+const n = Math.min(10, Math.max(1, Number(this.props.beat ?? 1)));
+const line = (arr, w, h, pad) => {
+const lo = Math.min.apply(null, arr), hi = Math.max.apply(null, arr);
+return arr.map((v, i) => ({ x: Math.round(i * (w / (arr.length - 1)) * 10) / 10, y: Math.round((pad + (h - 2 * pad) * (1 - (v - lo) / (hi - lo))) * 10) / 10 }));
+};
+const dxyData = [98.91,100.07,99.75,100.85,101.36,100.86,100.97,100.75,101.47,99.8,99.6,99.67,98.8,99.7,99.16,99.12,100.22,100.97,101.93,102.21,101.84,101.81,101.88,102.3,103.41,103.81,103.67,103.69];
+const ustData = [4.45,4.54,4.49,4.45,4.37,4.49,4.57,4.54,4.68,4.74,4.66,4.7,4.74,4.72,4.78,4.97,5,5.18,5.28,5.24,5.1,4.99,4.93,4.86,5.15,4.91,4.85,4.85];
+const dp = line(dxyData, 286, 96, 8), up = line(ustData, 286, 96, 8);
+const str = (p) => p.map((q) => q.x + ',' + q.y).join(' ');
+const B = {
+1: { time: '0:00–0:06', l: [['Tỷ', 'giá', 'trung', 'tâm', 'sáng', 'nay'], ['lên', '25.687', 'đồng', 'một', 'USD']], a: 7, source: 'NGUỒN: NHNN qua Thanh Niên · sáng 27/11' },
+2: { time: '0:06–0:14', l: [['Theo', 'Financial', 'Times,'], ['Fed', 'nghiêng', 'về', 'tăng', 'lãi', 'suất']], a: 4, source: 'NGUỒN: Financial Times · 26/11/2026' },
+3: { time: '0:14–0:22', l: [['Lãi', 'suất', 'USD', 'cao', 'khiến'], ['dòng', 'vốn', 'có', 'xu', 'hướng', 'về', 'Mỹ']], a: 6, source: 'MINH HỌA · MAPS tổng hợp' },
+4: { time: '0:22–0:30', l: [['Lợi', 'suất', 'trái', 'phiếu', 'Mỹ'], ['10', 'năm', 'ở', 'mức', '4,85%']], a: 9, source: 'NGUỒN: Yahoo Finance (tham khảo) · 25/11' },
+5: { time: '0:30–0:38', l: [['Chỉ', 'số', 'DXY', 'lên', '103,7,'], ['cao', 'nhất', 'trong', '6', 'tháng']], a: 5, source: 'NGUỒN: Yahoo Finance (tham khảo) · 27/11' },
+6: { time: '0:38–0:46', l: [['USD', 'mạnh', 'lên', 'tạo'], ['áp', 'lực', 'lên', 'tỷ', 'giá']], a: 4, source: 'MAPS tổng hợp' },
+7: { time: '0:46–0:54', l: [['Doanh', 'nghiệp', 'nhập', 'khẩu'], ['thường', 'chịu', 'tác', 'động', 'trước']], a: 2, source: 'MAPS tổng hợp · footage có bản quyền' },
+8: { time: '0:54–1:02', l: [['Diễn', 'biến', 'còn', 'tùy', 'vào'], ['lạm', 'phát', 'Mỹ', 'và', 'điều', 'hành']], a: 5, source: 'NGUỒN: lịch BLS, Fed' },
+9: { time: '1:02–1:12', l: [['Ba', 'chỉ', 'báo', 'cần', 'theo', 'dõi'], ['trong', 'những', 'ngày', 'tới']], a: 1, source: 'Thông tin tham khảo, không phải khuyến nghị đầu tư' },
+10: { time: '1:12–1:25', l: [['Mirae', 'Asset', 'hiện', 'diện'], ['tại', '21', 'quốc', 'gia']], a: 5, source: 'NGUỒN: masvn.com · Q2/2026' }
+};
+const raw = B[n];
+let k = 0;
+const lines = raw.l.map((ws) => ({ words: ws.map((text) => { const i = k++; return { text, color: i < raw.a ? '#FFFFFF' : (i === raw.a ? '#F58220' : '#7F97B2') }; }) }));
+const b = { time: raw.time, source: raw.source };
+for (let i = 1; i <= 10; i++) b['k' + i] = (i === n);
+return {
+b, lines, guides: this.props.guides ?? false,
+dxy: str(dp), dxyTail: str(dp.slice(-5)), dxyEnd: dp[dp.length - 1],
+ust: str(up), ustEnd: up[up.length - 1],
+chain: [
+{ label: 'Lãi suất Mỹ cao', arrow: '↓', align: 'flex-start', rot: '-2deg' },
+{ label: 'USD mạnh lên', arrow: '↓', align: 'center', rot: '1.5deg' },
+{ label: 'Áp lực lên tỷ giá', arrow: '', align: 'flex-end', rot: '-1deg' }
+],
+watch: [
+{ label: 'Chỉ số DXY', value: '103,7' },
+{ label: 'Lợi suất UST 10 năm', value: '4,85%' },
+{ label: 'Tỷ giá trung tâm', value: '25.687' }
+],
+mas: [
+{ value: '976,4 tỷ USD', label: 'tài sản quản lý · Q2/2026' },
+{ value: '67', label: 'văn phòng toàn cầu' },
+{ value: '21', label: 'quốc gia hiện diện' },
+{ value: '1997', label: 'năm thành lập' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

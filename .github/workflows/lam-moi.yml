@@ -1,0 +1,45 @@
+# Làm mới số sao/fork từ GitHub và đóng gói lại zip skill bên ngoài.
+# Chạy mỗi thứ Hai, khi sửa danh sách repo/skill, hoặc bấm tay ở tab Actions.
+name: Lam moi so lieu GitHub
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - du-lieu/repo.json
+      - du-lieu/skill-mien-phi-*.json
+      - scripts/lam-moi-github.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lam-moi
+  cancel-in-progress: false
+
+jobs:
+  lam-moi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/lam-moi-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit neu co thay doi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add du-lieu/github.json du-lieu/zip-ngoai.json public/tai-ngoai
+          if git diff --cached --quiet; then echo "Khong co gi moi"; exit 0; fi
+          git commit -m "Lam moi so lieu GitHub"
+          git pull --rebase origin main
+          git push origin HEAD:main
