@@ -31,5 +31,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Bỏ qua tài nguyên tĩnh của Next, trang đăng nhập và robots.txt
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|dang-nhap|robots.txt).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|dang-nhap|robots.txt).*)"],
 };

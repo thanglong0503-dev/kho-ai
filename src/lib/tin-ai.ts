@@ -45,7 +45,7 @@ function catNgan(s: string, toiDa = 220) {
 async function docNguon(n: NguonTin): Promise<TinAI[]> {
   try {
     const r = await fetch(n.url, {
-      headers: { "User-Agent": "KhoAI/1.0 (+https://kho-ai.n2.tinhgon.xyz)" },
+      headers: { "User-Agent": "DigitalBusinessHub/1.0" },
       signal: AbortSignal.timeout(10000),
     });
     if (!r.ok) return [];
