@@ -1,4 +1,5 @@
 import type { TepRieng } from "@/lib/kho-rieng";
+import { NutChiaSe } from "@/components/NutChiaSe";
 
 export const kichThuoc = (b: number) => (b >= 1048576 ? `${(b / 1048576).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 export const ngayVN = (giay: number) => new Date(giay * 1000).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
@@ -19,13 +20,14 @@ export function DanhSachTep({ ds, trong }: { ds: TepRieng[]; trong: React.ReactN
             </div>
           </div>
           {t.moTa && <p className="mt-3 text-[14px] text-chu-phu">{t.moTa}</p>}
-          <div className="mt-auto flex gap-2 pt-4 text-[14px] font-semibold">
+          <div className="mt-auto flex flex-wrap gap-2 pt-4 text-[14px] font-semibold">
             <a href={`/tep/${t.id}`} target="_blank" rel="noopener" className="rounded-full bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
               Mở
             </a>
             <a href={`/tep/${t.id}?tai`} className="rounded-full bg-nen-noi px-4 py-2">
               Tải về
             </a>
+            <NutChiaSe id={t.id} ma={t.chiaSe} />
           </div>
         </li>
       ))}

@@ -6,7 +6,8 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 export type Muc = "tai-lieu" | "data";
-export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number };
+// chiaSe: mã link công khai /chia-se/<mã> khi người quản trị bật chia sẻ; không có là chỉ người đăng nhập mới xem
+export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null };
 export type MucLuc = { capNhat: number; kpi: TepRieng | null; "tai-lieu": TepRieng[]; data: TepRieng[] };
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
@@ -88,4 +89,25 @@ export async function docTep(id: string): Promise<{ tep: TepRieng; noiDung: Buff
   } catch {
     return null;
   }
+}
+
+const tatCaTep = (ml: MucLuc) => [...ml["tai-lieu"], ...ml.data, ...(ml.kpi ? [ml.kpi] : [])];
+
+// Bật/tắt link công khai cho một tệp. Bật lại sau khi tắt sẽ ra mã mới, link cũ hết hiệu lực.
+export function datChiaSe(id: string, bat: boolean) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    // Bảng KPI có số liệu khách hàng nên không bao giờ cho link công khai
+    const tep = [...ml["tai-lieu"], ...ml.data].find((t) => t.id === id);
+    if (!tep) return null;
+    tep.chiaSe = bat ? (tep.chiaSe ?? randomBytes(12).toString("base64url")) : null;
+    await ghiMucLuc(ml);
+    return tep.chiaSe;
+  });
+}
+
+export async function docTepChiaSe(ma: string): Promise<{ tep: TepRieng; noiDung: Buffer } | null> {
+  if (!/^[A-Za-z0-9_-]{16}$/.test(ma)) return null;
+  const tep = tatCaTep(await docMucLuc()).find((t) => t.chiaSe === ma);
+  return tep ? docTep(tep.id) : null;
 }
