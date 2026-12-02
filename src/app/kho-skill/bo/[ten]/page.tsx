@@ -45,7 +45,7 @@ export default async function TrangBoDuAn({ params }: PageProps<"/kho-skill/bo/[
           <span className="rounded-full border border-vien px-3 py-1">{b.tacGia}</span>
           <span className="rounded-full border border-vien px-3 py-1">Dùng với {b.dungVoi.join(", ")}</span>
         </div>
-        <a href={`/tai/${b.ten}.zip`} download className="mt-6 inline-flex max-w-full rounded-full bg-chu px-6 py-3 font-semibold break-all text-nen">
+        <a href={`/tai/${b.ten}.zip`} download className="mt-6 inline-flex max-w-full rounded-full bg-nhan px-6 py-3 font-semibold break-all text-white">
           Tải bộ dự án {b.ten}.zip · {dungLuong(b.dungLuongZip)}
         </a>
       </section>
@@ -56,13 +56,13 @@ export default async function TrangBoDuAn({ params }: PageProps<"/kho-skill/bo/[
             <h2 className="text-xl font-bold">Cài và chạy</h2>
             <ol className="mt-4 space-y-4">
               <li className="flex gap-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chu text-[14px] font-bold text-nen">1</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-nhan text-[14px] font-bold text-white">1</span>
                 <p className="pt-1">
                   Tải file zip ở trên và giải nén ra một thư mục riêng, ví dụ <code>D:\{b.ten}</code>.
                 </p>
               </li>
               <li className="flex gap-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chu text-[14px] font-bold text-nen">2</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-nhan text-[14px] font-bold text-white">2</span>
                 <div className="min-w-0 flex-1 pt-1">
                   <p>Mở thư mục đó bằng Claude Code (ứng dụng Claude trên máy tính, tab Code, chọn thư mục), hoặc gõ trong cửa sổ dòng lệnh:</p>
                   <div className="mt-2">
@@ -71,7 +71,7 @@ export default async function TrangBoDuAn({ params }: PageProps<"/kho-skill/bo/[
                 </div>
               </li>
               <li className="flex gap-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chu text-[14px] font-bold text-nen">3</span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-nhan text-[14px] font-bold text-white">3</span>
                 <div className="min-w-0 flex-1 pt-1">
                   <p>Claude tự đọc CLAUDE.md, các skill và agent trong thư mục. Bắt đầu bằng câu:</p>
                   <div className="mt-2">

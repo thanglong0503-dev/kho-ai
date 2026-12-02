@@ -27,7 +27,7 @@ export function BoLocSkill({ ds, nhom }: { ds: SkillGon[]; nhom: string[] }) {
       key={ma || "tat-ca"}
       onClick={() => setChon(ma)}
       className={`rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${
-        chon === ma ? "border-chu bg-chu font-semibold text-nen" : "border-vien text-chu-phu hover:text-chu"
+        chon === ma ? "border-nhan bg-nhan font-semibold text-white" : "border-vien text-chu-phu hover:text-chu"
       }`}
     >
       {ten} <span className="ml-0.5 opacity-70 so">{so}</span>

@@ -1,58 +1,63 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { TheRepo } from "@/components/TheRepo";
 import { CHU_DE } from "@/lib/chu-de";
 import { BO_DU_AN, REPO, SKILL, SKILL_MIEN_PHI, SKILL_NGOAI, TOOL_AI } from "@/lib/du-lieu";
 import { saoGon, soVN } from "@/lib/dinh-dang";
+import { docMucLuc } from "@/lib/kho-rieng";
+
+type Nhanh = { href: string; nhom: string; ten: string; so: React.ReactNode; moTa: string; hanhDong: string; noiBat?: boolean };
+
+function TheNhanh({ n }: { n: Nhanh }) {
+  return (
+    <Link
+      href={n.href}
+      className={`group flex min-w-0 flex-col rounded-3xl p-6 transition-colors ${n.noiBat ? "bg-nhan text-white hover:bg-nhan-dam" : "bg-nen-phu hover:bg-nhan-nhat"}`}
+    >
+      <p className={`text-[12px] font-semibold tracking-wider uppercase ${n.noiBat ? "text-white/80" : "text-chu-phu"}`}>{n.nhom}</p>
+      <p className="mt-1 text-xl font-bold">{n.ten}</p>
+      <p className="so mt-4 text-4xl font-bold">{n.so}</p>
+      <p className={`mt-1 text-[14px] ${n.noiBat ? "text-white/85" : "text-chu-phu"}`}>{n.moTa}</p>
+      <p className={`mt-auto pt-5 text-[14px] font-semibold group-hover:underline ${n.noiBat ? "text-white" : "text-nhan"}`}>{n.hanhDong} →</p>
+    </Link>
+  );
+}
+
+async function SoTep({ muc }: { muc: "tai-lieu" | "data" }) {
+  await connection();
+  const ml = await docMucLuc();
+  return <>{ml ? ml[muc].length : "–"}</>;
+}
 
 export default function TrangChu() {
   const tongSao = REPO.reduce((t, r) => t + r.sao, 0);
   const moiThem = [...REPO].sort((a, b) => b.them.localeCompare(a.them) || b.sao - a.sao).slice(0, 6);
   const soSkill = BO_DU_AN.length + SKILL.length + SKILL_MIEN_PHI.length + SKILL_NGOAI.length;
+  const nhanh: Nhanh[] = [
+    { href: "/kpi-digital", nhom: "Hiệu quả kinh doanh", ten: "KPI Digital", so: "KPI", moTa: "AUM, NAV, khách hàng, tăng trưởng và báo cáo tuần", hanhDong: "Xem bảng KPI", noiBat: true },
+    { href: "/kho-skill", nhom: "Tài sản AI", ten: "Kho skill", so: soSkill, moTa: `${BO_DU_AN.length + SKILL.length} của team · ${SKILL_MIEN_PHI.length} miễn phí · ${SKILL_NGOAI.length} bộ trọn gói`, hanhDong: "Cài cho Claude" },
+    { href: "/kho-repo", nhom: "Tài sản AI", ten: "Kho repo", so: soVN(REPO.length), moTa: `${CHU_DE.length} chủ đề · ${saoGon(tongSao)} sao GitHub`, hanhDong: "Tìm repo" },
+    { href: "/kho-tool-ai", nhom: "Tài sản AI", ten: "Tool AI", so: TOOL_AI.length, moTa: "Công cụ AI chọn lọc · tin AI làm mới mỗi giờ", hanhDong: "Đọc tin hôm nay" },
+    { href: "/tai-lieu", nhom: "Kiến thức", ten: "Tài liệu nội bộ", so: <Suspense fallback="…"><SoTep muc="tai-lieu" /></Suspense>, moTa: "Quy trình, biểu mẫu, tài liệu đào tạo", hanhDong: "Mở tài liệu" },
+    { href: "/du-lieu", nhom: "Dữ liệu", ten: "Data", so: <Suspense fallback="…"><SoTep muc="data" /></Suspense>, moTa: "Bảng số liệu, dữ liệu chiến dịch", hanhDong: "Xem dữ liệu" },
+  ];
   return (
     <>
-      <section className="py-14 sm:py-20">
-        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Kho dùng chung cho người làm việc với AI</p>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-[1.2] font-bold sm:text-5xl">Skill cho Claude, repo mã nguồn mở và tool AI, gom về một chỗ</h1>
+      <section className="py-12 sm:py-16">
+        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Team Digital Business</p>
+        <h1 className="mt-3 max-w-3xl text-4xl leading-[1.2] font-bold sm:text-5xl">
+          Một trung tâm cho <span className="text-nhan">mọi thứ của team</span>
+        </h1>
         <p className="mt-4 max-w-2xl text-[17px] text-chu-phu">
-          Kho skill để cả nhóm cài cho Claude của mình. Kho repo tuyển chọn các dự án GitHub đáng chú ý, có giới thiệu tiếng Việt dễ hiểu. Kho tool
-          AI gom tin công nghệ AI mỗi ngày và các công cụ dùng được ngay.
+          KPI kinh doanh, kho skill và repo AI, tài liệu nội bộ và dữ liệu, gom về một chỗ. Chọn một nhánh bên dưới để bắt đầu.
         </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/kho-skill" className="rounded-full bg-chu px-6 py-3 font-semibold text-nen">
-            Mở Kho skill
-          </Link>
-          <Link href="/kho-repo" className="rounded-full bg-nen-noi px-6 py-3 font-semibold">
-            Duyệt Kho repo
-          </Link>
-          <Link href="/kho-tool-ai" className="rounded-full bg-nen-noi px-6 py-3 font-semibold">
-            Tin và tool AI
-          </Link>
-        </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        <Link href="/kho-skill" className="group rounded-3xl bg-nen-phu p-7 hover:bg-nen-noi">
-          <p className="text-[13px] font-semibold text-chu-phu uppercase">Kho skill</p>
-          <p className="mt-2 text-5xl font-bold so">{soSkill}</p>
-          <p className="mt-1 text-chu-phu">
-            {BO_DU_AN.length + SKILL.length} của nhóm · {SKILL_MIEN_PHI.length} skill miễn phí · {SKILL_NGOAI.length} bộ trọn gói
-          </p>
-          <p className="mt-5 font-semibold text-nhan group-hover:underline">Cài cho Claude →</p>
-        </Link>
-        <Link href="/kho-repo" className="group rounded-3xl bg-nen-phu p-7 hover:bg-nen-noi">
-          <p className="text-[13px] font-semibold text-chu-phu uppercase">Kho repo</p>
-          <p className="mt-2 text-5xl font-bold so">{soVN(REPO.length)}</p>
-          <p className="mt-1 text-chu-phu">
-            {CHU_DE.length} chủ đề · {saoGon(tongSao)} lượt gắn sao trên GitHub
-          </p>
-          <p className="mt-5 font-semibold text-nhan group-hover:underline">Tìm repo →</p>
-        </Link>
-        <Link href="/kho-tool-ai" className="group rounded-3xl bg-nen-phu p-7 hover:bg-nen-noi">
-          <p className="text-[13px] font-semibold text-chu-phu uppercase">Kho tool AI</p>
-          <p className="mt-2 text-5xl font-bold so">{TOOL_AI.length}</p>
-          <p className="mt-1 text-chu-phu">công cụ AI chọn lọc · tin nhanh AI làm mới mỗi giờ</p>
-          <p className="mt-5 font-semibold text-nhan group-hover:underline">Đọc tin hôm nay →</p>
-        </Link>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {nhanh.map((n) => (
+          <TheNhanh key={n.href} n={n} />
+        ))}
       </section>
 
       <section className="mt-14">

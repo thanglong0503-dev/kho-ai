@@ -55,7 +55,7 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
           <span className="rounded-full border border-vien px-3 py-1">{tenChuDe(r.chuDe)}</span>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
-          <a href={`https://github.com/${r.ten}`} target="_blank" rel="noopener" className="rounded-full bg-chu px-5 py-2.5 font-semibold text-nen">
+          <a href={`https://github.com/${r.ten}`} target="_blank" rel="noopener" className="rounded-full bg-nhan px-5 py-2.5 font-semibold text-white">
             Mở trên GitHub ↗
           </a>
           {r.trangChu && (

@@ -80,7 +80,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                   <p className="font-semibold">Dùng ứng dụng Claude (claude.ai, Claude Desktop)?</p>
                   <p className="text-chu-phu">Tải zip rồi vào Customize → Skills → tải skill lên. Zip đã kèm giấy phép và ghi nguồn.</p>
                 </div>
-                <a href={`/tai-ngoai/${s.ten}.zip`} download className="rounded-full bg-chu px-5 py-2.5 text-[14px] font-semibold whitespace-nowrap text-nen">
+                <a href={`/tai-ngoai/${s.ten}.zip`} download className="rounded-full bg-nhan px-5 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white">
                   Tải {s.ten}.zip · {dungLuong(s.zip.dungLuong)}
                 </a>
               </div>
@@ -95,7 +95,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                 ["Dán prompt hoặc tải zip", "Rồi giao việc bằng tiếng Việt như bình thường."],
               ].map(([a, b], i) => (
                 <li key={a} className="rounded-xl bg-nen-phu p-4">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-chu text-[13px] font-bold text-nen">{i + 1}</span>
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-nhan text-[13px] font-bold text-white">{i + 1}</span>
                   <p className="mt-2 font-semibold">{a}</p>
                   <p className="text-[14px] text-chu-phu">{b}</p>
                 </li>

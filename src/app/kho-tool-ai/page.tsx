@@ -61,7 +61,7 @@ export default function TrangKhoToolAI() {
           theo việc cần làm.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-[14px]">
-          <a href="#tin" className="rounded-full bg-chu px-5 py-2.5 font-semibold text-nen">
+          <a href="#tin" className="rounded-full bg-nhan px-5 py-2.5 font-semibold text-white">
             Tin nhanh
           </a>
           <a href="#cong-cu" className="rounded-full border border-vien px-5 py-2.5 font-semibold hover:border-nhan">

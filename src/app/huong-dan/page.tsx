@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 function Buoc({ so, tieuDe, children }: { so: number; tieuDe: string; children: React.ReactNode }) {
   return (
     <li className="flex gap-4">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chu text-[14px] font-bold text-nen">{so}</span>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-nhan text-[14px] font-bold text-white">{so}</span>
       <div className="min-w-0 flex-1 pb-6">
         <p className="font-semibold">{tieuDe}</p>
         <div className="mt-1.5 space-y-2 text-[14px] text-chu-phu">{children}</div>

@@ -10,7 +10,7 @@ function Nut({ chon, onClick, children }: { chon: boolean; onClick: () => void; 
     <button
       onClick={onClick}
       className={`rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${
-        chon ? "border-chu bg-chu font-semibold text-nen" : "border-vien text-chu-phu hover:text-chu"
+        chon ? "border-nhan bg-nhan font-semibold text-white" : "border-vien text-chu-phu hover:text-chu"
       }`}
     >
       {children}

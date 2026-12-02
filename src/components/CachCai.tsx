@@ -17,7 +17,7 @@ export function CachCai({ ten, dungLuong }: { ten: string; dungLuong: string }) 
           </li>
           <li>Bật công tắc của skill. Từ giờ Claude tự dùng skill khi gặp đúng việc.</li>
         </ol>
-        <a href={`/tai/${ten}.zip`} download className="mt-5 inline-flex max-w-full rounded-full bg-chu px-5 py-2.5 font-semibold break-all text-nen">
+        <a href={`/tai/${ten}.zip`} download className="mt-5 inline-flex max-w-full rounded-full bg-nhan px-5 py-2.5 font-semibold break-all text-white">
           Tải {ten}.zip · {dungLuong}
         </a>
       </div>

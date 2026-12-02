@@ -44,3 +44,8 @@ next-env.d.ts
 /public/tai
 /du-lieu/skill.json
 /du-lieu/bo-du-an.json
+
+# Dữ liệu nội bộ gốc, chỉ đưa lên git bản mã hoá trong du-lieu-ma-hoa/
+/du-lieu-rieng
+# Bản mã hoá dữ liệu nội bộ: tạm không đưa lên repo công khai
+/du-lieu-ma-hoa

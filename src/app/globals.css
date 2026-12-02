@@ -1,40 +1,18 @@
 @import "tailwindcss";
 
 /* Màu theo giao diện sáng/tối; mặc định theo máy, có thể ép bằng data-theme */
+/* Tông cam trắng của Digital Business Hub (giống Vibe Host): nền trắng, nhấn cam đậm */
 :root {
   --nen: #ffffff;
-  --nen-phu: #f5f6f8;
-  --nen-noi: #eceef2;
-  --chu: #0f1115;
-  --chu-phu: #5d6370;
-  --vien: #e3e6eb;
-  --nhan: #0e9f6e;
-  --nhan-nhat: #e6f6ef;
+  --nen-phu: #f7f7f8;
+  --nen-noi: #efeff1;
+  --chu: #18181b;
+  --chu-phu: #62626b;
+  --vien: #e7e7ea;
+  --nhan: #cf3e00;
+  --nhan-dam: #a83200;
+  --nhan-nhat: #fff1ea;
   --sao: #c98a00;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --nen: #0b0c0f;
-    --nen-phu: #15171c;
-    --nen-noi: #1d2027;
-    --chu: #f2f3f5;
-    --chu-phu: #9aa0ab;
-    --vien: #262a32;
-    --nhan: #2fd08f;
-    --nhan-nhat: #10291f;
-    --sao: #f2b84b;
-  }
-}
-:root[data-theme="dark"] {
-  --nen: #0b0c0f;
-  --nen-phu: #15171c;
-  --nen-noi: #1d2027;
-  --chu: #f2f3f5;
-  --chu-phu: #9aa0ab;
-  --vien: #262a32;
-  --nhan: #2fd08f;
-  --nhan-nhat: #10291f;
-  --sao: #f2b84b;
 }
 
 @theme inline {
@@ -46,11 +24,12 @@
   --color-vien: var(--vien);
   --color-nhan: var(--nhan);
   --color-nhan-nhat: var(--nhan-nhat);
+  --color-nhan-dam: var(--nhan-dam);
   --color-sao: var(--sao);
   --font-sans: var(--font-inter);
 }
 
-html { color-scheme: light dark; }
+html { color-scheme: light; }
 body { background: var(--nen); color: var(--chu); }
 .so { font-variant-numeric: tabular-nums; }
 
