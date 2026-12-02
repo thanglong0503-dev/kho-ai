@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { ChuaCaiKhoa } from "@/components/DanhSachTep";
+import Link from "next/link";
 import { docMucLuc } from "@/lib/kho-rieng";
 
 export const metadata: Metadata = { title: "KPI Digital" };
@@ -11,22 +11,35 @@ const ngayVN = (giay: number) => new Date(giay * 1000).toLocaleString("vi-VN", {
 async function BangKPI() {
   await connection();
   const ml = await docMucLuc();
-  if (!ml) return <div className="py-6"><ChuaCaiKhoa /></div>;
-  if (!ml.kpi) return <p className="py-10 text-chu-phu">Chưa có bảng KPI trong kho.</p>;
+  if (!ml.kpi)
+    return (
+      <div className="my-10 max-w-xl rounded-3xl border border-dashed border-vien p-8">
+        <h1 className="text-xl font-bold">Chưa có bảng KPI</h1>
+        <p className="mt-1 text-chu-phu">Tải tệp bảng KPI (HTML) lên ở trang Quản lý dữ liệu, bảng sẽ hiện ngay tại đây.</p>
+        <Link href="/quan-ly" className="mt-4 inline-flex rounded-full bg-nhan px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-nhan-dam">
+          Tải bảng KPI lên
+        </Link>
+      </div>
+    );
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2 py-3">
         <div>
           <h1 className="text-xl font-bold">KPI Digital</h1>
-          <p className="text-[13px] text-chu-phu">Bảng KPI nội bộ · cập nhật kho lúc {ngayVN(ml.capNhat)}</p>
+          <p className="text-[13px] text-chu-phu">Bảng KPI nội bộ · cập nhật lúc {ngayVN(ml.kpi.ngay)}</p>
         </div>
-        <a href={`/tep/${ml.kpi}`} target="_blank" rel="noopener" className="rounded-full bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:bg-nhan-nhat hover:text-nhan">
+        <div className="flex gap-2">
+        <Link href="/quan-ly" className="rounded-full px-4 py-2 text-[14px] font-semibold text-chu-phu hover:bg-nen-noi hover:text-chu">
+          Cập nhật bảng
+        </Link>
+        <a href={`/tep/${ml.kpi.id}`} target="_blank" rel="noopener" className="rounded-full bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:bg-nhan-nhat hover:text-nhan">
           Mở toàn màn hình
         </a>
+        </div>
       </div>
       {/* Bảng KPI là trang HTML riêng (d3, bố cục rộng) nên nhúng nguyên trạng, tràn hết chiều ngang */}
       <div className="ml-[calc(50%-50vw)] w-screen border-t border-vien">
-        <iframe src={`/tep/${ml.kpi}`} title="KPI Digital" className="block h-[calc(100dvh-8.5rem)] min-h-[560px] w-full bg-white" />
+        <iframe src={`/tep/${ml.kpi.id}`} title="KPI Digital" className="block h-[calc(100dvh-8.5rem)] min-h-[560px] w-full bg-white" />
       </div>
     </>
   );

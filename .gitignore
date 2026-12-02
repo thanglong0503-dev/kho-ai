@@ -47,5 +47,5 @@ next-env.d.ts
 
 # Dữ liệu nội bộ gốc, chỉ đưa lên git bản mã hoá trong du-lieu-ma-hoa/
 /du-lieu-rieng
-# Bản mã hoá dữ liệu nội bộ: tạm không đưa lên repo công khai
-/du-lieu-ma-hoa
+# Kho dữ liệu nội bộ tải lên khi chạy (trên Vibe Host là thư mục lưu trữ riêng)
+/du-lieu-luu

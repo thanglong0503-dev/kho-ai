@@ -27,7 +27,7 @@ function TheNhanh({ n }: { n: Nhanh }) {
 async function SoTep({ muc }: { muc: "tai-lieu" | "data" }) {
   await connection();
   const ml = await docMucLuc();
-  return <>{ml ? ml[muc].length : "–"}</>;
+  return <>{ml[muc].length}</>;
 }
 
 export default function TrangChu() {

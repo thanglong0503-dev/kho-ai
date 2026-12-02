@@ -7,7 +7,7 @@ export async function proxy(req: NextRequest) {
 
   const { pathname, search } = req.nextUrl;
   // Tệp tải về, dữ liệu hay route API: trả 401 thay vì trang đăng nhập
-  if (pathname.startsWith("/tep/") || pathname.startsWith("/tai/") || pathname.startsWith("/tai-ngoai/"))
+  if (req.method !== "GET" || pathname.startsWith("/tep/") || pathname.startsWith("/tai/") || pathname.startsWith("/tai-ngoai/"))
     return new NextResponse("Cần đăng nhập", { status: 401, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
   const url = req.nextUrl.clone();

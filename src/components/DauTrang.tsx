@@ -11,6 +11,7 @@ export const MENU = [
   { href: "/kho-tool-ai", ten: "Tool AI" },
   { href: "/tai-lieu", ten: "Tài liệu" },
   { href: "/du-lieu", ten: "Data" },
+  { href: "/quan-ly", ten: "Quản lý dữ liệu" },
   { href: "/huong-dan", ten: "Hướng dẫn" },
 ];
 

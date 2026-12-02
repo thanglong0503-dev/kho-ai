@@ -1,7 +1,7 @@
 import type { TepRieng } from "@/lib/kho-rieng";
 
-const kichThuoc = (b: number) => (b >= 1048576 ? `${(b / 1048576).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-const ngayVN = (giay: number) => new Date(giay * 1000).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+export const kichThuoc = (b: number) => (b >= 1048576 ? `${(b / 1048576).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+export const ngayVN = (giay: number) => new Date(giay * 1000).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
 
 export function DanhSachTep({ ds, trong }: { ds: TepRieng[]; trong: React.ReactNode }) {
   if (!ds.length) return <div className="rounded-3xl border border-dashed border-vien p-8 text-chu-phu">{trong}</div>;
@@ -30,14 +30,5 @@ export function DanhSachTep({ ds, trong }: { ds: TepRieng[]; trong: React.ReactN
         </li>
       ))}
     </ul>
-  );
-}
-
-export function ChuaCaiKhoa() {
-  return (
-    <div className="rounded-3xl border border-nhan/30 bg-nhan-nhat p-6 text-[14px]">
-      <p className="font-semibold text-nhan">Chưa đọc được kho dữ liệu nội bộ</p>
-      <p className="mt-1 text-chu-phu">Máy chủ chưa có khoá giải mã (biến HUB_KHOA_DU_LIEU) hoặc khoá không khớp. Người quản trị cần cài khoá trên Vibe Host rồi triển khai lại.</p>
-    </div>
   );
 }
