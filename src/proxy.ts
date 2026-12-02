@@ -1,11 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { TEN_COOKIE, phienHopLe } from "@/lib/phien";
+import { TEN_COOKIE, docPhien } from "@/lib/phien";
 
-// Cả trung tâm cần đăng nhập bằng mật khẩu chung (HUB_MAT_KHAU). Chưa cài mật khẩu thì khoá hết (an toàn hơn mở toang).
+// Cả trung tâm cần đăng nhập. Chưa cài tài khoản thì khoá hết (an toàn hơn mở toang).
+// Trang Quản lý dữ liệu chỉ dành cho tài khoản có quyền sửa; tài khoản xem bị chặn ở đây và cả trong route xử lý.
 export async function proxy(req: NextRequest) {
-  if (await phienHopLe(req.cookies.get(TEN_COOKIE)?.value)) return NextResponse.next();
-
   const { pathname, search } = req.nextUrl;
+  const quyen = await docPhien(req.cookies.get(TEN_COOKIE)?.value);
+  const laTrangQuanLy = pathname === "/quan-ly" || pathname.startsWith("/quan-ly/");
+
+  if (quyen === "sua" || (quyen === "xem" && !laTrangQuanLy)) return NextResponse.next();
+
+  if (quyen === "xem") {
+    if (req.method !== "GET" || pathname !== "/quan-ly")
+      return NextResponse.json({ loi: "Tài khoản này chỉ được xem, không được thêm hay sửa tệp." }, { status: 403 });
+    const ve = req.nextUrl.clone();
+    ve.pathname = "/";
+    ve.search = "";
+    return NextResponse.redirect(ve);
+  }
+
   // Tệp tải về, dữ liệu hay route API: trả 401 thay vì trang đăng nhập
   if (req.method !== "GET" || pathname.startsWith("/tep/") || pathname.startsWith("/tai/") || pathname.startsWith("/tai-ngoai/"))
     return new NextResponse("Cần đăng nhập", { status: 401, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });

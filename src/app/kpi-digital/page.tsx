@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
+import { ChiNguoiSua } from "@/components/ChiNguoiSua";
 import { docMucLuc } from "@/lib/kho-rieng";
 
 export const metadata: Metadata = { title: "KPI Digital" };
@@ -16,9 +17,11 @@ async function BangKPI() {
       <div className="my-10 max-w-xl rounded-3xl border border-dashed border-vien p-8">
         <h1 className="text-xl font-bold">Chưa có bảng KPI</h1>
         <p className="mt-1 text-chu-phu">Tải tệp bảng KPI (HTML) lên ở trang Quản lý dữ liệu, bảng sẽ hiện ngay tại đây.</p>
+        <ChiNguoiSua>
         <Link href="/quan-ly" className="mt-4 inline-flex rounded-full bg-nhan px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-nhan-dam">
           Tải bảng KPI lên
         </Link>
+        </ChiNguoiSua>
       </div>
     );
   return (
@@ -29,9 +32,11 @@ async function BangKPI() {
           <p className="text-[13px] text-chu-phu">Bảng KPI nội bộ · cập nhật lúc {ngayVN(ml.kpi.ngay)}</p>
         </div>
         <div className="flex gap-2">
+        <ChiNguoiSua>
         <Link href="/quan-ly" className="rounded-full px-4 py-2 text-[14px] font-semibold text-chu-phu hover:bg-nen-noi hover:text-chu">
           Cập nhật bảng
         </Link>
+        </ChiNguoiSua>
         <a href={`/tep/${ml.kpi.id}`} target="_blank" rel="noopener" className="rounded-full bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:bg-nhan-nhat hover:text-nhan">
           Mở toàn màn hình
         </a>

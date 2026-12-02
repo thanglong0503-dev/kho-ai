@@ -1,7 +1,7 @@
 "use server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { HAN_PHIEN_GIAY, TEN_COOKIE, giongNhau, maPhien, taiKhoanCai } from "@/lib/phien";
+import { HAN_PHIEN_GIAY, TEN_COOKIE, TEN_COOKIE_QUYEN, danhSachTaiKhoan, giongNhau, maPhien } from "@/lib/phien";
 
 // Chỉ cho quay về đường dẫn nội bộ, tránh bị lợi dụng chuyển hướng sang trang lạ
 const diemDen = (x: FormDataEntryValue | null) => {
@@ -10,29 +10,32 @@ const diemDen = (x: FormDataEntryValue | null) => {
 };
 
 export async function dangNhap(_truoc: string | null, form: FormData): Promise<string | null> {
-  const c = taiKhoanCai();
-  if (!c) return "Trung tâm chưa được cài tài khoản. Người quản trị cần đặt biến HUB_TAI_KHOAN và HUB_MAT_KHAU trên Vibe Host.";
+  const ds = danhSachTaiKhoan();
+  if (!ds.length) return "Trung tâm chưa được cài tài khoản. Người quản trị cần đặt biến HUB_TAI_KHOAN và HUB_MAT_KHAU trên Vibe Host.";
   const tk = String(form.get("tai-khoan") ?? "").trim().toLowerCase();
   const mk = String(form.get("mat-khau") ?? "");
-  // Kiểm tra cả hai rồi mới kết luận, để không lộ là sai tài khoản hay sai mật khẩu
-  const dungTk = await giongNhau(tk, c.tk.toLowerCase());
-  const dungMk = await giongNhau(mk, c.mk);
-  if (!dungTk || !dungMk) {
+  // So hết các tài khoản, kiểm tra cả tên lẫn mật khẩu rồi mới kết luận, để không lộ sai ở đâu
+  let dung: (typeof ds)[number] | null = null;
+  for (const t of ds) {
+    const dungTk = await giongNhau(tk, t.tk.toLowerCase());
+    const dungMk = await giongNhau(mk, t.mk);
+    if (dungTk && dungMk && !dung) dung = t;
+  }
+  if (!dung) {
     // Chậm lại một chút để đoán mật khẩu hàng loạt tốn thời gian
     await new Promise((r) => setTimeout(r, 900));
     return "Tài khoản hoặc mật khẩu chưa đúng.";
   }
-  (await cookies()).set(TEN_COOKIE, (await maPhien())!, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: HAN_PHIEN_GIAY,
-  });
+  const kho = await cookies();
+  const chung = { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: HAN_PHIEN_GIAY } as const;
+  kho.set(TEN_COOKIE, await maPhien(dung), { ...chung, httpOnly: true });
+  kho.set(TEN_COOKIE_QUYEN, dung.quyen, chung);
   redirect(diemDen(form.get("tiep")));
 }
 
 export async function dangXuat() {
-  (await cookies()).delete(TEN_COOKIE);
+  const kho = await cookies();
+  kho.delete(TEN_COOKIE);
+  kho.delete(TEN_COOKIE_QUYEN);
   redirect("/dang-nhap");
 }

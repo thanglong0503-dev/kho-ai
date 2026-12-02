@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { dangXuat } from "@/app/dang-nhap/actions";
+import { useDuocSua } from "@/components/ChiNguoiSua";
 
 export const MENU = [
   { href: "/", ten: "Trung tâm" },
@@ -17,6 +18,7 @@ export const MENU = [
 
 export function DauTrang() {
   const duong = usePathname();
+  const duocSua = useDuocSua();
   const dangNhap = duong === "/dang-nhap";
   const dangO = (href: string) => (href === "/" ? duong === "/" : duong === href || duong.startsWith(href + "/"));
   return (
@@ -29,7 +31,7 @@ export function DauTrang() {
         {!dangNhap && (
           <>
             <nav className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto text-[14px] whitespace-nowrap [scrollbar-width:none]">
-              {MENU.map((m) => (
+              {MENU.filter((m) => duocSua || m.href !== "/quan-ly").map((m) => (
                 <Link
                   key={m.href}
                   href={m.href}

@@ -1,10 +1,17 @@
-// Phiên đăng nhập dùng chung một tài khoản: cookie chứa HMAC(tài khoản + mật khẩu, nhãn cố định).
-// Tài khoản và mật khẩu đặt trong biến môi trường HUB_TAI_KHOAN, HUB_MAT_KHAU (không ghi vào mã vì repo công khai).
-// Đổi một trong hai là mọi phiên cũ tự hết hiệu lực.
+// Phiên đăng nhập bằng hai tài khoản dùng chung:
+//   quyền "sua": HUB_TAI_KHOAN / HUB_MAT_KHAU          (thêm, thay, xoá tệp)
+//   quyền "xem": HUB_TAI_KHOAN_XEM / HUB_MAT_KHAU_XEM  (chỉ xem)
+// Tài khoản đặt trong biến môi trường, không ghi vào mã vì repo công khai.
+// Cookie có dạng "<quyền>.<HMAC(tài khoản + mật khẩu của quyền đó)>": đổi tài khoản hay mật khẩu là phiên cũ hết hiệu lực.
 // Dùng Web Crypto để chạy được cả trong proxy lẫn server action.
 
 export const TEN_COOKIE = "dbhub_phien";
+// Cookie phụ, trình duyệt đọc được, chỉ để ẩn hiện nút trên giao diện. Quyền thật luôn kiểm tra ở máy chủ.
+export const TEN_COOKIE_QUYEN = "dbhub_quyen";
 export const HAN_PHIEN_GIAY = 60 * 60 * 24 * 30;
+
+export type Quyen = "sua" | "xem";
+type TaiKhoan = { tk: string; mk: string; quyen: Quyen };
 
 const ma = new TextEncoder();
 
@@ -14,16 +21,16 @@ async function hmac(khoa: string, noiDung: string) {
   return Buffer.from(chuKy).toString("base64url");
 }
 
-export const taiKhoanCai = () => {
-  const tk = process.env.HUB_TAI_KHOAN;
-  const mk = process.env.HUB_MAT_KHAU;
-  return tk && mk ? { tk, mk } : null;
-};
+export function danhSachTaiKhoan(): TaiKhoan[] {
+  const e = process.env;
+  const ds: TaiKhoan[] = [];
+  if (e.HUB_TAI_KHOAN && e.HUB_MAT_KHAU) ds.push({ tk: e.HUB_TAI_KHOAN, mk: e.HUB_MAT_KHAU, quyen: "sua" });
+  if (e.HUB_TAI_KHOAN_XEM && e.HUB_MAT_KHAU_XEM) ds.push({ tk: e.HUB_TAI_KHOAN_XEM, mk: e.HUB_MAT_KHAU_XEM, quyen: "xem" });
+  return ds;
+}
 
-export async function maPhien() {
-  const c = taiKhoanCai();
-  return c ? hmac(`${c.tk}
-${c.mk}`, "dbhub-phien-v1") : null;
+export async function maPhien(t: TaiKhoan) {
+  return `${t.quyen}.${await hmac(`${t.tk}\n${t.mk}`, `dbhub-phien-v2-${t.quyen}`)}`;
 }
 
 // So sánh qua HMAC với khoá ngẫu nhiên mỗi lần để thời gian so không lộ độ dài hay ký tự đúng
@@ -32,7 +39,16 @@ export async function giongNhau(a: string, b: string) {
   return (await hmac(khoa, a)) === (await hmac(khoa, b));
 }
 
-export async function phienHopLe(giaTri: string | undefined) {
-  const dung = await maPhien();
-  return !!dung && !!giaTri && (await giongNhau(giaTri, dung));
+// Trả quyền của phiên, hoặc null khi chưa đăng nhập / phiên không còn hợp lệ
+export async function docPhien(giaTri: string | undefined): Promise<Quyen | null> {
+  if (!giaTri) return null;
+  const quyen = giaTri.split(".")[0];
+  const t = danhSachTaiKhoan().find((x) => x.quyen === quyen);
+  return t && (await giongNhau(giaTri, await maPhien(t))) ? t.quyen : null;
+}
+
+// Đọc quyền từ cookie trong header (dùng cho route handler)
+export function cookieTuHeader(req: Request) {
+  const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${TEN_COOKIE}=([^;]+)`));
+  return m ? decodeURIComponent(m[1]) : undefined;
 }

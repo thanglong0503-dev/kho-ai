@@ -1,5 +1,6 @@
 import { luuTep, loaiTep, type Muc } from "@/lib/kho-rieng";
 import { tuCungTrang } from "@/lib/cung-trang";
+import { cookieTuHeader, docPhien } from "@/lib/phien";
 
 // Tải tệp vào kho nội bộ. Proxy đã kiểm tra đăng nhập trước khi tới đây.
 const TOI_DA = 50 * 1024 * 1024;
@@ -9,6 +10,7 @@ const loi = (thongBao: string, ma = 400) => Response.json({ loi: thongBao }, { s
 
 export async function POST(req: Request) {
   if (!tuCungTrang(req)) return loi("Yêu cầu không hợp lệ.", 403);
+  if ((await docPhien(cookieTuHeader(req))) !== "sua") return loi("Tài khoản này chỉ được xem.", 403);
   let form: FormData;
   try {
     form = await req.formData();
