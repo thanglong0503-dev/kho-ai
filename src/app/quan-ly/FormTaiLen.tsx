@@ -4,19 +4,21 @@ import { useRef, useState } from "react";
 
 const MUC = [
   { ma: "kpi", ten: "Bảng KPI", goiY: "Một tệp .html, thay bảng đang dùng" },
+  { ma: "bao-cao", ten: "Báo cáo / Dashboard", goiY: "Tệp .html: biểu đồ, bảng tính, dashboard" },
   { ma: "tai-lieu", ten: "Tài liệu", goiY: "pdf, docx, pptx, xlsx, md…" },
   { ma: "data", ten: "Data", goiY: "csv, xlsx, json…" },
 ] as const;
 
-export function FormTaiLen() {
+export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
   const router = useRouter();
-  const [muc, setMuc] = useState<(typeof MUC)[number]["ma"]>("kpi");
+  const [muc, setMuc] = useState<(typeof MUC)[number]["ma"]>("bao-cao");
   const [tep, setTep] = useState<File[]>([]);
   const [keo, setKeo] = useState(false);
   const [dangGui, setDangGui] = useState(false);
   const [thongBao, setThongBao] = useState<{ ok: boolean; chu: string } | null>(null);
   const oChon = useRef<HTMLInputElement>(null);
   const moTa = useRef<HTMLInputElement>(null);
+  const [thuMuc, setThuMuc] = useState("");
 
   async function gui() {
     if (!tep.length) return;
@@ -25,6 +27,7 @@ export function FormTaiLen() {
     const f = new FormData();
     f.set("muc", muc);
     f.set("mo-ta", moTa.current?.value ?? "");
+    f.set("thu-muc", thuMuc);
     tep.forEach((t) => f.append("tep", t));
     try {
       const r = await fetch("/quan-ly/tai-len", { method: "POST", body: f });
@@ -45,7 +48,7 @@ export function FormTaiLen() {
   return (
     <div className="rounded-3xl bg-nen-phu p-5 sm:p-6">
       <h2 className="text-lg font-bold">Tải tệp lên</h2>
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
+      <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {MUC.map((m) => (
           <button
             key={m.ma}
@@ -80,7 +83,7 @@ export function FormTaiLen() {
           ref={oChon}
           type="file"
           multiple={muc !== "kpi"}
-          accept={muc === "kpi" ? ".html,.htm" : undefined}
+          accept={muc === "kpi" || muc === "bao-cao" ? ".html,.htm" : undefined}
           className="hidden"
           onChange={(e) => setTep(Array.from(e.target.files ?? []))}
         />
@@ -91,10 +94,34 @@ export function FormTaiLen() {
             Kéo thả tệp vào đây hoặc <span className="font-semibold text-nhan">chọn tệp</span>
           </p>
         )}
-        <p className="mt-1 text-[12px] text-chu-phu">Tối đa 50 MB mỗi tệp. Trùng tên với tệp đã có thì thay bằng bản mới.</p>
+        <p className="mt-1 text-[12px] text-chu-phu">Tối đa 50 MB mỗi tệp. Trùng tên với tệp đã có trong mục thì thay bằng bản mới, link chia sẻ giữ nguyên.</p>
       </div>
       {muc !== "kpi" && (
-        <input ref={moTa} placeholder="Mô tả ngắn (không bắt buộc)" className="mt-3 w-full rounded-xl border border-vien bg-nen px-4 py-2.5 outline-none focus:border-nhan" />
+        <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <input
+            value={thuMuc}
+            onChange={(e) => setThuMuc(e.target.value)}
+            list="ds-thu-muc"
+            placeholder="Thư mục, ví dụ: Backtest (không bắt buộc)"
+            className="w-full rounded-xl border border-vien bg-nen px-4 py-2.5 outline-none focus:border-nhan"
+          />
+          <datalist id="ds-thu-muc">
+            {dsThuMuc.map((x) => (
+              <option key={x} value={x} />
+            ))}
+          </datalist>
+          <input ref={moTa} placeholder="Mô tả ngắn (không bắt buộc)" className="w-full rounded-xl border border-vien bg-nen px-4 py-2.5 outline-none focus:border-nhan" />
+        </div>
+      )}
+      {muc !== "kpi" && dsThuMuc.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
+          <span className="py-1 text-chu-phu">Thư mục đang có:</span>
+          {dsThuMuc.map((x) => (
+            <button key={x} type="button" onClick={() => setThuMuc(x)} className={`rounded-full px-2.5 py-1 font-semibold ${thuMuc === x ? "bg-nhan text-white" : "bg-nen text-chu-phu hover:text-nhan"}`}>
+              {x}
+            </button>
+          ))}
+        </div>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button

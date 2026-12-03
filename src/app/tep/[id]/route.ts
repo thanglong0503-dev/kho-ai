@@ -6,5 +6,6 @@ export async function GET(req: Request, { params }: RouteContext<"/tep/[id]">) {
   const { id } = await params;
   const kq = await docTep(id);
   if (!kq) return new Response("Không tìm thấy tệp", { status: 404, headers: { "Cache-Control": "no-store" } });
-  return traTep(req, kq.tep, kq.noiDung);
+  // Bảng KPI giữ nguyên như trước; báo cáo HTML chạy trong hộp cát
+  return traTep(req, kq.tep, kq.noiDung, kq.muc !== "kpi");
 }

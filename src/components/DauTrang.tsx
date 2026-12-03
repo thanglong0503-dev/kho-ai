@@ -7,6 +7,7 @@ import { useDuocSua } from "@/components/ChiNguoiSua";
 export const MENU = [
   { href: "/", ten: "Trung tâm" },
   { href: "/kpi-digital", ten: "KPI Digital" },
+  { href: "/bao-cao", ten: "Báo cáo" },
   { href: "/kho-skill", ten: "Kho skill" },
   { href: "/kho-repo", ten: "Kho repo" },
   { href: "/kho-tool-ai", ten: "Tool AI" },

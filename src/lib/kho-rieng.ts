@@ -1,19 +1,22 @@
-// Kho dữ liệu nội bộ (KPI, tài liệu, data). Repo kho-ai để công khai nên dữ liệu KHÔNG nằm trong mã nguồn:
+// Kho dữ liệu nội bộ (KPI, báo cáo HTML, tài liệu, data). Repo kho-ai để công khai nên dữ liệu KHÔNG nằm trong mã nguồn:
 // tệp được tải lên qua trang /quan-ly và ghi vào "thư mục lưu trữ riêng" của Vibe Host (còn nguyên sau mỗi lần triển khai).
 // Thư mục mặc định ./du-lieu-luu (trên Vibe Host là /app/du-lieu-luu), đổi được bằng biến HUB_THU_MUC_LUU.
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-export type Muc = "tai-lieu" | "data";
+// bao-cao: trang HTML (dashboard, biểu đồ, bảng tính phí…) xem ngay trong Hub như Power BI
+export type Muc = "bao-cao" | "tai-lieu" | "data";
+export const CAC_MUC: Muc[] = ["bao-cao", "tai-lieu", "data"];
 // chiaSe: mã link công khai /chia-se/<mã> khi người quản trị bật chia sẻ; không có là chỉ người đăng nhập mới xem
-export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null };
-export type MucLuc = { capNhat: number; kpi: TepRieng | null; "tai-lieu": TepRieng[]; data: TepRieng[] };
+// thuMuc: thư mục / chủ đề để lọc và tra cứu (ví dụ "Backtest", "Margin & phí"); null là "Chưa phân loại"
+export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null; thuMuc?: string | null };
+export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRieng[]; "tai-lieu": TepRieng[]; data: TepRieng[] };
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP_MUC_LUC = path.join(THU_MUC, "muc-luc.json");
 const duongTep = (id: string) => path.join(THU_MUC, "tep", id);
-const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "tai-lieu": [], data: [] });
+const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [] });
 
 export async function docMucLuc(): Promise<MucLuc> {
   try {
@@ -41,23 +44,36 @@ function lanLuot<T>(viec: () => Promise<T>): Promise<T> {
 }
 
 export const loaiTep = (ten: string) => path.extname(ten).slice(1).toLowerCase();
+export const laHtml = (loai: string) => loai === "html" || loai === "htm";
+// Tên thư mục gọn: bỏ ký tự điều khiển và khoảng trắng thừa, tối đa 60 ký tự
+export const gonThuMuc = (s: unknown) => String(s ?? "").replace(/[\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60) || null;
 
-export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: string | null) {
+const tatCaTep = (ml: MucLuc) => [...ml["bao-cao"], ...ml["tai-lieu"], ...ml.data, ...(ml.kpi ? [ml.kpi] : [])];
+const timMuc = (ml: MucLuc, id: string): Muc | "kpi" | null => (ml.kpi?.id === id ? "kpi" : (CAC_MUC.find((m) => ml[m].some((t) => t.id === id)) ?? null));
+
+export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: string | null, thuMuc: string | null = null) {
   return lanLuot(async () => {
     const ml = await docMucLuc();
     const id = randomBytes(8).toString("hex");
     await mkdir(path.join(THU_MUC, "tep"), { recursive: true });
     await writeFile(duongTep(id), noiDung);
-    const tep: TepRieng = { id, ten, loai: loaiTep(ten), kichThuoc: noiDung.length, moTa, ngay: Math.floor(Date.now() / 1000) };
+    const tep: TepRieng = { id, ten, loai: loaiTep(ten), kichThuoc: noiDung.length, moTa, ngay: Math.floor(Date.now() / 1000), thuMuc };
     let cu: TepRieng | null = null;
     if (muc === "kpi") {
       cu = ml.kpi;
       ml.kpi = tep;
     } else {
-      // Trùng tên trong cùng mục thì coi là thay bản mới
+      // Trùng tên trong cùng mục thì coi là thay bản mới: giữ link chia sẻ cũ (link đã gửi mở ra bản mới),
+      // giữ thư mục và mô tả cũ nếu lần này để trống
       const i = ml[muc].findIndex((t) => t.ten === ten);
-      if (i >= 0) [cu] = ml[muc].splice(i, 1, tep);
-      else ml[muc].unshift(tep);
+      if (i >= 0) {
+        cu = ml[muc][i];
+        tep.chiaSe = cu.chiaSe ?? null;
+        tep.thuMuc = thuMuc ?? cu.thuMuc ?? null;
+        tep.moTa = moTa ?? cu.moTa;
+        ml[muc].splice(i, 1);
+      }
+      ml[muc].unshift(tep);
     }
     await ghiMucLuc(ml);
     if (cu) await rm(duongTep(cu.id), { force: true });
@@ -65,40 +81,51 @@ export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: str
   });
 }
 
+// Sửa thư mục và mô tả của một tệp (không đổi nội dung, không đổi link chia sẻ)
+export function suaTep(id: string, thuMuc: string | null, moTa: string | null) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    const tep = CAC_MUC.flatMap((m) => ml[m]).find((t) => t.id === id);
+    if (!tep) return false;
+    tep.thuMuc = thuMuc;
+    tep.moTa = moTa;
+    await ghiMucLuc(ml);
+    return true;
+  });
+}
+
 export function xoaTep(id: string) {
   return lanLuot(async () => {
     const ml = await docMucLuc();
-    const truoc = ml["tai-lieu"].length + ml.data.length + (ml.kpi ? 1 : 0);
-    ml["tai-lieu"] = ml["tai-lieu"].filter((t) => t.id !== id);
-    ml.data = ml.data.filter((t) => t.id !== id);
-    if (ml.kpi?.id === id) ml.kpi = null;
-    if (ml["tai-lieu"].length + ml.data.length + (ml.kpi ? 1 : 0) === truoc) return false;
+    const muc = timMuc(ml, id);
+    if (!muc) return false;
+    if (muc === "kpi") ml.kpi = null;
+    else ml[muc] = ml[muc].filter((t) => t.id !== id);
     await ghiMucLuc(ml);
     await rm(duongTep(id), { force: true });
     return true;
   });
 }
 
-export async function docTep(id: string): Promise<{ tep: TepRieng; noiDung: Buffer } | null> {
+export async function docTep(id: string): Promise<{ tep: TepRieng; muc: Muc | "kpi"; noiDung: Buffer } | null> {
   if (!/^[a-f0-9]{16}$/.test(id)) return null;
   const ml = await docMucLuc();
-  const tep = [...ml["tai-lieu"], ...ml.data, ...(ml.kpi ? [ml.kpi] : [])].find((t) => t.id === id);
-  if (!tep) return null;
+  const muc = timMuc(ml, id);
+  const tep = tatCaTep(ml).find((t) => t.id === id);
+  if (!tep || !muc) return null;
   try {
-    return { tep, noiDung: await readFile(duongTep(id)) };
+    return { tep, muc, noiDung: await readFile(duongTep(id)) };
   } catch {
     return null;
   }
 }
-
-const tatCaTep = (ml: MucLuc) => [...ml["tai-lieu"], ...ml.data, ...(ml.kpi ? [ml.kpi] : [])];
 
 // Bật/tắt link công khai cho một tệp. Bật lại sau khi tắt sẽ ra mã mới, link cũ hết hiệu lực.
 export function datChiaSe(id: string, bat: boolean) {
   return lanLuot(async () => {
     const ml = await docMucLuc();
     // Bảng KPI có số liệu khách hàng nên không bao giờ cho link công khai
-    const tep = [...ml["tai-lieu"], ...ml.data].find((t) => t.id === id);
+    const tep = CAC_MUC.flatMap((m) => ml[m]).find((t) => t.id === id);
     if (!tep) return null;
     tep.chiaSe = bat ? (tep.chiaSe ?? randomBytes(12).toString("base64url")) : null;
     await ghiMucLuc(ml);
@@ -106,8 +133,14 @@ export function datChiaSe(id: string, bat: boolean) {
   });
 }
 
-export async function docTepChiaSe(ma: string): Promise<{ tep: TepRieng; noiDung: Buffer } | null> {
+export async function docTepChiaSe(ma: string) {
   if (!/^[A-Za-z0-9_-]{16}$/.test(ma)) return null;
-  const tep = tatCaTep(await docMucLuc()).find((t) => t.chiaSe === ma);
+  const ml = await docMucLuc();
+  // Chỉ tìm trong các mục chia sẻ được: KPI không bao giờ có link công khai
+  const tep = CAC_MUC.flatMap((m) => ml[m]).find((t) => t.chiaSe === ma);
   return tep ? docTep(tep.id) : null;
 }
+
+// Mọi thư mục đang dùng (để gợi ý khi tải lên và sửa)
+export const dsThuMuc = (ml: MucLuc) =>
+  [...new Set(CAC_MUC.flatMap((m) => ml[m].map((t) => t.thuMuc).filter((x): x is string => !!x)))].sort((a, b) => a.localeCompare(b, "vi"));

@@ -24,7 +24,7 @@ function TheNhanh({ n }: { n: Nhanh }) {
   );
 }
 
-async function SoTep({ muc }: { muc: "tai-lieu" | "data" }) {
+async function SoTep({ muc }: { muc: "bao-cao" | "tai-lieu" | "data" }) {
   await connection();
   const ml = await docMucLuc();
   return <>{ml[muc].length}</>;
@@ -36,6 +36,7 @@ export default function TrangChu() {
   const soSkill = BO_DU_AN.length + SKILL.length + SKILL_MIEN_PHI.length + SKILL_NGOAI.length;
   const nhanh: Nhanh[] = [
     { href: "/kpi-digital", nhom: "Hiệu quả kinh doanh", ten: "KPI Digital", so: "KPI", moTa: "AUM, NAV, khách hàng, tăng trưởng và báo cáo tuần", hanhDong: "Xem bảng KPI", noiBat: true },
+    { href: "/bao-cao", nhom: "Báo cáo", ten: "Báo cáo & Dashboard", so: <Suspense fallback="…"><SoTep muc="bao-cao" /></Suspense>, moTa: "Biểu đồ backtest, bảng margin và phí, dashboard HTML", hanhDong: "Xem báo cáo" },
     { href: "/kho-skill", nhom: "Tài sản AI", ten: "Kho skill", so: soSkill, moTa: `${BO_DU_AN.length + SKILL.length} của team · ${SKILL_MIEN_PHI.length} miễn phí · ${SKILL_NGOAI.length} bộ trọn gói`, hanhDong: "Cài cho Claude" },
     { href: "/kho-repo", nhom: "Tài sản AI", ten: "Kho repo", so: soVN(REPO.length), moTa: `${CHU_DE.length} chủ đề · ${saoGon(tongSao)} sao GitHub`, hanhDong: "Tìm repo" },
     { href: "/kho-tool-ai", nhom: "Tài sản AI", ten: "Tool AI", so: TOOL_AI.length, moTa: "Công cụ AI chọn lọc · tin AI làm mới mỗi giờ", hanhDong: "Đọc tin hôm nay" },
@@ -50,7 +51,7 @@ export default function TrangChu() {
           Một trung tâm cho <span className="text-nhan">mọi thứ của team</span>
         </h1>
         <p className="mt-4 max-w-2xl text-[17px] text-chu-phu">
-          KPI kinh doanh, kho skill và repo AI, tài liệu nội bộ và dữ liệu, gom về một chỗ. Chọn một nhánh bên dưới để bắt đầu.
+          KPI kinh doanh, báo cáo và dashboard, kho skill và repo AI, tài liệu nội bộ và dữ liệu, gom về một chỗ. Chọn một nhánh bên dưới để bắt đầu.
         </p>
       </section>
 

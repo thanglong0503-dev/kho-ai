@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { ChiNguoiSua } from "@/components/ChiNguoiSua";
-import { DanhSachTep } from "@/components/DanhSachTep";
+import { KhoTep } from "@/components/KhoTep";
 import { docMucLuc } from "@/lib/kho-rieng";
 
 export const metadata: Metadata = { title: "Tài liệu nội bộ" };
@@ -12,8 +12,9 @@ async function NoiDung() {
   await connection();
   const ml = await docMucLuc();
   return (
-    <DanhSachTep
+    <KhoTep
       ds={ml["tai-lieu"]}
+      muc="tai-lieu"
       trong={
         <>
           <p className="font-semibold text-chu">Chưa có tài liệu nào</p>

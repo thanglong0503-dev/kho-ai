@@ -20,7 +20,8 @@ const KIEU: Record<string, string> = {
 };
 const MO_TRONG_TRINH_DUYET = new Set(["html", "htm", "pdf", "txt", "png", "jpg", "jpeg", "webp", "md", "csv", "json"]);
 
-export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, congKhai = false) {
+// hopCat: chạy trang HTML/SVG trong hộp cát (nguồn riêng, không đọc được cookie hay gọi API của Hub)
+export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, hopCat = false) {
   const taiVe = new URL(req.url).searchParams.has("tai") || !MO_TRONG_TRINH_DUYET.has(tep.loai);
   const headers: Record<string, string> = {
     "Content-Type": KIEU[tep.loai] ?? "application/octet-stream",
@@ -29,7 +30,9 @@ export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, congKhai = 
     "X-Robots-Tag": "noindex, nofollow",
     "X-Content-Type-Options": "nosniff",
   };
-  // Trang HTML/SVG mở qua link công khai chạy trong hộp cát (nguồn riêng), không đụng được phiên đăng nhập của Hub
-  if (congKhai && ["html", "htm", "svg"].includes(tep.loai)) headers["Content-Security-Policy"] = "sandbox allow-scripts allow-popups allow-downloads";
+  // Link công khai và mọi báo cáo HTML chạy trong hộp cát: vẫn chạy script, tải thư viện biểu đồ từ CDN, mở popup, tải tệp,
+  // nhưng không đụng được phiên đăng nhập của Hub
+  if (hopCat && ["html", "htm", "svg"].includes(tep.loai))
+    headers["Content-Security-Policy"] = "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms allow-modals";
   return new Response(new Uint8Array(noiDung), { headers });
 }
