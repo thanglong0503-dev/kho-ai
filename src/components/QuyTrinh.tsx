@@ -83,6 +83,9 @@ function NutBuocView({ data, selected }: NodeProps<NutBuoc>) {
         {tk && <span className="so rounded bg-nen-noi px-1.5 py-0.5 text-[11px] font-semibold text-chu-phu">{docSoToken(tokenMoi(tk))} token</span>}
       </div>
       <Handle type="source" position={Position.Right} className="!h-3 !w-3 !border-2 !border-nen !bg-cam" />
+      {/* Điểm neo ẩn ở đáy cho mũi tên vòng sửa, để nét đứt đi vòng phía dưới, không đè lên mũi tên chính */}
+      <Handle id="vong-ra" type="source" position={Position.Bottom} isConnectable={false} className="!h-1 !min-h-0 !w-1 !min-w-0 !border-0 !bg-transparent" />
+      <Handle id="vong-vao" type="target" position={Position.Bottom} isConnectable={false} className="!h-1 !min-h-0 !w-1 !min-w-0 !border-0 !bg-transparent" />
     </div>
   );
 }
@@ -97,7 +100,10 @@ const canhVong = (nodes: NutBuoc[]): Edge[] =>
       id: `v:${n.id}>${v.den}`,
       source: n.id,
       target: v.den,
+      sourceHandle: "vong-ra",
+      targetHandle: "vong-vao",
       type: "smoothstep",
+      pathOptions: { offset: 40, borderRadius: 12 },
       animated: true,
       deletable: false,
       selectable: false,
