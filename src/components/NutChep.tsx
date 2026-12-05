@@ -24,12 +24,12 @@ export function DongLenh({ lenh }: { lenh: string }) {
 }
 
 // Khối chữ nhiều dòng (prompt cài) kèm nút chép nổi bật
-export function KhoiChep({ noiDung, nhan = "Chép prompt" }: { noiDung: string; nhan?: string }) {
+export function KhoiChep({ noiDung, nhan = "Chép prompt", tieuDe = "Prompt cài" }: { noiDung: string; nhan?: string; tieuDe?: string }) {
   const [daChep, setDaChep] = useState(false);
   return (
     <div className="overflow-hidden rounded-lg border border-vien">
       <div className="flex items-center justify-between gap-3 border-b border-vien bg-nen-phu px-4 py-2">
-        <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Prompt cài</span>
+        <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{tieuDe}</span>
         <button
           onClick={() => {
             navigator.clipboard.writeText(noiDung).then(() => {

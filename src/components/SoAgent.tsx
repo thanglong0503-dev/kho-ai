@@ -256,6 +256,23 @@ export function FormAgent({ a, macDinhNhom, xong }: { a?: Agent; macDinhNhom?: A
           className={o}
         />
       </label>
+      <p className="mt-2 border-t border-vien pt-3 text-[13px] font-bold sm:col-span-2">Cách dùng (cho người mới)</p>
+      <label className="sm:col-span-2">
+        <span className={nhan}>Lấy skill ở đâu, cài thế nào (mỗi bước một dòng; dòng bắt đầu bằng / là lệnh, có nút chép)</span>
+        <textarea name="cachCai" rows={3} defaultValue={a?.cachCai} placeholder={"Mở Claude Code trong thư mục dự án MAPS\n/plugin marketplace add <kho skill>"} className={o} />
+      </label>
+      <label className="sm:col-span-2">
+        <span className={nhan}>Prompt mẫu để bắt đầu</span>
+        <textarea name="promptMau" rows={3} defaultValue={a?.promptMau} placeholder="Làm 1 video MAPS - Academy theo skill kv-video, dừng trước khi đăng." className={o} />
+      </label>
+      <label className="sm:col-span-2">
+        <span className={nhan}>Cần có trước khi chạy (mỗi mục một dòng)</span>
+        <textarea name="canCo" rows={3} defaultValue={a?.canCo} placeholder={"Tài khoản Claude riêng\nKhoá ElevenLabs trong biến môi trường"} className={o} />
+      </label>
+      <label className="sm:col-span-2">
+        <span className={nhan}>Bản skill đang dùng</span>
+        <input name="banSkill" defaultValue={a?.banSkill} placeholder="kv-video-script, sửa lần cuối 27/10/2026" className={o} />
+      </label>
       <div className="flex gap-2 sm:col-span-2">
         <button disabled={dang} className="rounded-md bg-nhan px-5 py-2 text-[14px] font-semibold text-white hover:bg-nhan-dam disabled:opacity-50">
           {dang ? "Đang lưu…" : a ? "Lưu thay đổi" : "Thêm vào sổ"}

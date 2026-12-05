@@ -52,6 +52,10 @@ export function lamSach(v: Record<string, unknown>): Omit<Agent, "id" | "ngay"> 
     nguoiDuyet: v.nguoiDuyet === true,
     congCu: chu(v.congCu, 200),
     runbook: chu(v.runbook, 8000),
+    cachCai: chu(v.cachCai, 2000),
+    promptMau: chu(v.promptMau, 4000),
+    canCo: chu(v.canCo, 2000),
+    banSkill: chu(v.banSkill, 200),
   };
 }
 

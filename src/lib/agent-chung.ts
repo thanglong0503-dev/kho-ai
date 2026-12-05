@@ -23,6 +23,12 @@ export type Agent = {
   nguoiDuyet: boolean;
   congCu: string;
   runbook: string;
+  // Phần "Cách dùng" cho người mới: lấy skill ở đâu, prompt mẫu, cần có gì trước khi chạy, bản skill đang dùng.
+  // Không bắt buộc (agent tạo trước khi có phần này không có các trường đó).
+  cachCai?: string;
+  promptMau?: string;
+  canCo?: string;
+  banSkill?: string;
   ngay: number;
 };
 

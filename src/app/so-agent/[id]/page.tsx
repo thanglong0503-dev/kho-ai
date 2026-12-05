@@ -7,6 +7,8 @@ import { ThaoTacAgent } from "@/components/SoAgent";
 import { MAU_TRANG_THAI, docSoAgent } from "@/lib/so-agent";
 import { BAY_NGAY, bayGio, docNhatKyGanDay, tongHop } from "@/lib/nhat-ky-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
+import { DongLenh, KhoiChep } from "@/components/NutChep";
+import type { Agent } from "@/lib/agent-chung";
 
 export const metadata: Metadata = { title: "Sổ agent" };
 
@@ -18,6 +20,71 @@ function Dong({ nhan, children }: { nhan: string; children: React.ReactNode }) {
     <div className="grid gap-1 border-t border-vien py-3 sm:grid-cols-[200px_1fr]">
       <p className="text-[13px] font-semibold text-chu-phu">{nhan}</p>
       <div className="text-[15px]">{children || <span className="text-xam-chu">Chưa điền</span>}</div>
+    </div>
+  );
+}
+
+const dong = (s?: string) => (s ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+
+function Buoc({ so, tieuDe, children }: { so: number; tieuDe: string; children: React.ReactNode }) {
+  return (
+    <li className="grid grid-cols-[32px_1fr] gap-3 border-t border-vien py-4">
+      <span className="so flex h-8 w-8 items-center justify-center rounded-full bg-nhan text-[14px] font-bold text-white">{so}</span>
+      <div className="min-w-0">
+        <p className="font-semibold">{tieuDe}</p>
+        <div className="mt-2 text-[14px]">{children}</div>
+      </div>
+    </li>
+  );
+}
+
+const chuaCo = <p className="text-xam-chu">Chưa điền. Bấm &ldquo;Sửa thông tin&rdquo; để thêm.</p>;
+
+// Hướng dẫn cho người mới: cần có gì, lấy skill thế nào, prompt mẫu, gửi báo cáo về Hub
+function CachDung({ a }: { a: Agent }) {
+  const canCo = dong(a.canCo);
+  const cai = dong(a.cachCai);
+  return (
+    <div className="mb-8 rounded-xl border border-vien p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-bold">Cách dùng</h2>
+        {a.banSkill && <p className="text-[12px] text-chu-phu">Bản skill: {a.banSkill}</p>}
+      </div>
+      <p className="text-[13px] text-chu-phu">Người mới làm theo 4 bước dưới đây là chạy được agent này bằng tài khoản Claude của chính mình.</p>
+      <ol className="mt-3">
+        <Buoc so={1} tieuDe="Chuẩn bị">
+          {canCo.length ? (
+            <ul className="space-y-1">
+              {canCo.map((x) => (
+                <li key={x} className="flex gap-2">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cam" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            chuaCo
+          )}
+          <p className="mt-2 text-[12px] text-chu-phu">Khoá API và mật khẩu: mỗi người tự đặt vào biến môi trường trên máy mình, không gửi qua chat hay ghi vào skill.</p>
+        </Buoc>
+        <Buoc so={2} tieuDe="Lấy skill">
+          {cai.length ? (
+            <div className="space-y-1.5">{cai.map((x) => (x.startsWith("/") ? <DongLenh key={x} lenh={x} /> : <p key={x}>{x}</p>))}</div>
+          ) : (
+            chuaCo
+          )}
+        </Buoc>
+        <Buoc so={3} tieuDe="Chạy thử lần đầu">
+          {a.promptMau ? <KhoiChep noiDung={a.promptMau} tieuDe="Prompt mẫu" /> : chuaCo}
+          {a.nguoiDuyet && <p className="mt-2 text-[12px] text-chu-phu">Agent này có điểm duyệt: gửi kết quả cho {a.phuTrach || "người phụ trách"} xem trước khi chuyển bước.</p>}
+        </Buoc>
+        <Buoc so={4} tieuDe="Gửi báo cáo về Hub">
+          <p>
+            Xin lead một mã báo cáo riêng, đặt vào biến môi trường <code className="rounded bg-nen-noi px-1.5 py-0.5">HUB_MA_BAO_CAO</code>, rồi cuối mỗi lần chạy gọi{" "}
+            <code className="rounded bg-nen-noi px-1.5 py-0.5">bao_cao(&quot;{a.id}&quot;, ...)</code>. Lượt chạy sẽ hiện ở ô Nhật ký chạy bên phải.
+          </p>
+        </Buoc>
+      </ol>
     </div>
   );
 }
@@ -55,6 +122,7 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <div>
+          <CachDung a={a} />
           <Dong nhan="Nhận đầu vào">{a.dauVao}</Dong>
           <Dong nhan="Giao kết quả">{a.dauRa}</Dong>
           <Dong nhan="Điểm duyệt của người">{a.nguoiDuyet ? "Có, người duyệt trước khi chuyển bước" : "Không"}</Dong>
