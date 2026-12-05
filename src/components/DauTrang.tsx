@@ -8,6 +8,7 @@ export const MENU = [
   { href: "/kpi-digital", ten: "KPI Digital" },
   { href: "/bao-cao", ten: "Báo cáo" },
   { href: "/so-agent", ten: "Sổ agent" },
+  { href: "/quy-trinh", ten: "Quy trình" },
   { href: "/kho-skill", ten: "Kho skill" },
   { href: "/kho-repo", ten: "Kho repo" },
   { href: "/kho-tool-ai", ten: "Tool AI" },

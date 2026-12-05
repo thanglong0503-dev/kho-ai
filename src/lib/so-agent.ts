@@ -56,6 +56,7 @@ export function lamSach(v: Record<string, unknown>): Omit<Agent, "id" | "ngay"> 
     promptMau: chu(v.promptMau, 4000),
     canCo: chu(v.canCo, 2000),
     banSkill: chu(v.banSkill, 200),
+    phutLamTay: Math.max(0, Math.min(100000, Math.round(Number(v.phutLamTay) || 0))),
   };
 }
 

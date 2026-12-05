@@ -3,7 +3,9 @@ import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
 
 // Cổng nhận báo cáo từ agent. Không dùng phiên đăng nhập mà dùng mã báo cáo riêng:
 //   Authorization: Bearer dbh_...
-//   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "..." }
+//   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "...",
+//     "link": "https://... hoặc đường dẫn tệp", "lanChay": "id video", "duAn": "<mã quy trình>", "buoc": "<mã bước>",
+//     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy) }
 // chiPhi tính bằng đồng. Mỗi yêu cầu tối đa 8 KB.
 export async function POST(req: Request) {
   const tra = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -19,11 +21,30 @@ export async function POST(req: Request) {
   }
   const ten = String(v.agent ?? "").trim();
   const ds = await docSoAgent();
-  const a = ds.find((x) => x.id === ten) ?? ds.find((x) => x.ten.toLowerCase() === ten.toLowerCase());
+  const tim = (s: string) => ds.find((x) => x.id === s) ?? ds.find((x) => x.ten.toLowerCase() === s.toLowerCase());
+  const a = tim(ten);
   if (!a) return tra({ loi: `Không có agent "${ten.slice(0, 80)}" trong Sổ agent. Dùng mã agent hoặc đúng tên trong sổ.` }, 404);
   const so = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.min(x, max) : null);
   const chu = (x: unknown) => (x == null || x === "" ? null : String(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ").slice(0, 500));
   const ok = !(v.ketQua === "loi" || v.ketQua === false || v.ok === false);
-  await ghiLuot({ t: Math.floor(Date.now() / 1000), agent: a.id, ok, giay: so(v.giay, 86400), chiPhi: so(v.chiPhi, 1e9), loi: ok ? null : chu(v.loi) ?? "Không ghi lý do", ghiChu: chu(v.ghiChu), nguon: ma.ten });
+  const ngan = (x: unknown, max: number) => chu(x)?.trim().slice(0, max) || null;
+  const gui = v.gui ? tim(String(v.gui).trim()) : undefined;
+  if (v.gui && !gui) return tra({ loi: `Không có agent nhận "${String(v.gui).slice(0, 80)}" trong Sổ agent.` }, 404);
+  await ghiLuot({
+    t: Math.floor(Date.now() / 1000),
+    agent: a.id,
+    ok,
+    giay: so(v.giay, 86400),
+    chiPhi: so(v.chiPhi, 1e9),
+    loi: ok ? null : (chu(v.loi) ?? "Không ghi lý do"),
+    ghiChu: chu(v.ghiChu),
+    nguon: ma.ten,
+    link: ngan(v.link, 500),
+    lanChay: ngan(v.lanChay, 60),
+    duAn: ngan(v.duAn, 60),
+    buoc: ngan(v.buoc, 20),
+    gui: gui?.id ?? null,
+    loai: v.loai === "tin" ? "tin" : null,
+  });
   return tra({ ok: true, agent: a.ten });
 }

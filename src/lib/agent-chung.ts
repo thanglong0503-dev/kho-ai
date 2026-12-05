@@ -29,6 +29,8 @@ export type Agent = {
   promptMau?: string;
   canCo?: string;
   banSkill?: string;
+  // Làm tay một lần mất bao nhiêu phút, để tính giờ tiết kiệm (0 hoặc trống là không tính)
+  phutLamTay?: number;
   ngay: number;
 };
 

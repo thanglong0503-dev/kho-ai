@@ -243,6 +243,10 @@ export function FormAgent({ a, macDinhNhom, xong }: { a?: Agent; macDinhNhom?: A
         </select>
       </label>
       <label className="sm:col-span-2">
+        <span className={nhan}>Làm tay một lần mất bao nhiêu phút? (để tính giờ tiết kiệm; để 0 nếu chưa biết)</span>
+        <input name="phutLamTay" type="number" min={0} defaultValue={a?.phutLamTay ?? 0} className={o} />
+      </label>
+      <label className="sm:col-span-2">
         <span className={nhan}>Công cụ, mô hình, skill dùng</span>
         <input name="congCu" defaultValue={a?.congCu} placeholder="Claude Sonnet, skill mas-tai-lieu, ffmpeg" className={o} />
       </label>

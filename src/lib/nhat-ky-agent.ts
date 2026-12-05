@@ -10,7 +10,30 @@ const TEP_MA = path.join(THU_MUC, "ma-bao-cao.json");
 const TEP_NK = path.join(THU_MUC, "nhat-ky-agent.jsonl");
 
 export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number };
-export type LuotChay = { t: number; agent: string; ok: boolean; giay: number | null; chiPhi: number | null; loi: string | null; ghiChu: string | null; nguon: string };
+// Các trường thêm sau (không bắt buộc):
+//   link: đường dẫn kết quả (http/https thì bấm được, đường dẫn tệp thì hiện chữ)
+//   lanChay: mã một lần chạy trọn quy trình (ví dụ id video), để gom các bước của cùng một việc
+//   duAn, buoc: quy trình và bước trong quy trình đó (trang Quy trình)
+//   gui: agent nhận tiếp (hoặc nhận tin trao đổi), để vẽ hội thoại giữa các agent
+//   loai: "tin" là tin trao đổi giữa agent (ví dụ QC trả về FIX), không tính là một lượt chạy
+export type LuotChay = {
+  t: number;
+  agent: string;
+  ok: boolean;
+  giay: number | null;
+  chiPhi: number | null;
+  loi: string | null;
+  ghiChu: string | null;
+  nguon: string;
+  link?: string | null;
+  lanChay?: string | null;
+  duAn?: string | null;
+  buoc?: string | null;
+  gui?: string | null;
+  loai?: "tin" | null;
+};
+export const laLuot = (l: LuotChay) => l.loai !== "tin";
+export const laLinkWeb = (s?: string | null) => !!s && /^https?:\/\/[^\s]+$/i.test(s);
 
 const bam = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -90,7 +113,8 @@ export async function docNhatKy(tu = 0): Promise<LuotChay[]> {
 }
 
 export type TongHop = { luot: number; loi: number; chiPhi: number; loiGanNhat: LuotChay | null; ganNhat: LuotChay | null };
-export function tongHop(ds: LuotChay[]): TongHop {
+export function tongHop(tatCa: LuotChay[]): TongHop {
+  const ds = tatCa.filter(laLuot);
   let loi = 0;
   let chiPhi = 0;
   let loiGanNhat: LuotChay | null = null;
@@ -109,3 +133,15 @@ export const BAY_NGAY = 7 * 24 * 3600;
 export const bayGio = () => Math.floor(Date.now() / 1000);
 // Nhật ký trong N giây gần đây
 export const docNhatKyGanDay = (giay: number) => docNhatKy(bayGio() - giay);
+
+// Giờ tiết kiệm: mỗi lượt thành công của agent có khai "phút làm tay" được tính (phút làm tay − thời gian agent chạy)
+export function gioTietKiem(ds: LuotChay[], phutLamTay: Map<string, number>) {
+  let giay = 0;
+  for (const l of ds) {
+    const p = phutLamTay.get(l.agent);
+    if (!l.ok || !laLuot(l) || !p) continue;
+    giay += Math.max(0, p * 60 - (l.giay ?? 0));
+  }
+  return giay / 3600;
+}
+export const BA_MUOI_NGAY = 30 * 24 * 3600;

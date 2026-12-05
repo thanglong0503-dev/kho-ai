@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { BangAgent } from "@/components/SoAgent";
 import { ChiNguoiSua } from "@/components/ChiNguoiSua";
-import { BAY_NGAY, docNhatKyGanDay, tongHop } from "@/lib/nhat-ky-agent";
+import { BAY_NGAY, BA_MUOI_NGAY, bayGio, docNhatKyGanDay, gioTietKiem, tongHop } from "@/lib/nhat-ky-agent";
 import { MUC_TIEU, NHOM_AGENT, docSoAgent } from "@/lib/so-agent";
 
 export const metadata: Metadata = { title: "Sổ agent" };
@@ -21,13 +21,15 @@ function O({ nhan, so, phu }: { nhan: string; so: React.ReactNode; phu: React.Re
 
 async function NoiDung() {
   await connection();
-  const [ds, nk] = await Promise.all([docSoAgent(), docNhatKyGanDay(BAY_NGAY)]);
+  const [ds, nk30] = await Promise.all([docSoAgent(), docNhatKyGanDay(BA_MUOI_NGAY)]);
+  const nk = nk30.filter((l) => l.t >= bayGio() - BAY_NGAY);
   const tuan = tongHop(nk);
+  const tietKiem = gioTietKiem(nk30, new Map(ds.map((a) => [a.id, a.phutLamTay ?? 0])));
+  const coKhai = ds.filter((a) => a.phutLamTay).length;
   const thongKe = Object.fromEntries(ds.map((a) => [a.id, tongHop(nk.filter((l) => l.agent === a.id))]).filter(([, t]) => (t as { luot: number }).luot > 0));
   const chayThat = ds.filter((a) => a.trangThai === "Chạy thật").length;
   const dangLam = ds.filter((a) => a.trangThai === "Đang xây" || a.trangThai === "Chạy thử").length;
   const chuaGiao = ds.filter((a) => !a.phuTrach || !a.duPhong).length;
-  const coDuyet = ds.filter((a) => a.nguoiDuyet).length;
   const cuoi = MUC_TIEU[MUC_TIEU.length - 1];
   return (
     <>
@@ -60,7 +62,11 @@ async function NoiDung() {
                   : `Chưa có báo cáo · ${dangLam} agent đang xây, chạy thử`
               }
             />
-            <O nhan="Có điểm duyệt của người" so={`${coDuyet}/${ds.length}`} phu="Duyệt trước khi chuyển bước hoặc xuất bản" />
+            <O
+              nhan="Giờ tiết kiệm 30 ngày"
+              so={tietKiem.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}
+              phu={`≈ ${(tietKiem / 8).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} ngày công · ${coKhai}/${ds.length} agent đã khai phút làm tay`}
+            />
             <O nhan="Thiếu người phụ trách" so={chuaGiao} phu="Chưa có phụ trách hoặc dự phòng" />
           </section>
           <section className="mt-3 grid gap-2 sm:grid-cols-5">
@@ -94,11 +100,16 @@ export default function SoAgent() {
         <p className="mt-3 max-w-2xl text-chu-phu">
           Danh bạ các agent của dây chuyền: mỗi agent làm việc gì, nhận gì và giao gì, ai phụ trách, ai dự phòng, có điểm duyệt của người không, và runbook khi gặp lỗi. Dữ liệu lưu trên máy chủ của team, không nằm trên GitHub.
         </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link href="/quy-trinh" className="inline-flex rounded-md bg-nhan px-4 py-2 text-[14px] font-semibold text-white hover:bg-nhan-dam">
+            Xem quy trình làm việc của các agent
+          </Link>
         <ChiNguoiSua>
-          <Link href="/quan-ly/ma-bao-cao" className="mt-5 inline-flex rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
+          <Link href="/quan-ly/ma-bao-cao" className="inline-flex rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
             Mã báo cáo và cách nối agent
           </Link>
         </ChiNguoiSua>
+        </div>
       </section>
       <Suspense fallback={<div className="h-60 animate-pulse rounded-xl bg-nen-phu" />}>
         <NoiDung />

@@ -1,0 +1,453 @@
+"use client";
+
+import "@xyflow/react/dist/style.css";
+import {
+  Background,
+  Controls,
+  Handle,
+  MiniMap,
+  Position,
+  ReactFlow,
+  addEdge,
+  useEdgesState,
+  useNodesState,
+  type Connection,
+  type Edge,
+  type Node,
+  type NodeProps,
+} from "@xyflow/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useDuocSua } from "@/components/ChiNguoiSua";
+import { type Buoc, type QuyTrinh, sapThuTu, xepTuDong } from "@/lib/quy-trinh-chung";
+
+export type AgentGon = { id: string; ten: string; nhom: string; trangThai: string };
+// Một dòng nhật ký gửi xuống trình duyệt (đã lọc theo quy trình)
+export type DongNk = {
+  t: number;
+  agent: string;
+  ok: boolean;
+  giay: number | null;
+  loi: string | null;
+  ghiChu: string | null;
+  nguon: string;
+  link: string | null;
+  lanChay: string | null;
+  buoc: string | null;
+  gui: string | null;
+  loai: string | null;
+};
+
+type TrangThaiBuoc = "xong" | "loi" | "tiep" | "cho";
+type NutData = { b: Buoc };
+type NutBuoc = Node<NutData, "buoc">;
+
+const BoiCanh = createContext<{ thuTu: Map<string, number>; trangThai: Map<string, TrangThaiBuoc>; tenAgent: Map<string, string> }>({
+  thuTu: new Map(),
+  trangThai: new Map(),
+  tenAgent: new Map(),
+});
+
+const MAU: Record<TrangThaiBuoc, { vien: string; nhan: string; chu: string }> = {
+  xong: { vien: "border-[#1b9e57]", nhan: "bg-[#e8f5ee] text-[#1b9e57]", chu: "Đã xong" },
+  loi: { vien: "border-[#d93a3a]", nhan: "bg-[#fbeaea] text-[#d93a3a]", chu: "Lỗi" },
+  tiep: { vien: "border-cam", nhan: "bg-cam-nen text-cam-dam", chu: "Làm tiếp" },
+  cho: { vien: "border-vien-ro", nhan: "bg-nen-noi text-chu-phu", chu: "Chưa tới" },
+};
+
+function NutBuocView({ data, selected }: NodeProps<NutBuoc>) {
+  const { thuTu, trangThai, tenAgent } = useContext(BoiCanh);
+  const b = data.b;
+  const tt = trangThai.get(b.id);
+  return (
+    <div className={`w-[220px] rounded-xl border-2 bg-nen px-3.5 py-3 shadow-sm ${tt ? MAU[tt].vien : "border-vien-ro"} ${selected ? "ring-2 ring-nhan/40" : ""}`}>
+      <Handle type="target" position={Position.Left} className="!h-3 !w-3 !border-2 !border-nen !bg-nhan" />
+      <div className="flex items-center gap-2">
+        <span className="so flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-nhan text-[12px] font-bold text-white">{thuTu.get(b.id) ?? "–"}</span>
+        <p className="min-w-0 truncate text-[14px] font-semibold">{b.ten}</p>
+      </div>
+      <p className="mt-1.5 truncate text-[12px] text-chu-phu">{b.agent ? (tenAgent.get(b.agent) ?? "Agent đã xoá") : "Chưa giao agent"}</p>
+      <div className="mt-2 flex flex-wrap gap-1">
+        {b.duyet && <span className="rounded bg-nen-noi px-1.5 py-0.5 text-[11px] font-semibold text-nhan">Người duyệt</span>}
+        {tt && <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${MAU[tt].nhan}`}>{MAU[tt].chu}</span>}
+      </div>
+      <Handle type="source" position={Position.Right} className="!h-3 !w-3 !border-2 !border-nen !bg-cam" />
+    </div>
+  );
+}
+const LOAI_NUT = { buoc: NutBuocView };
+
+const thanhNut = (b: Buoc): NutBuoc => ({ id: b.id, type: "buoc", position: { x: b.x, y: b.y }, data: { b } });
+const thanhCanh = (buoc: Buoc[]): Edge[] =>
+  buoc.flatMap((b) => b.sau.map((s) => ({ id: `${s}>${b.id}`, source: s, target: b.id, markerEnd: { type: "arrowclosed" as const }, style: { strokeWidth: 2 } })));
+// Ghép nút + mũi tên trên sơ đồ thành danh sách bước để lưu
+const thanhBuoc = (nodes: NutBuoc[], edges: Edge[]): Buoc[] =>
+  nodes.map((n) => ({ ...n.data.b, x: Math.round(n.position.x), y: Math.round(n.position.y), sau: edges.filter((e) => e.target === n.id).map((e) => e.source) }));
+
+const gio = (t: number) => new Date(t * 1000).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "numeric" });
+const maMoi = () => Math.random().toString(36).slice(2, 8);
+
+// Gom nhật ký theo lần chạy, mới nhất lên đầu
+function gomLanChay(nk: DongNk[]) {
+  const m = new Map<string, DongNk[]>();
+  for (const l of nk) if (l.lanChay) m.set(l.lanChay, [...(m.get(l.lanChay) ?? []), l]);
+  return [...m].map(([ma, ds]) => ({ ma, ds: ds.sort((a, b) => a.t - b.t) })).sort((a, b) => b.ds[b.ds.length - 1].t - a.ds[a.ds.length - 1].t);
+}
+
+export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: AgentGon[]; nk: DongNk[]; lanDau: string | null }) {
+  const duocSua = useDuocSua();
+  const router = useRouter();
+  const [nodes, setNodes, onNodesChange] = useNodesState<NutBuoc>(qt.buoc.map(thanhNut));
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(thanhCanh(qt.buoc));
+  const [ten, setTen] = useState(qt.ten);
+  const [moTa, setMoTa] = useState(qt.moTa);
+  const [doi, setDoi] = useState(false);
+  const [dang, setDang] = useState(false);
+  const [baoLoi, setBaoLoi] = useState<string | null>(null);
+  const cacLan = useMemo(() => gomLanChay(nk), [nk]);
+  const [lan, setLan] = useState<string | null>(lanDau ?? cacLan[0]?.ma ?? null);
+
+  const tenAgent = useMemo(() => new Map(agent.map((a) => [a.id, a.ten])), [agent]);
+  const buocHien = useMemo(() => thanhBuoc(nodes, edges), [nodes, edges]);
+  const thuTu = useMemo(() => new Map(sapThuTu(buocHien).map((b, i) => [b.id, i + 1])), [buocHien]);
+  const lanChon = cacLan.find((l) => l.ma === lan) ?? null;
+
+  // Trạng thái từng bước trong lần chạy đang chọn: dòng mới nhất của bước đó quyết định xong hay lỗi
+  const trangThai = useMemo(() => {
+    const m = new Map<string, TrangThaiBuoc>();
+    if (!lanChon) return m;
+    for (const l of lanChon.ds) if (l.buoc && l.loai !== "tin") m.set(l.buoc, l.ok ? "xong" : "loi");
+    for (const b of buocHien) if (!m.has(b.id)) m.set(b.id, b.sau.every((s) => m.get(s) === "xong") ? "tiep" : "cho");
+    return m;
+  }, [lanChon, buocHien]);
+
+  // Lần chạy còn mới thì tự tải lại mỗi 20 giây để thấy agent làm tới đâu
+  const moiNhat = cacLan[0]?.ds.at(-1)?.t ?? 0;
+  useEffect(() => {
+    if (doi) return;
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible" && Date.now() / 1000 - moiNhat < 3600) router.refresh();
+    }, 20000);
+    return () => clearInterval(id);
+  }, [doi, moiNhat, router]);
+
+  const chon = nodes.find((n) => n.selected) ?? null;
+  const suaBuoc = (id: string, sua: Partial<Buoc>) => {
+    setNodes((ns) => ns.map((n) => (n.id === id ? { ...n, data: { b: { ...n.data.b, ...sua } } } : n)));
+    setDoi(true);
+  };
+  const noi = (c: Connection) => {
+    if (!c.source || !c.target || c.source === c.target) return;
+    const thu = addEdge({ ...c, markerEnd: { type: "arrowclosed" }, style: { strokeWidth: 2 } }, edges);
+    if (sapThuTu(thanhBuoc(nodes, thu)).length !== nodes.length) {
+      setBaoLoi("Không nối được: mũi tên này tạo vòng lặp (bước sau lại chờ bước trước).");
+      return;
+    }
+    setBaoLoi(null);
+    setEdges(thu);
+    setDoi(true);
+  };
+  const themBuoc = () => {
+    const maxX = nodes.reduce((m, n) => Math.max(m, n.position.x), -280);
+    const b: Buoc = { id: maMoi(), ten: "Bước mới", agent: "", sau: [], duyet: false, huongDan: "", x: maxX + 280, y: 0 };
+    setNodes((ns) => [...ns.map((n) => ({ ...n, selected: false })), { ...thanhNut(b), selected: true }]);
+    setDoi(true);
+  };
+  const xoaBuoc = (id: string) => {
+    setNodes((ns) => ns.filter((n) => n.id !== id));
+    setEdges((es) => es.filter((e) => e.source !== id && e.target !== id));
+    setDoi(true);
+  };
+  const xep = () => {
+    const moi = new Map(xepTuDong(buocHien).map((b) => [b.id, b]));
+    setNodes((ns) => ns.map((n) => ({ ...n, position: { x: moi.get(n.id)!.x, y: moi.get(n.id)!.y } })));
+    setDoi(true);
+  };
+  const luu = async () => {
+    setDang(true);
+    setBaoLoi(null);
+    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, ten, moTa, buoc: buocHien }) });
+    const kq = (await r.json().catch(() => ({}))) as { loi?: string };
+    setDang(false);
+    if (!r.ok) return setBaoLoi(kq.loi ?? "Chưa lưu được, thử lại sau.");
+    setDoi(false);
+    router.refresh();
+  };
+  const xoaQuyTrinh = async () => {
+    if (!confirm(`Xoá quy trình "${qt.ten}"? Nhật ký chạy vẫn giữ nguyên.`)) return;
+    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, xoa: true }) });
+    if (r.ok) router.push("/quy-trinh");
+  };
+  const chonLan = (ma: string) => {
+    setLan(ma);
+    history.replaceState(null, "", `?lan=${encodeURIComponent(ma)}`);
+  };
+
+  const o = "w-full rounded-md border border-vien bg-nen px-3 py-2 text-[14px] outline-none focus:border-nhan";
+  const nhan = "mb-1 block text-[12px] font-semibold text-chu-phu";
+
+  return (
+    <BoiCanh.Provider value={{ thuTu, trangThai, tenAgent }}>
+      {duocSua && (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <button onClick={themBuoc} className="rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
+            + Thêm bước
+          </button>
+          <button onClick={xep} className="rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
+            Xếp tự động
+          </button>
+          <button disabled={!doi || dang} onClick={luu} className="rounded-md bg-nhan px-5 py-2 text-[14px] font-semibold text-white hover:bg-nhan-dam disabled:opacity-40">
+            {dang ? "Đang lưu…" : doi ? "Lưu thay đổi" : "Đã lưu"}
+          </button>
+          {doi && (
+            <button onClick={() => location.reload()} className="px-2 text-[14px] text-chu-phu hover:text-chu">
+              Bỏ thay đổi
+            </button>
+          )}
+          <span className="text-[13px] text-chu-phu">Kéo chấm cam sang chấm xanh để nối bước · chọn mũi tên rồi bấm Delete để gỡ</span>
+        </div>
+      )}
+      {baoLoi && <p className="mb-3 rounded-md bg-[#fbeaea] px-3 py-2 text-[14px] text-[#d93a3a]">{baoLoi}</p>}
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+        <div className="h-[560px] overflow-hidden rounded-xl border border-vien bg-nen-phu">
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={LOAI_NUT}
+            onNodesChange={(c) => {
+              onNodesChange(c);
+              if (c.some((x) => x.type === "position" || x.type === "remove")) setDoi(true);
+            }}
+            onEdgesChange={(c) => {
+              onEdgesChange(c);
+              if (c.some((x) => x.type === "remove")) setDoi(true);
+            }}
+            onConnect={noi}
+            nodesDraggable={duocSua}
+            nodesConnectable={duocSua}
+            deleteKeyCode={duocSua ? ["Backspace", "Delete"] : null}
+            fitView
+            fitViewOptions={{ padding: 0.15, minZoom: 0.7 }}
+            minZoom={0.3}
+            proOptions={{ hideAttribution: true }}
+          >
+            <Background gap={20} />
+            <Controls showInteractive={false} />
+            <MiniMap pannable zoomable className="max-sm:hidden" />
+          </ReactFlow>
+        </div>
+
+        <aside className="rounded-xl border border-vien p-4">
+          {chon ? (
+            duocSua ? (
+              <div className="space-y-3">
+                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bước {thuTu.get(chon.id)}</p>
+                <label className="block">
+                  <span className={nhan}>Tên bước</span>
+                  <input value={chon.data.b.ten} onChange={(e) => suaBuoc(chon.id, { ten: e.target.value })} className={o} />
+                </label>
+                <label className="block">
+                  <span className={nhan}>Agent làm bước này</span>
+                  <select value={chon.data.b.agent} onChange={(e) => suaBuoc(chon.id, { agent: e.target.value })} className={o}>
+                    <option value="">Chưa giao</option>
+                    {agent.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.ten} · {a.trangThai}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex items-center gap-2 text-[14px]">
+                  <input type="checkbox" checked={chon.data.b.duyet} onChange={(e) => suaBuoc(chon.id, { duyet: e.target.checked })} />
+                  Người duyệt xong mới làm bước kế
+                </label>
+                <label className="block">
+                  <span className={nhan}>Dặn agent (agent đọc khi tới bước này)</span>
+                  <textarea rows={5} value={chon.data.b.huongDan} onChange={(e) => suaBuoc(chon.id, { huongDan: e.target.value })} className={o} />
+                </label>
+                <p className="text-[12px] text-chu-phu">Mã bước (agent ghi khi báo cáo): <code className="rounded bg-nen-noi px-1">{chon.id}</code></p>
+                <button onClick={() => xoaBuoc(chon.id)} className="text-[13px] font-semibold text-[#d93a3a] hover:underline">
+                  Xoá bước này
+                </button>
+              </div>
+            ) : (
+              <div>
+                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bước {thuTu.get(chon.id)}</p>
+                <p className="mt-1 font-semibold">{chon.data.b.ten}</p>
+                <p className="mt-1 text-[14px] text-chu-phu">{chon.data.b.agent ? tenAgent.get(chon.data.b.agent) : "Chưa giao agent"}</p>
+                {chon.data.b.huongDan && <p className="mt-3 text-[14px] whitespace-pre-wrap">{chon.data.b.huongDan}</p>}
+                {chon.data.b.agent && (
+                  <Link href={`/so-agent/${chon.data.b.agent}`} className="mt-3 inline-block text-[14px] font-semibold text-nhan hover:underline">
+                    Xem agent trong Sổ →
+                  </Link>
+                )}
+              </div>
+            )
+          ) : duocSua ? (
+            <div className="space-y-3">
+              <label className="block">
+                <span className={nhan}>Tên quy trình</span>
+                <input
+                  value={ten}
+                  onChange={(e) => {
+                    setTen(e.target.value);
+                    setDoi(true);
+                  }}
+                  className={o}
+                />
+              </label>
+              <label className="block">
+                <span className={nhan}>Mô tả</span>
+                <textarea
+                  rows={3}
+                  value={moTa}
+                  onChange={(e) => {
+                    setMoTa(e.target.value);
+                    setDoi(true);
+                  }}
+                  className={o}
+                />
+              </label>
+              <p className="text-[13px] text-chu-phu">Bấm vào một bước trên sơ đồ để sửa tên, agent, điểm duyệt và lời dặn.</p>
+              <p className="text-[12px] text-chu-phu">
+                Mã quy trình (agent dùng để đọc): <code className="rounded bg-nen-noi px-1">{qt.id}</code>
+              </p>
+              <button onClick={xoaQuyTrinh} className="text-[13px] font-semibold text-[#d93a3a] hover:underline">
+                Xoá quy trình
+              </button>
+            </div>
+          ) : (
+            <p className="text-[14px] text-chu-phu">Bấm vào một bước để xem agent và lời dặn của bước đó.</p>
+          )}
+        </aside>
+      </div>
+
+      <HoiThoai cacLan={cacLan} lan={lanChon} chonLan={chonLan} tenAgent={tenAgent} tenBuoc={new Map(buocHien.map((b) => [b.id, b.ten]))} tong={buocHien.length} trangThai={trangThai} />
+    </BoiCanh.Provider>
+  );
+}
+
+// Các lần chạy và hội thoại giữa agent trong lần chạy đang chọn
+function HoiThoai({
+  cacLan,
+  lan,
+  chonLan,
+  tenAgent,
+  tenBuoc,
+  tong,
+  trangThai,
+}: {
+  cacLan: { ma: string; ds: DongNk[] }[];
+  lan: { ma: string; ds: DongNk[] } | null;
+  chonLan: (ma: string) => void;
+  tenAgent: Map<string, string>;
+  tenBuoc: Map<string, string>;
+  tong: number;
+  trangThai: Map<string, TrangThaiBuoc>;
+}) {
+  const xong = [...trangThai.values()].filter((t) => t === "xong").length;
+  return (
+    <section className="mt-8 grid gap-4 lg:grid-cols-[300px_1fr]">
+      <div>
+        <h2 className="text-lg font-bold">Các lần chạy</h2>
+        <p className="text-[13px] text-chu-phu">30 ngày gần đây, mới nhất lên đầu.</p>
+        <ul className="mt-3 space-y-1.5">
+          {cacLan.map((l) => {
+            const coLoi = l.ds.some((d) => !d.ok);
+            const xongL = new Set(l.ds.filter((d) => d.ok && d.buoc && d.loai !== "tin").map((d) => d.buoc)).size;
+            return (
+              <li key={l.ma}>
+                <button
+                  onClick={() => chonLan(l.ma)}
+                  className={`w-full rounded-lg border px-3 py-2 text-left ${lan?.ma === l.ma ? "border-nhan bg-nen-noi" : "border-vien hover:border-vien-ro"}`}
+                >
+                  <p className="truncate text-[14px] font-semibold">{l.ma}</p>
+                  <p className="text-[12px] text-chu-phu">
+                    {gio(l.ds[0].t)} · {xongL}/{tong} bước xong{coLoi && <span className="text-[#d93a3a]"> · có lỗi</span>}
+                  </p>
+                </button>
+              </li>
+            );
+          })}
+          {!cacLan.length && <li className="rounded-lg border border-dashed border-vien-ro p-4 text-[14px] text-chu-phu">Chưa có lần chạy nào. Khi agent chạy quy trình này và báo cáo kèm mã lần chạy, các lần chạy hiện ở đây.</li>}
+        </ul>
+      </div>
+      <div>
+        {lan && (
+          <>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-bold">Hội thoại của lần chạy {lan.ma}</h2>
+              <p className="text-[13px] text-chu-phu">
+                {xong}/{tong} bước xong
+              </p>
+            </div>
+            <ol className="mt-3 space-y-3">
+              {lan.ds.map((l, i) => {
+                const ten = tenAgent.get(l.agent) ?? "Agent đã xoá";
+                return (
+                  <li key={i} className="flex gap-3">
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white ${l.ok ? "bg-nhan" : "bg-[#d93a3a]"}`}>
+                      {ten.replace(/^Agent\s+/i, "").slice(0, 1).toUpperCase()}
+                    </span>
+                    <div className={`min-w-0 flex-1 rounded-xl border px-4 py-2.5 ${l.loai === "tin" ? "border-cam-nhat bg-cam-nen" : l.ok ? "border-vien bg-nen" : "border-[#f3c4c4] bg-[#fbeaea]"}`}>
+                      <p className="text-[13px]">
+                        <b>{ten}</b>
+                        {l.gui && (
+                          <>
+                            {" → "}
+                            <b>{tenAgent.get(l.gui) ?? "agent đã xoá"}</b>
+                          </>
+                        )}
+                        <span className="text-chu-phu">
+                          {" · "}
+                          {l.buoc ? (tenBuoc.get(l.buoc) ?? "bước đã xoá") : l.loai === "tin" ? "tin trao đổi" : "không ghi bước"} · {gio(l.t)}
+                          {l.giay != null && ` · ${Math.round(l.giay)} giây`} · {l.nguon}
+                        </span>
+                      </p>
+                      {(l.loi || l.ghiChu) && <p className={`mt-1 text-[14px] break-words ${l.ok ? "" : "text-[#d93a3a]"}`}>{l.loi ?? l.ghiChu}</p>}
+                      {l.link &&
+                        (/^https?:\/\//i.test(l.link) ? (
+                          <a href={l.link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[13px] font-semibold text-nhan hover:underline">
+                            Mở kết quả →
+                          </a>
+                        ) : (
+                          <p className="mt-1 font-mono text-[12px] break-all text-chu-phu">Tệp: {l.link}</p>
+                        ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// Tạo quy trình mới (chỉ tài khoản sửa)
+export function TaoQuyTrinh() {
+  const duocSua = useDuocSua();
+  const router = useRouter();
+  const [ten, setTen] = useState("");
+  const [loi, setLoi] = useState<string | null>(null);
+  if (!duocSua) return null;
+  return (
+    <form
+      className="flex flex-wrap gap-2"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ten, moTa: "", buoc: [] }) });
+        const kq = (await r.json().catch(() => ({}))) as { id?: string; loi?: string };
+        if (!r.ok || !kq.id) return setLoi(kq.loi ?? "Chưa tạo được.");
+        router.push(`/quy-trinh/${kq.id}`);
+      }}
+    >
+      <input value={ten} onChange={(e) => setTen(e.target.value)} required placeholder="Tên quy trình, ví dụ: Khảo sát đối thủ" className="h-10 min-w-0 flex-1 basis-64 rounded-md border border-vien bg-nen px-4 outline-none focus:border-nhan" />
+      <button className="rounded-md bg-nhan px-5 text-[14px] font-semibold text-white hover:bg-nhan-dam">Tạo quy trình</button>
+      {loi && <p className="w-full text-[13px] text-[#d93a3a]">{loi}</p>}
+    </form>
+  );
+}

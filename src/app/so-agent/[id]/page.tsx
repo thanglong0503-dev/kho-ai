@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ThaoTacAgent } from "@/components/SoAgent";
 import { MAU_TRANG_THAI, docSoAgent } from "@/lib/so-agent";
-import { BAY_NGAY, bayGio, docNhatKyGanDay, tongHop } from "@/lib/nhat-ky-agent";
+import { BAY_NGAY, BA_MUOI_NGAY, bayGio, docNhatKyGanDay, gioTietKiem, laLinkWeb, tongHop } from "@/lib/nhat-ky-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
 import { DongLenh, KhoiChep } from "@/components/NutChep";
 import type { Agent } from "@/lib/agent-chung";
@@ -106,6 +106,8 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
   const nk = (await docNhatKyGanDay(30 * 24 * 3600)).filter((l) => l.agent === a.id).sort((x, y) => y.t - x.t);
   const moc = bayGio() - BAY_NGAY;
   const tuan = tongHop(nk.filter((l) => l.t >= moc));
+  const tietKiem = gioTietKiem(nk.filter((l) => l.t >= bayGio() - BA_MUOI_NGAY), new Map([[a.id, a.phutLamTay ?? 0]]));
+  const tenAgent = new Map(ds.map((x) => [x.id, x.ten]));
   return (
     <>
       <section className="py-8">
@@ -149,13 +151,14 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
         <aside>
           <div className="rounded-xl border border-vien p-5">
             <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Nhật ký chạy</p>
+            {!a.phutLamTay && <p className="mt-1 text-[12px] text-chu-phu">Khai &ldquo;Làm tay mất bao nhiêu phút&rdquo; trong Sửa thông tin để tính giờ tiết kiệm.</p>}
             {nk.length ? (
               <>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   {[
                     ["Lượt 7 ngày", tuan.luot.toLocaleString("vi-VN")],
                     ["Lỗi", tuan.loi.toLocaleString("vi-VN")],
-                    ["Chi phí", `${Math.round(tuan.chiPhi / 1000).toLocaleString("vi-VN")}k`],
+                    ["Giờ tiết kiệm 30 ngày", a.phutLamTay ? tietKiem.toLocaleString("vi-VN", { maximumFractionDigits: 1 }) : "–"],
                   ].map(([n, v]) => (
                     <div key={n} className="rounded-md bg-nen-phu px-2 py-2.5">
                       <p className="so text-xl font-bold">{v}</p>
@@ -177,7 +180,22 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
                         {l.giay != null && <span className="text-xam-chu"> · {Math.round(l.giay)} giây</span>}
                         {l.chiPhi != null && <span className="text-xam-chu"> · {Math.round(l.chiPhi).toLocaleString("vi-VN")} đ</span>}
                         <span className="text-xam-chu"> · {l.nguon}</span>
+                        {l.loai === "tin" && <span className="text-cam-dam"> · tin trao đổi</span>}
+                        {l.gui && <span className="text-chu-phu"> → {tenAgent.get(l.gui) ?? "agent đã xoá"}</span>}
                         {(l.loi || l.ghiChu) && <span className="block break-words">{l.loi ?? l.ghiChu}</span>}
+                        {l.link &&
+                          (laLinkWeb(l.link) ? (
+                            <a href={l.link} target="_blank" rel="noopener noreferrer" className="block truncate font-semibold text-nhan hover:underline">
+                              Mở kết quả →
+                            </a>
+                          ) : (
+                            <span className="block font-mono text-[12px] break-all text-chu-phu">Tệp: {l.link}</span>
+                          ))}
+                        {l.lanChay && (
+                          <Link href={l.duAn ? `/quy-trinh/${l.duAn}?lan=${encodeURIComponent(l.lanChay)}` : "#"} className="block text-[12px] text-xam-chu hover:text-nhan">
+                            Lần chạy {l.lanChay}
+                          </Link>
+                        )}
                       </span>
                     </li>
                   ))}
