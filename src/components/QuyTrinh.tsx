@@ -94,8 +94,12 @@ const LOAI_NUT = { buoc: NutBuocView };
 const thanhNut = (b: Buoc): NutBuoc => ({ id: b.id, type: "buoc", position: { x: b.x, y: b.y }, data: { b } });
 const thanhCanh = (buoc: Buoc[]): Edge[] =>
   buoc.flatMap((b) => b.sau.map((s) => ({ id: `${s}>${b.id}`, source: s, target: b.id, markerEnd: { type: "arrowclosed" as const }, style: { strokeWidth: 2 } })));
-const canhVong = (nodes: NutBuoc[]): Edge[] =>
-  nodes.flatMap((n) =>
+// Mỗi vòng sửa một làn riêng bên dưới mọi bước, để nét đứt và nhãn không đè lên bước hay lên nhau
+const canhVong = (nodes: NutBuoc[]): Edge[] => {
+  const day = nodes.reduce((m, n) => Math.max(m, n.position.y), 0);
+  const viTri = new Map(nodes.map((n) => [n.id, n.position.y]));
+  let lan = 0;
+  return nodes.flatMap((n) =>
     (n.data.b.vongSua ?? []).map((v) => ({
       id: `v:${n.id}>${v.den}`,
       source: n.id,
@@ -103,7 +107,7 @@ const canhVong = (nodes: NutBuoc[]): Edge[] =>
       sourceHandle: "vong-ra",
       targetHandle: "vong-vao",
       type: "smoothstep",
-      pathOptions: { offset: 40, borderRadius: 12 },
+      pathOptions: { offset: day - Math.max(n.position.y, viTri.get(v.den) ?? 0) + 36 + 30 * lan++, borderRadius: 12 },
       animated: true,
       deletable: false,
       selectable: false,
@@ -115,6 +119,7 @@ const canhVong = (nodes: NutBuoc[]): Edge[] =>
       markerEnd: { type: "arrowclosed" as const, color: "#f58220" },
     })),
   );
+};
 // Ghép nút + mũi tên trên sơ đồ thành danh sách bước để lưu (mũi tên vòng sửa không tính)
 const thanhBuoc = (nodes: NutBuoc[], edges: Edge[]): Buoc[] =>
   nodes.map((n) => ({ ...n.data.b, x: Math.round(n.position.x), y: Math.round(n.position.y), sau: edges.filter((e) => e.target === n.id).map((e) => e.source) }));
