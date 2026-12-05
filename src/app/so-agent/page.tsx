@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import Link from "next/link";
 import { BangAgent } from "@/components/SoAgent";
+import { ChiNguoiSua } from "@/components/ChiNguoiSua";
+import { BAY_NGAY, docNhatKyGanDay, tongHop } from "@/lib/nhat-ky-agent";
 import { MUC_TIEU, NHOM_AGENT, docSoAgent } from "@/lib/so-agent";
 
 export const metadata: Metadata = { title: "Sổ agent" };
@@ -18,7 +21,9 @@ function O({ nhan, so, phu }: { nhan: string; so: React.ReactNode; phu: React.Re
 
 async function NoiDung() {
   await connection();
-  const ds = await docSoAgent();
+  const [ds, nk] = await Promise.all([docSoAgent(), docNhatKyGanDay(BAY_NGAY)]);
+  const tuan = tongHop(nk);
+  const thongKe = Object.fromEntries(ds.map((a) => [a.id, tongHop(nk.filter((l) => l.agent === a.id))]).filter(([, t]) => (t as { luot: number }).luot > 0));
   const chayThat = ds.filter((a) => a.trangThai === "Chạy thật").length;
   const dangLam = ds.filter((a) => a.trangThai === "Đang xây" || a.trangThai === "Chạy thử").length;
   const chuaGiao = ds.filter((a) => !a.phuTrach || !a.duPhong).length;
@@ -46,7 +51,15 @@ async function NoiDung() {
                 </>
               }
             />
-            <O nhan="Đang xây, chạy thử" so={dangLam} phu="Chưa tính vào chỉ tiêu" />
+            <O
+              nhan="Lượt chạy 7 ngày"
+              so={tuan.luot.toLocaleString("vi-VN")}
+              phu={
+                tuan.luot
+                  ? `Thành công ${Math.round(((tuan.luot - tuan.loi) / tuan.luot) * 100)}% · chi phí ${Math.round(tuan.chiPhi).toLocaleString("vi-VN")} đ`
+                  : `Chưa có báo cáo · ${dangLam} agent đang xây, chạy thử`
+              }
+            />
             <O nhan="Có điểm duyệt của người" so={`${coDuyet}/${ds.length}`} phu="Duyệt trước khi chuyển bước hoặc xuất bản" />
             <O nhan="Thiếu người phụ trách" so={chuaGiao} phu="Chưa có phụ trách hoặc dự phòng" />
           </section>
@@ -67,7 +80,7 @@ async function NoiDung() {
           <div className="mt-8" />
         </>
       )}
-      <BangAgent ds={ds} />
+      <BangAgent ds={ds} thongKe={thongKe} />
     </>
   );
 }
@@ -81,6 +94,11 @@ export default function SoAgent() {
         <p className="mt-3 max-w-2xl text-chu-phu">
           Danh bạ các agent của dây chuyền: mỗi agent làm việc gì, nhận gì và giao gì, ai phụ trách, ai dự phòng, có điểm duyệt của người không, và runbook khi gặp lỗi. Dữ liệu lưu trên máy chủ của team, không nằm trên GitHub.
         </p>
+        <ChiNguoiSua>
+          <Link href="/quan-ly/ma-bao-cao" className="mt-5 inline-flex rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
+            Mã báo cáo và cách nối agent
+          </Link>
+        </ChiNguoiSua>
       </section>
       <Suspense fallback={<div className="h-60 animate-pulse rounded-xl bg-nen-phu" />}>
         <NoiDung />

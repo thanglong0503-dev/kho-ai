@@ -15,7 +15,7 @@ async function guiAgent(body: object) {
 }
 
 // Danh sách agent: cột nhóm JD bên trái (giống Kho repo), tìm kiếm, lọc trạng thái
-export function BangAgent({ ds }: { ds: Agent[] }) {
+export function BangAgent({ ds, thongKe = {} }: { ds: Agent[]; thongKe?: Record<string, { luot: number; loi: number }> }) {
   const router = useRouter();
   const duocSua = useDuocSua();
   const [nhom, setNhom] = useState("");
@@ -113,13 +113,14 @@ export function BangAgent({ ds }: { ds: Agent[] }) {
         {moThem && <FormAgent macDinhNhom={(nhom || undefined) as Agent["nhom"] | undefined} xong={() => setMoThem(false)} />}
 
         <div className="mt-4 overflow-x-auto rounded-xl border border-vien">
-          <table className="w-full min-w-[720px] text-[14px]">
+          <table className="w-full min-w-[800px] text-[14px]">
             <thead className="bg-nen-phu text-left text-[12px] text-chu-phu">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Agent · việc làm</th>
                 <th className="px-3 py-2.5 font-semibold">Nhóm</th>
                 <th className="px-3 py-2.5 font-semibold">Trạng thái</th>
                 <th className="px-3 py-2.5 font-semibold">Người duyệt</th>
+                <th className="px-3 py-2.5 font-semibold">7 ngày</th>
                 <th className="px-3 py-2.5 font-semibold">Phụ trách / dự phòng</th>
               </tr>
             </thead>
@@ -137,6 +138,16 @@ export function BangAgent({ ds }: { ds: Agent[] }) {
                     <span className={`inline-block rounded-md px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${MAU_TRANG_THAI[a.trangThai]}`}>{a.trangThai}</span>
                   </td>
                   <td className="px-3 py-3 text-chu-phu">{a.nguoiDuyet ? "Có" : "Không"}</td>
+                  <td className="so px-3 py-3 whitespace-nowrap">
+                    {thongKe[a.id] ? (
+                      <>
+                        {thongKe[a.id].luot} lượt
+                        {thongKe[a.id].loi > 0 && <span className="block text-[12px] font-semibold text-[#d93a3a]">{thongKe[a.id].loi} lỗi</span>}
+                      </>
+                    ) : (
+                      <span className="text-xam-chu">—</span>
+                    )}
+                  </td>
                   <td className="px-3 py-3 text-chu-phu">
                     {a.phuTrach || <span className="text-xam-chu">Chưa giao</span>}
                     {a.duPhong && <span className="text-xam-chu"> / {a.duPhong}</span>}

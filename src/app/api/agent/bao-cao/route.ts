@@ -1,0 +1,29 @@
+import { docSoAgent } from "@/lib/so-agent";
+import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
+
+// Cổng nhận báo cáo từ agent. Không dùng phiên đăng nhập mà dùng mã báo cáo riêng:
+//   Authorization: Bearer dbh_...
+//   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "..." }
+// chiPhi tính bằng đồng. Mỗi yêu cầu tối đa 8 KB.
+export async function POST(req: Request) {
+  const tra = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  const ma = await kiemTraMa((req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim());
+  if (!ma) return tra({ loi: "Mã báo cáo không đúng hoặc đã bị thu hồi." }, 401);
+  const noi = await req.text();
+  if (noi.length > 8192) return tra({ loi: "Báo cáo quá dài (tối đa 8 KB)." }, 413);
+  let v: Record<string, unknown>;
+  try {
+    v = JSON.parse(noi) as Record<string, unknown>;
+  } catch {
+    return tra({ loi: "Nội dung phải là JSON." }, 400);
+  }
+  const ten = String(v.agent ?? "").trim();
+  const ds = await docSoAgent();
+  const a = ds.find((x) => x.id === ten) ?? ds.find((x) => x.ten.toLowerCase() === ten.toLowerCase());
+  if (!a) return tra({ loi: `Không có agent "${ten.slice(0, 80)}" trong Sổ agent. Dùng mã agent hoặc đúng tên trong sổ.` }, 404);
+  const so = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.min(x, max) : null);
+  const chu = (x: unknown) => (x == null || x === "" ? null : String(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ").slice(0, 500));
+  const ok = !(v.ketQua === "loi" || v.ketQua === false || v.ok === false);
+  await ghiLuot({ t: Math.floor(Date.now() / 1000), agent: a.id, ok, giay: so(v.giay, 86400), chiPhi: so(v.chiPhi, 1e9), loi: ok ? null : chu(v.loi) ?? "Không ghi lý do", ghiChu: chu(v.ghiChu), nguon: ma.ten });
+  return tra({ ok: true, agent: a.ten });
+}

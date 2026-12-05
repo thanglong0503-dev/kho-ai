@@ -30,6 +30,6 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Bỏ qua tài nguyên tĩnh của Next, logo (hiện cả ở trang đăng nhập), trang đăng nhập, link chia sẻ công khai và robots.txt
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|logo-mas.png|dang-nhap|chia-se/|robots.txt).*)"],
+  // Bỏ qua tài nguyên tĩnh của Next, cổng báo cáo agent (tự kiểm tra mã báo cáo), logo (hiện cả ở trang đăng nhập), trang đăng nhập, link chia sẻ công khai và robots.txt
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|logo-mas.png|dang-nhap|chia-se/|api/agent/|robots.txt).*)"],
 };
