@@ -78,10 +78,16 @@ function CachDung({ a }: { a: Agent }) {
           {a.promptMau ? <KhoiChep noiDung={a.promptMau} tieuDe="Prompt mẫu" /> : chuaCo}
           {a.nguoiDuyet && <p className="mt-2 text-[12px] text-chu-phu">Agent này có điểm duyệt: gửi kết quả cho {a.phuTrach || "người phụ trách"} xem trước khi chuyển bước.</p>}
         </Buoc>
-        <Buoc so={4} tieuDe="Gửi báo cáo về Hub">
-          <p>
-            Xin lead một mã báo cáo riêng, đặt vào biến môi trường <code className="rounded bg-nen-noi px-1.5 py-0.5">HUB_MA_BAO_CAO</code>, rồi cuối mỗi lần chạy gọi{" "}
-            <code className="rounded bg-nen-noi px-1.5 py-0.5">bao_cao(&quot;{a.id}&quot;, ...)</code>. Lượt chạy sẽ hiện ở ô Nhật ký chạy bên phải.
+        <Buoc so={4} tieuDe="Lưu mã báo cáo vào máy (làm một lần)">
+          <p>Xin lead một mã báo cáo mang tên bạn. Một mã dùng chung cho mọi agent. Mở PowerShell, thay chữ trong ngoặc bằng mã rồi chạy:</p>
+          <div className="mt-2">
+            <DongLenh lenh={`[Environment]::SetEnvironmentVariable("HUB_MA_BAO_CAO", "dán mã vào đây", "User")`} />
+          </div>
+          <p className="mt-2">
+            Mở lại Claude Code là xong. Dự án MAPS đã cài sẵn tự báo cáo: mỗi lần chạy xong, lượt chạy tự hiện ở ô Nhật ký chạy, không phải gõ thêm gì.
+          </p>
+          <p className="mt-1 text-[12px] text-chu-phu">
+            Dự án chưa cài tự báo cáo: dặn Claude &ldquo;chạy xong gửi báo cáo về Hub cho agent {a.id}&rdquo;.
           </p>
         </Buoc>
       </ol>
