@@ -17,7 +17,9 @@ export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number };
 //   lanChay: mã một lần chạy trọn quy trình (ví dụ id video), để gom các bước của cùng một việc
 //   duAn, buoc: quy trình và bước trong quy trình đó (trang Quy trình)
 //   gui: agent nhận tiếp (hoặc nhận tin trao đổi), để vẽ hội thoại giữa các agent
-//   loai: "tin" là tin trao đổi giữa agent (ví dụ QC trả về FIX), không tính là một lượt chạy
+//   loai: "tin" là tin trao đổi giữa agent, không tính là một lượt chạy
+//         "duyet" là người duyệt một bước (ok = duyệt, không ok = trả về kèm góp ý trong ghiChu)
+//   traVe: bước xong nhưng kết luận phải sửa, quay về bước này (theo vòng sửa của quy trình)
 //   token: số token Claude Code dùng cho bước này (đọc từ nhật ký phiên trên máy chạy agent)
 export type LuotChay = {
   t: number;
@@ -33,10 +35,11 @@ export type LuotChay = {
   duAn?: string | null;
   buoc?: string | null;
   gui?: string | null;
-  loai?: "tin" | null;
+  loai?: "tin" | "duyet" | null;
+  traVe?: string | null;
   token?: Token | null;
 };
-export const laLuot = (l: LuotChay) => l.loai !== "tin";
+export const laLuot = (l: LuotChay) => l.loai !== "tin" && l.loai !== "duyet";
 export const laLinkWeb = (s?: string | null) => !!s && /^https?:\/\/[^\s]+$/i.test(s);
 
 const bam = (s: string) => createHash("sha256").update(s).digest("hex");

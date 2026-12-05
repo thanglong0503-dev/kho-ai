@@ -4,7 +4,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { type Buoc, type QuyTrinh, sapThuTu, xepTuDong } from "@/lib/quy-trinh-chung";
+import { type Buoc, type QuyTrinh, cacBuocTruoc, sapThuTu, xepTuDong } from "@/lib/quy-trinh-chung";
 export * from "@/lib/quy-trinh-chung";
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
@@ -67,10 +67,22 @@ export function lamSach(v: Record<string, unknown>): { du: Omit<QuyTrinh, "id" |
       huongDan: chu(b.huongDan, 1500),
       x: so(b.x),
       y: so(b.y),
+      dauVao: chu(b.dauVao, 500),
+      dauRa: chu(b.dauRa, 500),
+      vongSua: (Array.isArray(b.vongSua) ? (b.vongSua as Record<string, unknown>[]) : []).slice(0, 5).map((v) => ({
+        den: String(v?.den ?? ""),
+        khi: chu(v?.khi, 200),
+        toiDa: Math.max(1, Math.min(5, Math.round(Number(v?.toiDa) || 2))),
+      })),
     });
   }
   for (const b of buoc) b.sau = b.sau.filter((s) => daCo.has(s) && s !== b.id);
-  if (sapThuTu(buoc).length !== buoc.length) return { loi: "Quy trình đang nối vòng (bước A chờ B, B lại chờ A). Gỡ một mũi tên rồi lưu lại." };
+  if (sapThuTu(buoc).length !== buoc.length) return { loi: "Quy trình đang nối vòng (bước A chờ B, B lại chờ A). Muốn quay lại sửa thì dùng Vòng sửa của bước, đừng nối mũi tên ngược." };
+  // Vòng sửa chỉ được quay về bước đứng trước, mỗi bước đích một vòng
+  for (const b of buoc) {
+    const truoc = cacBuocTruoc(buoc, b.id);
+    b.vongSua = (b.vongSua ?? []).filter((v, i, ds) => truoc.has(v.den) && ds.findIndex((x) => x.den === v.den) === i);
+  }
   // Bước gửi lên chưa có vị trí (tạo bằng lệnh, không qua sơ đồ) thì tự xếp cho khỏi chồng lên nhau
   const chongNhau = new Set(buoc.map((b) => `${b.x},${b.y}`)).size < buoc.length;
   return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc } };

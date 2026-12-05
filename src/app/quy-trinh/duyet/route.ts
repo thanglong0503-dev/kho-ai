@@ -1,0 +1,35 @@
+import { ghiLuot } from "@/lib/nhat-ky-agent";
+import { docQuyTrinh } from "@/lib/quy-trinh";
+import { tuCungTrang } from "@/lib/cung-trang";
+import { cookieTuHeader, docPhien } from "@/lib/phien";
+
+// Người duyệt bấm Duyệt / Trả về trên trang Quy trình. Ghi một dòng "duyet" vào nhật ký;
+// agent đọc trạng thái lần chạy (/api/agent/lan-chay) để biết làm tiếp hay sửa theo góp ý.
+export async function POST(req: Request) {
+  const tra = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (!tuCungTrang(req)) return tra({ loi: "Yêu cầu không hợp lệ." }, 403);
+  if ((await docPhien(cookieTuHeader(req))) !== "sua") return tra({ loi: "Tài khoản này chỉ được xem." }, 403);
+  const v = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const qt = (await docQuyTrinh()).find((q) => q.id === v.duAn);
+  const b = qt?.buoc.find((x) => x.id === v.buoc);
+  const lan = typeof v.lanChay === "string" ? v.lanChay.trim().slice(0, 60) : "";
+  if (!qt || !b || !lan) return tra({ loi: "Không tìm thấy bước cần duyệt." }, 404);
+  const ok = v.duyet === true;
+  const gopY = String(v.gopY ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ").trim().slice(0, 500);
+  if (!ok && !gopY) return tra({ loi: "Trả về thì ghi góp ý để agent biết sửa gì." }, 400);
+  await ghiLuot({
+    t: Math.floor(Date.now() / 1000),
+    agent: b.agent,
+    ok,
+    giay: null,
+    chiPhi: null,
+    loi: null,
+    ghiChu: gopY || null,
+    nguon: "Hub (tài khoản sửa)",
+    lanChay: lan,
+    duAn: qt.id,
+    buoc: b.id,
+    loai: "duyet",
+  });
+  return tra({ ok: true });
+}

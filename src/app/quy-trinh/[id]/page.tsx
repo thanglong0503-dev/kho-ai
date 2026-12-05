@@ -22,7 +22,7 @@ async function ChiTiet({ params, searchParams }: { params: Promise<{ id: string 
   if (!qt) notFound();
   const nk: DongNk[] = nkTat
     .filter((l) => l.duAn === qt.id)
-    .map((l) => ({ t: l.t, agent: l.agent, ok: l.ok, giay: l.giay, loi: l.loi, ghiChu: l.ghiChu, nguon: l.nguon, link: l.link ?? null, lanChay: l.lanChay ?? null, buoc: l.buoc ?? null, gui: l.gui ?? null, loai: l.loai ?? null, token: l.token ?? null }));
+    .map((l) => ({ t: l.t, agent: l.agent, ok: l.ok, giay: l.giay, loi: l.loi, ghiChu: l.ghiChu, nguon: l.nguon, link: l.link ?? null, lanChay: l.lanChay ?? null, buoc: l.buoc ?? null, gui: l.gui ?? null, loai: l.loai ?? null, traVe: l.traVe ?? null, token: l.token ?? null }));
   return (
     <>
       <section className="py-8">

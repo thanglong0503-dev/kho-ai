@@ -29,6 +29,9 @@ export async function GET(req: Request) {
       choXong: b.sau.map((s) => ({ id: s, ten: tenBuoc.get(s) })),
       nguoiDuyet: b.duyet,
       huongDan: b.huongDan,
+      dauVao: b.dauVao ?? "",
+      dauRa: b.dauRa ?? "",
+      vongSua: (b.vongSua ?? []).map((v) => ({ ve: { id: v.den, ten: tenBuoc.get(v.den) }, khi: v.khi, toiDa: v.toiDa })),
     })),
   });
 }

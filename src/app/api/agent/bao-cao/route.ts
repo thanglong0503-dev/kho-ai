@@ -5,7 +5,8 @@ import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
 //   Authorization: Bearer dbh_...
 //   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "...",
 //     "link": "https://... hoặc đường dẫn tệp", "lanChay": "id video", "duAn": "<mã quy trình>", "buoc": "<mã bước>",
-//     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy),
+//     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy) | "duyet" (người duyệt bước, cần buoc),
+//     "traVe": "<mã bước>" (bước xong nhưng phải sửa, quay về bước đó theo vòng sửa),
 //     "token": { "vao": 12, "ra": 3400, "cacheGhi": 20000, "cacheDoc": 900000, "model": "claude-..." } }
 // chiPhi tính bằng đồng. Mỗi yêu cầu tối đa 8 KB.
 export async function POST(req: Request) {
@@ -31,6 +32,8 @@ export async function POST(req: Request) {
   const ngan = (x: unknown, max: number) => chu(x)?.trim().slice(0, max) || null;
   const gui = v.gui ? tim(String(v.gui).trim()) : undefined;
   if (v.gui && !gui) return tra({ loi: `Không có agent nhận "${String(v.gui).slice(0, 80)}" trong Sổ agent.` }, 404);
+  const loai = v.loai === "tin" ? "tin" : v.loai === "duyet" ? "duyet" : null;
+  if (loai === "duyet" && !(v.buoc && v.duAn && v.lanChay)) return tra({ loi: "Duyệt cần đủ duAn, lanChay và buoc." }, 400);
   const tk = v.token && typeof v.token === "object" ? (v.token as Record<string, unknown>) : null;
   const soNguyen = (x: unknown) => Math.round(so(x, 1e10) ?? 0);
   const token = tk
@@ -42,7 +45,7 @@ export async function POST(req: Request) {
     ok,
     giay: so(v.giay, 86400),
     chiPhi: so(v.chiPhi, 1e9),
-    loi: ok ? null : (chu(v.loi) ?? "Không ghi lý do"),
+    loi: ok || loai === "duyet" ? null : (chu(v.loi) ?? "Không ghi lý do"),
     ghiChu: chu(v.ghiChu),
     nguon: ma.ten,
     link: ngan(v.link, 500),
@@ -50,8 +53,9 @@ export async function POST(req: Request) {
     duAn: ngan(v.duAn, 60),
     buoc: ngan(v.buoc, 20),
     gui: gui?.id ?? null,
-    loai: v.loai === "tin" ? "tin" : null,
-    token: token && token.vao + token.ra + token.cacheGhi + token.cacheDoc > 0 ? token : null,
+    loai,
+    traVe: ngan(v.traVe, 20),
+    token: loai ? null : token && token.vao + token.ra + token.cacheGhi + token.cacheDoc > 0 ? token : null,
   });
   return tra({ ok: true, agent: a.ten });
 }

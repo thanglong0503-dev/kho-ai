@@ -1,7 +1,22 @@
 // Kiểu và hàm thuần của Quy trình, dùng chung cho máy chủ và trình duyệt
 
 // sau: các bước phải xong trước bước này (mũi tên đi vào). duyet: người duyệt xong mới được làm bước kế.
-export type Buoc = { id: string; ten: string; agent: string; sau: string[]; duyet: boolean; huongDan: string; x: number; y: number };
+// dauVao, dauRa: bước cần gì, giao ra gì (agent đọc; Hub tự chuyển link kết quả của bước trước sang bước sau).
+// vongSua: khi bước này kết luận phải sửa (ví dụ QC trả FIX) thì quay về bước `den`, tối đa `toiDa` vòng.
+export type VongSua = { den: string; khi: string; toiDa: number };
+export type Buoc = {
+  id: string;
+  ten: string;
+  agent: string;
+  sau: string[];
+  duyet: boolean;
+  huongDan: string;
+  x: number;
+  y: number;
+  dauVao?: string;
+  dauRa?: string;
+  vongSua?: VongSua[];
+};
 export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number };
 
 // Thứ tự làm: bước nào hết bước phải chờ thì làm trước; cùng lúc thì bước nằm trên, bên trái trước.
@@ -36,3 +51,124 @@ export function xepTuDong(buoc: Buoc[]): Buoc[] {
     return { ...b, x: t * 280, y: i * 150 };
   });
 }
+
+// Các bước đứng sau một bước (đi theo mũi tên), không gồm chính nó
+export function cacBuocSau(buoc: Buoc[], id: string): Set<string> {
+  const kq = new Set<string>();
+  const hang = [id];
+  while (hang.length) {
+    const x = hang.pop()!;
+    for (const b of buoc) {
+      if (!b.sau.includes(x) || kq.has(b.id)) continue;
+      kq.add(b.id);
+      hang.push(b.id);
+    }
+  }
+  return kq;
+}
+// Các bước đứng trước một bước: vòng sửa chỉ được quay về những bước này
+export function cacBuocTruoc(buoc: Buoc[], id: string): Set<string> {
+  const theoId = new Map(buoc.map((b) => [b.id, b]));
+  const kq = new Set<string>();
+  const hang = [id];
+  while (hang.length) {
+    for (const s of theoId.get(hang.pop()!)?.sau ?? []) {
+      if (kq.has(s)) continue;
+      kq.add(s);
+      hang.push(s);
+    }
+  }
+  return kq;
+}
+
+// ---- Trạng thái một lần chạy ----
+// Một dòng nhật ký đủ để tính trạng thái. loai "duyet": người duyệt (ok = duyệt, !ok = trả về kèm góp ý).
+// traVe: bước này xong nhưng kết luận phải sửa, quay về bước traVe (theo vòng sửa đã khai).
+export type DongLan = {
+  t: number;
+  ok: boolean;
+  buoc: string | null;
+  loai: string | null;
+  traVe?: string | null;
+  ghiChu: string | null;
+  loi: string | null;
+  link: string | null;
+};
+export type TrangThaiBuoc = "xong" | "choDuyet" | "loi" | "tiep" | "lamLai" | "cho";
+export type TinhBuoc = {
+  trangThai: TrangThaiBuoc;
+  lyDo: string | null; // vì sao phải làm lại / chờ duyệt / lỗi gì
+  ketQua: DongLan | null; // lần xong còn hiệu lực gần nhất
+  vong: Record<string, number>; // số lần đã trả về từng bước đích
+};
+
+// Đọc nhật ký của một lần chạy theo thứ tự thời gian:
+// - bước báo xong thì xong; bước báo xong kèm traVe (trong giới hạn vòng) thì bước đích và mọi bước sau nó phải làm lại;
+// - vượt số vòng thì bước đó chuyển sang chờ người quyết;
+// - người trả về một bước thì bước đó và các bước sau nó phải làm lại, kèm góp ý.
+export function tinhLanChay(buoc: Buoc[], ds: DongLan[]): Map<string, TinhBuoc> {
+  const theoId = new Map(buoc.map((b) => [b.id, b]));
+  const ten = (id: string) => theoId.get(id)?.ten ?? id;
+  type Tam = { xong: number; reset: number; loi: number; duyet: number; vuot: number; ketQua: DongLan | null; lyDo: string | null; loiMsg: string | null; tungXong: boolean; vong: Record<string, number> };
+  const st = new Map<string, Tam>(buoc.map((b) => [b.id, { xong: -1, reset: -1, loi: -1, duyet: -1, vuot: -1, ketQua: null, lyDo: null, loiMsg: null, tungXong: false, vong: {} }]));
+  const lamLai = (dich: string, i: number, lyDo: string) => {
+    for (const id of [dich, ...cacBuocSau(buoc, dich)]) {
+      const s = st.get(id)!;
+      s.reset = i;
+      s.lyDo = id === dich ? lyDo : `Làm lại vì bước "${ten(dich)}" phải sửa`;
+    }
+  };
+  const theoGio = ds.map((l, i) => ({ l, i })).sort((a, b) => a.l.t - b.l.t || a.i - b.i);
+  theoGio.forEach(({ l }, i) => {
+    const s = l.buoc ? st.get(l.buoc) : undefined;
+    if (!s || !l.buoc || l.loai === "tin") return;
+    if (l.loai === "duyet") {
+      if (l.ok) s.duyet = i;
+      else lamLai(l.buoc, i, `Người duyệt trả về: ${l.ghiChu ?? "không ghi góp ý"}`);
+      return;
+    }
+    if (!l.ok) {
+      s.loi = i;
+      s.loiMsg = l.loi;
+      return;
+    }
+    s.xong = i;
+    s.ketQua = l;
+    s.tungXong = true;
+    const v = l.traVe ? theoId.get(l.buoc)?.vongSua?.find((x) => x.den === l.traVe) : undefined;
+    if (v && st.has(v.den)) {
+      const n = (s.vong[v.den] ?? 0) + 1;
+      s.vong[v.den] = n;
+      if (n <= v.toiDa) lamLai(v.den, i, `${ten(l.buoc)} trả về (vòng ${n}/${v.toiDa}): ${l.ghiChu ?? v.khi}`);
+      else s.vuot = i;
+    }
+  });
+  const kq = new Map<string, TinhBuoc>();
+  for (const b of sapThuTu(buoc)) {
+    const s = st.get(b.id)!;
+    const conHieuLuc = s.xong > s.reset;
+    let trangThai: TrangThaiBuoc;
+    let lyDo: string | null = null;
+    if (conHieuLuc) {
+      const vuot = s.vuot === s.xong;
+      if ((b.duyet || vuot) && !(s.duyet > s.xong)) {
+        trangThai = "choDuyet";
+        lyDo = vuot ? `Đã hết số vòng sửa mà vẫn chưa đạt: người quyết duyệt cho qua hoặc trả về` : "Chờ người duyệt";
+      } else trangThai = "xong";
+    } else if (s.loi > Math.max(s.xong, s.reset)) {
+      trangThai = "loi";
+      lyDo = s.loiMsg;
+    } else if (b.sau.every((x) => kq.get(x)?.trangThai === "xong")) {
+      trangThai = s.tungXong && s.reset >= 0 ? "lamLai" : "tiep";
+      lyDo = trangThai === "lamLai" ? s.lyDo : null;
+    } else {
+      trangThai = "cho";
+      lyDo = s.reset >= 0 && s.tungXong ? s.lyDo : null;
+    }
+    kq.set(b.id, { trangThai, lyDo, ketQua: conHieuLuc ? s.ketQua : null, vong: s.vong });
+  }
+  return kq;
+}
+// Bước làm được ngay: đang chờ làm, làm lại, hoặc lỗi cần chạy lại, và mọi bước trước đã xong
+export const buocLamDuoc = (buoc: Buoc[], tinh: Map<string, TinhBuoc>) =>
+  sapThuTu(buoc).filter((b) => ["tiep", "lamLai", "loi"].includes(tinh.get(b.id)?.trangThai ?? "") && b.sau.every((x) => tinh.get(x)?.trangThai === "xong"));
