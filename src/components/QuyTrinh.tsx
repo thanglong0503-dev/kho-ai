@@ -20,7 +20,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useDuocSua } from "@/components/ChiNguoiSua";
-import { type Buoc, type QuyTrinh, type TinhBuoc, type TrangThaiBuoc, buocLamDuoc, cacBuocTruoc, sapThuTu, tinhLanChay, xepTuDong } from "@/lib/quy-trinh-chung";
+import { type Buoc, type Lich, type QuyTrinh, type TinhBuoc, type TrangThaiBuoc, buocLamDuoc, cacBuocTruoc, sapThuTu, tinhLanChay, xepTuDong } from "@/lib/quy-trinh-chung";
 import { type Token, congToken, docSoToken, tokenMoi } from "@/lib/token-chung";
 
 export type AgentGon = { id: string; ten: string; nhom: string; trangThai: string };
@@ -42,6 +42,8 @@ export type DongNk = {
   token: Token | null;
 };
 
+// Một việc trong hộp việc (rút gọn gửi xuống trình duyệt)
+export type ViecGon = { id: string; t: number; lanChay: string; deBai: string; nguon: string; trangThai: string; xong?: number; ketQua?: string };
 type NutData = { b: Buoc };
 type NutBuoc = Node<NutData, "buoc">;
 
@@ -134,13 +136,14 @@ function gomLanChay(nk: DongNk[]) {
   return [...m].map(([ma, ds]) => ({ ma, ds: ds.sort((a, b) => a.t - b.t) })).sort((a, b) => b.ds[b.ds.length - 1].t - a.ds[a.ds.length - 1].t);
 }
 
-export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: AgentGon[]; nk: DongNk[]; lanDau: string | null }) {
+export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec }: { qt: QuyTrinh; agent: AgentGon[]; nk: DongNk[]; lanDau: string | null; viec: ViecGon[] }) {
   const duocSua = useDuocSua();
   const router = useRouter();
   const [nodes, setNodes, onNodesChange] = useNodesState<NutBuoc>(qt.buoc.map(thanhNut));
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(thanhCanh(qt.buoc));
   const [ten, setTen] = useState(qt.ten);
   const [moTa, setMoTa] = useState(qt.moTa);
+  const [lich, setLich] = useState<Lich>(qt.lich ?? { bat: false, thu: [1], gio: 8, deBai: "" });
   const [doi, setDoi] = useState(false);
   const [dang, setDang] = useState(false);
   const [baoLoi, setBaoLoi] = useState<string | null>(null);
@@ -212,7 +215,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
   const luu = async () => {
     setDang(true);
     setBaoLoi(null);
-    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, ten, moTa, buoc: buocHien }) });
+    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, ten, moTa, buoc: buocHien, lich }) });
     const kq = (await r.json().catch(() => ({}))) as { loi?: string };
     setDang(false);
     if (!r.ok) return setBaoLoi(kq.loi ?? "Chưa lưu được, thử lại sau.");
@@ -371,6 +374,15 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
                   className={o}
                 />
               </label>
+              <SuaLich
+                lich={lich}
+                sua={(x) => {
+                  setLich({ ...lich, ...x });
+                  setDoi(true);
+                }}
+                o={o}
+                nhan={nhan}
+              />
               <p className="text-[13px] text-chu-phu">Bấm vào một bước trên sơ đồ để sửa tên, agent, điểm duyệt, lời dặn, đầu vào, đầu ra và vòng sửa.</p>
               <p className="text-[12px] text-chu-phu">
                 Mã quy trình (agent dùng để đọc): <code className="rounded bg-nen-noi px-1">{qt.id}</code>
@@ -385,6 +397,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
         </aside>
       </div>
 
+      <HopViec qtId={qt.id} viec={viec} duocSua={duocSua} chonLan={chonLan} />
       <HoiThoai
         qtId={qt.id}
         buoc={buocHien}
@@ -400,6 +413,109 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
         tokenBuoc={tokenBuoc}
       />
     </BoiCanh.Provider>
+  );
+}
+
+const TEN_THU = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+// Lịch tự giao việc định kỳ cho quy trình (bộ chạy nền nhận ở lần thức dậy sau giờ hẹn)
+function SuaLich({ lich, sua, o, nhan }: { lich: Lich; sua: (x: Partial<Lich>) => void; o: string; nhan: string }) {
+  return (
+    <div className="rounded-md border border-vien p-3">
+      <label className="flex items-center gap-2 text-[14px] font-semibold">
+        <input type="checkbox" checked={lich.bat} onChange={(e) => sua({ bat: e.target.checked })} />
+        Tự giao việc theo lịch
+      </label>
+      {lich.bat && (
+        <div className="mt-2 space-y-2">
+          <div className="flex flex-wrap gap-1">
+            {TEN_THU.map((t, i) => (
+              <button
+                key={t}
+                onClick={() => sua({ thu: lich.thu.includes(i) ? lich.thu.filter((x) => x !== i) : [...lich.thu, i].sort() })}
+                className={`rounded px-2 py-1 text-[12px] font-semibold ${lich.thu.includes(i) ? "bg-nhan text-white" : "bg-nen-noi text-chu-phu"}`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <label className="flex items-center gap-2 text-[13px]">
+            Lúc
+            <input type="number" min={0} max={23} value={lich.gio} onChange={(e) => sua({ gio: Math.max(0, Math.min(23, Number(e.target.value) || 0)) })} className={`${o} w-16`} />
+            giờ (giờ Việt Nam)
+          </label>
+          <label className="block">
+            <span className={nhan}>Đề bài mỗi lần</span>
+            <textarea rows={2} value={lich.deBai} onChange={(e) => sua({ deBai: e.target.value })} className={o} placeholder="Ví dụ: soát lại phí và lãi margin của TCBS" />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const CHU_VIEC: Record<string, { chu: string; mau: string }> = {
+  cho: { chu: "Chờ bộ chạy", mau: "bg-cam-nen text-cam-dam" },
+  dang: { chu: "Đang làm", mau: "bg-[#e8f0fb] text-nhan" },
+  xong: { chu: "Đã làm", mau: "bg-[#e8f5ee] text-[#1b9e57]" },
+  loi: { chu: "Lỗi", mau: "bg-[#fbeaea] text-[#d93a3a]" },
+};
+const NGUON_VIEC: Record<string, string> = { giao: "Giao trên Hub", duyet: "Sau khi duyệt", lich: "Theo lịch" };
+
+// Hộp việc: giao việc mới và xem bộ chạy nền đã nhận / làm tới đâu
+function HopViec({ qtId, viec, duocSua, chonLan }: { qtId: string; viec: ViecGon[]; duocSua: boolean; chonLan: (ma: string) => void }) {
+  const router = useRouter();
+  const [deBai, setDeBai] = useState("");
+  const [ma, setMa] = useState("");
+  const [dang, setDang] = useState(false);
+  const [bao, setBao] = useState<string | null>(null);
+  const giao = async () => {
+    const d = new Date();
+    const hai = (n: number) => String(n).padStart(2, "0");
+    const lanChay = ma.trim() || `${qtId.slice(0, 20)}-${hai(d.getDate())}${hai(d.getMonth() + 1)}-${hai(d.getHours())}${hai(d.getMinutes())}`;
+    setDang(true);
+    setBao(null);
+    const r = await fetch("/quy-trinh/giao-viec", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ duAn: qtId, deBai, lanChay }) });
+    const kq = (await r.json().catch(() => ({}))) as { loi?: string; lanChay?: string };
+    setDang(false);
+    if (!r.ok) return setBao(kq.loi ?? "Chưa giao được, thử lại.");
+    setDeBai("");
+    setMa("");
+    setBao(`Đã giao việc ${kq.lanChay}. Bộ chạy trên máy sẽ nhận ở lần thức dậy kế tiếp.`);
+    router.refresh();
+  };
+  return (
+    <section className="mt-8 rounded-xl border border-vien p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-bold">Hộp việc</h2>
+        <p className="text-[13px] text-chu-phu">Bộ chạy nền trên máy thức dậy định kỳ, nhận việc ở đây và làm tới bước cần duyệt.</p>
+      </div>
+      {duocSua && (
+        <div className="mt-3 grid gap-2 md:grid-cols-[1fr_220px_auto]">
+          <textarea rows={2} value={deBai} onChange={(e) => setDeBai(e.target.value)} placeholder="Đề bài, ví dụ: Khảo sát SSI, phí giao dịch trực tuyến so với MAS" className="rounded-md border border-vien bg-nen px-3 py-2 text-[14px] outline-none focus:border-nhan" />
+          <input value={ma} onChange={(e) => setMa(e.target.value)} placeholder="Mã lần chạy (bỏ trống tự đặt)" className="h-fit rounded-md border border-vien bg-nen px-3 py-2 text-[14px] outline-none focus:border-nhan" />
+          <button disabled={dang || !deBai.trim()} onClick={giao} className="h-fit rounded-md bg-nhan px-5 py-2 text-[14px] font-semibold text-white hover:bg-nhan-dam disabled:opacity-40">
+            {dang ? "Đang giao…" : "Giao việc"}
+          </button>
+        </div>
+      )}
+      {bao && <p className="mt-2 text-[13px] text-chu-phu">{bao}</p>}
+      <ul className="mt-3 space-y-1.5">
+        {viec.map((v) => (
+          <li key={v.id} className="flex flex-wrap items-start gap-x-3 gap-y-1 border-t border-vien pt-2 text-[13px]">
+            <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${CHU_VIEC[v.trangThai]?.mau ?? ""}`}>{CHU_VIEC[v.trangThai]?.chu ?? v.trangThai}</span>
+            <button onClick={() => chonLan(v.lanChay)} className="font-semibold text-nhan hover:underline">
+              {v.lanChay}
+            </button>
+            <span className="text-chu-phu">
+              {NGUON_VIEC[v.nguon] ?? v.nguon} · {gio(v.t)}
+            </span>
+            <span className="basis-full whitespace-pre-wrap">{v.deBai}</span>
+            {v.ketQua && <span className="basis-full text-chu-phu">Kết quả: {v.ketQua}</span>}
+          </li>
+        ))}
+        {!viec.length && <li className="text-[14px] text-chu-phu">Chưa có việc nào.</li>}
+      </ul>
+    </section>
   );
 }
 

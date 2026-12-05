@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BanVeQuyTrinh, type DongNk } from "@/components/QuyTrinh";
+import { dsViec } from "@/lib/hop-viec";
 import { BA_MUOI_NGAY, docNhatKyGanDay } from "@/lib/nhat-ky-agent";
 import { docQuyTrinh } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
@@ -18,6 +19,7 @@ async function ChiTiet({ params, searchParams }: { params: Promise<{ id: string 
   const { id } = await params;
   const { lan } = await searchParams;
   const [ds, agent, nkTat] = await Promise.all([docQuyTrinh(), docSoAgent(), docNhatKyGanDay(BA_MUOI_NGAY)]);
+  const viec = (await dsViec(id)).slice(0, 15).map((v) => ({ id: v.id, t: v.t, lanChay: v.lanChay, deBai: v.deBai, nguon: v.nguon, trangThai: v.trangThai, xong: v.xong, ketQua: v.ketQua }));
   const qt = ds.find((q) => q.id === id);
   if (!qt) notFound();
   const nk: DongNk[] = nkTat
@@ -35,7 +37,7 @@ async function ChiTiet({ params, searchParams }: { params: Promise<{ id: string 
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">{qt.ten}</h1>
         {qt.moTa && <p className="mt-2 max-w-3xl text-chu-phu">{qt.moTa}</p>}
       </section>
-      <BanVeQuyTrinh key={qt.ngay} qt={qt} agent={agent.map((a) => ({ id: a.id, ten: a.ten, nhom: a.nhom, trangThai: a.trangThai }))} nk={nk} lanDau={typeof lan === "string" ? lan : null} />
+      <BanVeQuyTrinh key={qt.ngay} qt={qt} agent={agent.map((a) => ({ id: a.id, ten: a.ten, nhom: a.nhom, trangThai: a.trangThai }))} nk={nk} lanDau={typeof lan === "string" ? lan : null} viec={viec} />
     </>
   );
 }

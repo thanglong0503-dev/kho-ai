@@ -85,7 +85,15 @@ export function lamSach(v: Record<string, unknown>): { du: Omit<QuyTrinh, "id" |
   }
   // Bước gửi lên chưa có vị trí (tạo bằng lệnh, không qua sơ đồ) thì tự xếp cho khỏi chồng lên nhau
   const chongNhau = new Set(buoc.map((b) => `${b.x},${b.y}`)).size < buoc.length;
-  return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc } };
+  const l = (v.lich ?? {}) as Record<string, unknown>;
+  const lich = {
+    bat: l.bat === true,
+    thu: Array.isArray(l.thu) ? [...new Set((l.thu as unknown[]).map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x <= 6))].sort() : [],
+    gio: Math.max(0, Math.min(23, Math.round(Number(l.gio) || 8))),
+    deBai: chu(l.deBai, 500),
+  };
+  if (lich.bat && (!lich.thu.length || !lich.deBai)) return { loi: "Lịch tự chạy cần chọn ít nhất một ngày và ghi đề bài." };
+  return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc, lich } };
 }
 
 // Thêm (id null) hoặc sửa. Trả về mã quy trình.

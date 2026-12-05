@@ -17,7 +17,23 @@ export type Buoc = {
   dauRa?: string;
   vongSua?: VongSua[];
 };
-export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number };
+// lich: tự giao việc định kỳ (giờ Việt Nam). thu: 0 = Chủ nhật … 6 = thứ Bảy.
+export type Lich = { bat: boolean; thu: number[]; gio: number; deBai: string };
+export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number; lich?: Lich };
+
+// Lần đến hạn gần nhất của lịch, tính tới thời điểm `bay` (giây). Việt Nam là UTC+7, không đổi giờ mùa hè.
+export function lanDenHan(lich: Lich | undefined, bay: number): number | null {
+  if (!lich?.bat || !lich.thu.length) return null;
+  const LECH = 7 * 3600;
+  const ngayVN = Math.floor((bay + LECH) / 86400);
+  for (let lui = 0; lui <= 7; lui++) {
+    const ngay = ngayVN - lui;
+    const thu = (ngay + 4) % 7; // 1/1/1970 là thứ Năm
+    const luc = ngay * 86400 + lich.gio * 3600 - LECH;
+    if (lich.thu.includes(thu) && luc <= bay) return luc;
+  }
+  return null;
+}
 
 // Thứ tự làm: bước nào hết bước phải chờ thì làm trước; cùng lúc thì bước nằm trên, bên trái trước.
 // Trả về ít bước hơn đầu vào nghĩa là quy trình có vòng.
