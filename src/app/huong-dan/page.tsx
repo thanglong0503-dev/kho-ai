@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 function Buoc({ so, tieuDe, children }: { so: number; tieuDe: string; children: React.ReactNode }) {
   return (
     <li className="flex gap-4">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-nhan text-[14px] font-bold text-white">{so}</span>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-cam text-[14px] font-bold text-black">{so}</span>
       <div className="min-w-0 flex-1 pb-6">
         <p className="font-semibold">{tieuDe}</p>
         <div className="mt-1.5 space-y-2 text-[14px] text-chu-phu">{children}</div>
@@ -25,8 +25,8 @@ export default function HuongDan() {
   return (
     <div className="max-w-3xl">
       <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Hướng dẫn</p>
-        <h1 className="mt-2 text-4xl leading-[1.2] font-bold">Cài skill cho Claude</h1>
+        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Hướng dẫn</p>
+        <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Cài skill cho Claude</h1>
         <p className="mt-3 text-chu-phu">
           Skill là một thư mục có tệp SKILL.md hướng dẫn Claude cách làm một việc. Claude chỉ đọc skill khi việc đang làm khớp với mô tả của skill,
           nên cài nhiều skill không làm Claude chậm đi.
@@ -89,7 +89,7 @@ export default function HuongDan() {
       <ol className="mt-5">
         <Buoc so={1} tieuDe="Claude Code: chép prompt cài">
           <p>
-            Mở một skill trong mục <Link href="/kho-skill#mien-phi" className="text-nhan underline">Skill miễn phí</Link>, bấm <b>Chép prompt</b>, dán
+            Mở một skill trong mục <Link href="/kho-skill?nguon=mien-phi" className="text-nhan underline">Skill miễn phí</Link>, bấm <b>Chép prompt</b>, dán
             vào khung chat của Claude Code. Claude tự tải skill từ kho gốc trên GitHub và đặt vào <code>~/.claude/skills/</code>.
           </p>
         </Buoc>

@@ -12,7 +12,7 @@ export function TabQuanLy({ tab }: { tab: { ma: string; ten: string; so: number;
             key={t.ma}
             type="button"
             onClick={() => setChon(t.ma)}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap ${chon === t.ma ? "border-nhan text-nhan" : "border-transparent text-chu-phu hover:text-chu"}`}
+            className={`-mb-px border-b-2 px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap ${chon === t.ma ? "border-cam text-nhan" : "border-transparent text-chu-phu hover:text-chu"}`}
           >
             {t.ten} <span className="font-normal">· {t.so}</span>
           </button>

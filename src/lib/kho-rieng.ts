@@ -11,16 +11,19 @@ export const CAC_MUC: Muc[] = ["bao-cao", "tai-lieu", "data"];
 // chiaSe: mã link công khai /chia-se/<mã> khi người quản trị bật chia sẻ; không có là chỉ người đăng nhập mới xem
 // thuMuc: thư mục / chủ đề để lọc và tra cứu (ví dụ "Backtest", "Margin & phí"); null là "Chưa phân loại"
 export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null; thuMuc?: string | null };
-export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRieng[]; "tai-lieu": TepRieng[]; data: TepRieng[] };
+// cayThuMuc: thư mục người quản trị tạo sẵn cho từng mục (giữ cả thư mục đang trống)
+export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRieng[]; "tai-lieu": TepRieng[]; data: TepRieng[]; cayThuMuc: Record<Muc, string[]> };
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP_MUC_LUC = path.join(THU_MUC, "muc-luc.json");
 const duongTep = (id: string) => path.join(THU_MUC, "tep", id);
-const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [] });
+const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [], cayThuMuc: { "bao-cao": [], "tai-lieu": [], data: [] } });
 
 export async function docMucLuc(): Promise<MucLuc> {
   try {
-    return { ...rong(), ...(JSON.parse(await readFile(TEP_MUC_LUC, "utf8")) as MucLuc) };
+    const doc = JSON.parse(await readFile(TEP_MUC_LUC, "utf8")) as Partial<MucLuc>;
+    const r = rong();
+    return { ...r, ...doc, cayThuMuc: { ...r.cayThuMuc, ...(doc.cayThuMuc ?? {}) } };
   } catch {
     return rong();
   }
@@ -61,6 +64,8 @@ export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: str
     let cu: TepRieng | null = null;
     if (muc === "kpi") {
       cu = ml.kpi;
+      // Cập nhật bảng mới vẫn giữ link chia sẻ cũ
+      tep.chiaSe = cu?.chiaSe ?? null;
       ml.kpi = tep;
     } else {
       // Trùng tên trong cùng mục thì coi là thay bản mới: giữ link chia sẻ cũ (link đã gửi mở ra bản mới),
@@ -124,8 +129,7 @@ export async function docTep(id: string): Promise<{ tep: TepRieng; muc: Muc | "k
 export function datChiaSe(id: string, bat: boolean) {
   return lanLuot(async () => {
     const ml = await docMucLuc();
-    // Bảng KPI có số liệu khách hàng nên không bao giờ cho link công khai
-    const tep = CAC_MUC.flatMap((m) => ml[m]).find((t) => t.id === id);
+    const tep = tatCaTep(ml).find((t) => t.id === id);
     if (!tep) return null;
     tep.chiaSe = bat ? (tep.chiaSe ?? randomBytes(12).toString("base64url")) : null;
     await ghiMucLuc(ml);
@@ -136,11 +140,49 @@ export function datChiaSe(id: string, bat: boolean) {
 export async function docTepChiaSe(ma: string) {
   if (!/^[A-Za-z0-9_-]{16}$/.test(ma)) return null;
   const ml = await docMucLuc();
-  // Chỉ tìm trong các mục chia sẻ được: KPI không bao giờ có link công khai
-  const tep = CAC_MUC.flatMap((m) => ml[m]).find((t) => t.chiaSe === ma);
+  const tep = tatCaTep(ml).find((t) => t.chiaSe === ma);
   return tep ? docTep(tep.id) : null;
 }
 
-// Mọi thư mục đang dùng (để gợi ý khi tải lên và sửa)
-export const dsThuMuc = (ml: MucLuc) =>
-  [...new Set(CAC_MUC.flatMap((m) => ml[m].map((t) => t.thuMuc).filter((x): x is string => !!x)))].sort((a, b) => a.localeCompare(b, "vi"));
+const sapTen = (a: string, b: string) => a.localeCompare(b, "vi");
+
+// Mọi thư mục đang dùng ở mọi mục (để gợi ý khi tải lên)
+export const dsThuMuc = (ml: MucLuc) => [...new Set(CAC_MUC.flatMap((m) => thuMucCua(ml, m)))].sort(sapTen);
+
+// Thư mục của một mục: thư mục tạo sẵn (kể cả trống) và thư mục đang có tệp
+export const thuMucCua = (ml: MucLuc, muc: Muc) =>
+  [...new Set([...(ml.cayThuMuc[muc] ?? []), ...ml[muc].map((t) => t.thuMuc).filter((x): x is string => !!x)])].sort(sapTen);
+
+export function taoThuMuc(muc: Muc, ten: string) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    if (thuMucCua(ml, muc).some((x) => x.toLowerCase() === ten.toLowerCase())) return false;
+    ml.cayThuMuc[muc] = [...(ml.cayThuMuc[muc] ?? []), ten];
+    await ghiMucLuc(ml);
+    return true;
+  });
+}
+
+// Đổi tên thư mục: đổi luôn trên mọi tệp trong thư mục đó
+export function doiTenThuMuc(muc: Muc, cu: string, moi: string) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    if (!thuMucCua(ml, muc).includes(cu)) return false;
+    if (cu.toLowerCase() !== moi.toLowerCase() && thuMucCua(ml, muc).some((x) => x.toLowerCase() === moi.toLowerCase())) return false;
+    ml.cayThuMuc[muc] = [...new Set((ml.cayThuMuc[muc] ?? []).map((x) => (x === cu ? moi : x)).concat(moi))];
+    for (const t of ml[muc]) if (t.thuMuc === cu) t.thuMuc = moi;
+    await ghiMucLuc(ml);
+    return true;
+  });
+}
+
+// Xoá thư mục: KHÔNG xoá tệp, các tệp bên trong chuyển về "Chưa phân loại"
+export function xoaThuMuc(muc: Muc, ten: string) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    ml.cayThuMuc[muc] = (ml.cayThuMuc[muc] ?? []).filter((x) => x !== ten);
+    for (const t of ml[muc]) if (t.thuMuc === ten) t.thuMuc = null;
+    await ghiMucLuc(ml);
+    return true;
+  });
+}

@@ -46,7 +46,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
   }
 
   return (
-    <div className="rounded-3xl bg-nen-phu p-5 sm:p-6">
+    <div className="rounded-xl bg-nen-phu p-5 sm:p-6">
       <h2 className="text-lg font-bold">Tải tệp lên</h2>
       <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {MUC.map((m) => (
@@ -58,7 +58,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
               setTep([]);
               if (oChon.current) oChon.current.value = "";
             }}
-            className={`rounded-2xl border p-3 text-left ${muc === m.ma ? "border-nhan bg-nhan-nhat" : "border-vien bg-nen hover:border-nhan/40"}`}
+            className={`rounded-lg border p-3 text-left ${muc === m.ma ? "border-nhan bg-nhan-nhat" : "border-vien bg-nen hover:border-nhan/40"}`}
           >
             <p className={`font-semibold ${muc === m.ma ? "text-nhan" : ""}`}>{m.ten}</p>
             <p className="text-[12px] text-chu-phu">{m.goiY}</p>
@@ -77,7 +77,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
           setKeo(false);
           setTep(Array.from(e.dataTransfer.files));
         }}
-        className={`mt-3 cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center ${keo ? "border-nhan bg-nhan-nhat" : "border-vien bg-nen"}`}
+        className={`mt-3 cursor-pointer rounded-lg border-2 border-dashed p-6 text-center ${keo ? "border-nhan bg-nhan-nhat" : "border-vien bg-nen"}`}
       >
         <input
           ref={oChon}
@@ -117,7 +117,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
         <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
           <span className="py-1 text-chu-phu">Thư mục đang có:</span>
           {dsThuMuc.map((x) => (
-            <button key={x} type="button" onClick={() => setThuMuc(x)} className={`rounded-full px-2.5 py-1 font-semibold ${thuMuc === x ? "bg-nhan text-white" : "bg-nen text-chu-phu hover:text-nhan"}`}>
+            <button key={x} type="button" onClick={() => setThuMuc(x)} className={`rounded-md px-2.5 py-1 font-semibold ${thuMuc === x ? "bg-nhan text-white" : "bg-nen text-chu-phu hover:text-nhan"}`}>
               {x}
             </button>
           ))}
@@ -128,7 +128,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
           type="button"
           onClick={gui}
           disabled={!tep.length || dangGui}
-          className="rounded-full bg-nhan px-6 py-2.5 font-semibold text-white hover:bg-nhan-dam disabled:opacity-50"
+          className="rounded-md bg-nhan px-6 py-2.5 font-semibold text-white hover:bg-nhan-dam disabled:opacity-50"
         >
           {dangGui ? "Đang tải lên…" : "Lưu vào kho"}
         </button>

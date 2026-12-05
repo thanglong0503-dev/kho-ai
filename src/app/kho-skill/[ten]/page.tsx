@@ -37,7 +37,7 @@ export default async function TrangSkill({ params }: PageProps<"/kho-skill/[ten]
       <CachCai ten={s.ten} dungLuong={dungLuong(s.dungLuongZip)} />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_280px]">
-        <article className="bai-viet min-w-0 rounded-3xl border border-vien p-6 sm:p-8">
+        <article className="bai-viet min-w-0 rounded-xl border border-vien p-6 sm:p-8">
           <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Nội dung SKILL.md</p>
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>

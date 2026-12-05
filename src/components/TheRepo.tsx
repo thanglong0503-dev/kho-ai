@@ -25,12 +25,12 @@ export function TheRepo({ r }: { r: Repo }) {
     <Link
       href={`/kho-repo/${r.duong}`}
       prefetch={false}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-vien bg-nen transition hover:-translate-y-0.5 hover:border-nhan"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-vien bg-nen transition hover:-translate-y-0.5 hover:border-nhan"
     >
       <AnhRepo ten={r.ten} className="border-b border-vien" />
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <span className="rounded-full bg-nhan-nhat px-2.5 py-0.5 text-[12px] font-medium text-nhan">{tenChuDe(r.chuDe)}</span>
+          <span className="rounded-md bg-nhan-nhat px-2.5 py-0.5 text-[12px] font-medium text-nhan">{tenChuDe(r.chuDe)}</span>
           <span className="text-[13px] font-semibold whitespace-nowrap text-sao so">★ {saoGon(r.sao)}</span>
         </div>
         <p className="mt-2 break-all">

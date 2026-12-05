@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
-/* Màu theo giao diện sáng/tối; mặc định theo máy, có thể ép bằng data-theme */
-/* Tông cam trắng của Digital Business Hub (giống Vibe Host): nền trắng, nhấn cam đậm */
+/* Design token MAS (đồng bộ với deck, bảng, PDF của phòng): navy cho thao tác chính, cam cho điểm nhấn thương hiệu.
+   Không gradient, không tím/hồng; xanh lá / đỏ chỉ dùng cho số tăng giảm. */
 :root {
   --nen: #ffffff;
-  --nen-phu: #f7f7f8;
-  --nen-noi: #efeff1;
-  --chu: #18181b;
-  --chu-phu: #62626b;
-  --vien: #e7e7ea;
-  --nhan: #cf3e00;
-  --nhan-dam: #a83200;
-  --nhan-nhat: #fff1ea;
-  --sao: #c98a00;
+  --nen-phu: #f4f5f7;   /* nen-the-2 */
+  --nen-noi: #eceff4;   /* nen-the */
+  --chu: #000000;       /* den: tiêu đề */
+  --chu-phu: #48535b;   /* chu-phu: thân bài */
+  --xam-chu: #80878d;   /* chú thích, nguồn */
+  --vien: #e5e4e1;      /* ke */
+  --vien-ro: #cdcecb;   /* vien */
+  --nhan: #043b72;      /* navy */
+  --nhan-dam: #032f5b;
+  --nhan-nhat: #eceff4;
+  --cam: #f58220;
+  --cam-dam: #cb6015;
+  --cam-nhat: #f0b26b;
+  --cam-nen: #fff4ea;
+  --sao: #cb6015;
 }
 
 @theme inline {
@@ -26,7 +32,13 @@
   --color-nhan-nhat: var(--nhan-nhat);
   --color-nhan-dam: var(--nhan-dam);
   --color-sao: var(--sao);
-  --font-sans: var(--font-inter);
+  --color-xam-chu: var(--xam-chu);
+  --color-vien-ro: var(--vien-ro);
+  --color-cam: var(--cam);
+  --color-cam-dam: var(--cam-dam);
+  --color-cam-nhat: var(--cam-nhat);
+  --color-cam-nen: var(--cam-nen);
+  --font-sans: var(--font-noto);
 }
 
 html { color-scheme: light; }

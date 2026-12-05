@@ -17,7 +17,7 @@ export function NutXoa({ id, ten }: { id: string; ten: string }) {
         if (r.ok) router.refresh();
         else alert("Chưa xoá được, thử lại sau.");
       }}
-      className="rounded-full px-3 py-1.5 text-[13px] font-semibold text-chu-phu hover:bg-nhan-nhat hover:text-nhan disabled:opacity-50"
+      className="rounded-md px-3 py-1.5 text-[13px] font-semibold text-chu-phu hover:bg-nhan-nhat hover:text-nhan disabled:opacity-50"
     >
       {dang ? "Đang xoá…" : "Xoá"}
     </button>

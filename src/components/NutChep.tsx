@@ -27,7 +27,7 @@ export function DongLenh({ lenh }: { lenh: string }) {
 export function KhoiChep({ noiDung, nhan = "Chép prompt" }: { noiDung: string; nhan?: string }) {
   const [daChep, setDaChep] = useState(false);
   return (
-    <div className="overflow-hidden rounded-2xl border border-vien">
+    <div className="overflow-hidden rounded-lg border border-vien">
       <div className="flex items-center justify-between gap-3 border-b border-vien bg-nen-phu px-4 py-2">
         <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Prompt cài</span>
         <button
@@ -37,7 +37,7 @@ export function KhoiChep({ noiDung, nhan = "Chép prompt" }: { noiDung: string; 
               setTimeout(() => setDaChep(false), 1500);
             });
           }}
-          className="rounded-full bg-nhan px-4 py-1.5 text-[13px] font-semibold text-nen hover:opacity-90"
+          className="rounded-md bg-nhan px-4 py-1.5 text-[13px] font-semibold text-nen hover:opacity-90"
         >
           {daChep ? "Đã chép" : nhan}
         </button>

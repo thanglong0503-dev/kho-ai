@@ -13,9 +13,9 @@ function TheNhanh({ n }: { n: Nhanh }) {
   return (
     <Link
       href={n.href}
-      className={`group flex min-w-0 flex-col rounded-3xl p-6 transition-colors ${n.noiBat ? "bg-nhan text-white hover:bg-nhan-dam" : "bg-nen-phu hover:bg-nhan-nhat"}`}
+      className={`group flex min-w-0 flex-col rounded-xl p-6 transition-colors ${n.noiBat ? "border-t-4 border-cam bg-nhan text-white hover:bg-nhan-dam" : "border-t-4 border-transparent bg-nen-phu hover:border-cam hover:bg-nen-noi"}`}
     >
-      <p className={`text-[12px] font-semibold tracking-wider uppercase ${n.noiBat ? "text-white/80" : "text-chu-phu"}`}>{n.nhom}</p>
+      <p className={`text-[12px] font-semibold tracking-wider uppercase ${n.noiBat ? "text-cam-nhat" : "text-cam-dam"}`}>{n.nhom}</p>
       <p className="mt-1 text-xl font-bold">{n.ten}</p>
       <p className="so mt-4 text-4xl font-bold">{n.so}</p>
       <p className={`mt-1 text-[14px] ${n.noiBat ? "text-white/85" : "text-chu-phu"}`}>{n.moTa}</p>
@@ -45,15 +45,9 @@ export default function TrangChu() {
   ];
   return (
     <>
-      <section className="py-12 sm:py-16">
-        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Team Digital Business</p>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-[1.2] font-bold sm:text-5xl">
-          Một trung tâm cho <span className="text-nhan">mọi thứ của team</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-[17px] text-chu-phu">
-          KPI kinh doanh, báo cáo và dashboard, kho skill và repo AI, tài liệu nội bộ và dữ liệu, gom về một chỗ. Chọn một nhánh bên dưới để bắt đầu.
-        </p>
-      </section>
+      <div className="flex items-end justify-between gap-3 pt-8 pb-4">
+        <h1 className="text-xl font-bold">Trung tâm</h1>
+      </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {nhanh.map((n) => (

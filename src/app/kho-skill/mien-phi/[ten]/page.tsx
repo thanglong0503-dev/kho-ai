@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/kho-skill/mien-ph
 
 function Muc({ ten, children }: { ten: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-vien p-5 sm:p-6">
+    <section className="rounded-lg border border-vien p-5 sm:p-6">
       <h2 className="text-lg font-bold">{ten}</h2>
       <div className="mt-3 text-[15px]">{children}</div>
     </section>
@@ -51,7 +51,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
   return (
     <>
       <nav className="pt-6 text-[14px] text-chu-phu">
-        <Link href="/kho-skill#mien-phi" className="hover:text-chu">
+        <Link href="/kho-skill?nguon=mien-phi" className="hover:text-chu">
           ← Tất cả skill miễn phí
         </Link>
       </nav>
@@ -59,13 +59,13 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-6">
           <header>
-            <p className="text-[12px] font-semibold tracking-wider text-nhan uppercase">{s.nhom}</p>
+            <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">{s.nhom}</p>
             <h1 className="mt-2 text-3xl leading-[1.2] font-bold sm:text-4xl">{s.tieuDe}</h1>
             <p className="mt-3 text-[17px] text-chu-phu">{s.moTa}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
-              <span className="rounded-full bg-nhan-nhat px-3 py-1 font-semibold text-nhan">Miễn phí</span>
-              <span className="rounded-full border border-vien px-3 py-1 font-mono">Skill {s.ten}</span>
-              <span className="rounded-full border border-vien px-3 py-1">Dùng với {s.dungVoi.join(", ")}</span>
+              <span className="rounded-md bg-nhan-nhat px-3 py-1 font-semibold text-nhan">Miễn phí</span>
+              <span className="rounded-md border border-vien px-3 py-1 font-mono">Skill {s.ten}</span>
+              <span className="rounded-md border border-vien px-3 py-1">Dùng với {s.dungVoi.join(", ")}</span>
             </div>
           </header>
 
@@ -75,12 +75,12 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
               Dán vào khung chat của Claude Code. Skill do bên thứ ba viết, nên xem qua mã nguồn trước khi cho AI chạy trên dữ liệu quan trọng.
             </p>
             {coApp && s.zip && (
-              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-nen-phu p-4">
+              <div className="flex flex-wrap items-center gap-3 rounded-lg bg-nen-phu p-4">
                 <div className="min-w-0 flex-1 basis-60 text-[14px]">
                   <p className="font-semibold">Dùng ứng dụng Claude (claude.ai, Claude Desktop)?</p>
                   <p className="text-chu-phu">Tải zip rồi vào Customize → Skills → tải skill lên. Zip đã kèm giấy phép và ghi nguồn.</p>
                 </div>
-                <a href={`/tai-ngoai/${s.ten}.zip`} download className="rounded-full bg-nhan px-5 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white">
+                <a href={`/tai-ngoai/${s.ten}.zip`} download className="rounded-md bg-nhan px-5 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white">
                   Tải {s.ten}.zip · {dungLuong(s.zip.dungLuong)}
                 </a>
               </div>
@@ -95,7 +95,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                 ["Dán prompt hoặc tải zip", "Rồi giao việc bằng tiếng Việt như bình thường."],
               ].map(([a, b], i) => (
                 <li key={a} className="rounded-xl bg-nen-phu p-4">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-nhan text-[13px] font-bold text-white">{i + 1}</span>
+                  <span className="grid h-7 w-7 place-items-center rounded-md bg-cam text-[13px] font-bold text-black">{i + 1}</span>
                   <p className="mt-2 font-semibold">{a}</p>
                   <p className="text-[14px] text-chu-phu">{b}</p>
                 </li>
@@ -114,7 +114,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
           <Muc ten="Hợp với">
             <ul className="flex flex-wrap gap-2">
               {s.hopVoi.map((h) => (
-                <li key={h} className="rounded-full bg-nen-phu px-3 py-1 text-[14px]">
+                <li key={h} className="rounded-md bg-nen-phu px-3 py-1 text-[14px]">
                   {h}
                 </li>
               ))}
@@ -143,7 +143,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                 <p className="mt-2">{s.viDu.go}</p>
               </div>
               <div className="rounded-xl bg-nhan-nhat p-4">
-                <p className="text-[12px] font-semibold tracking-wider text-nhan uppercase">Bạn nhận về</p>
+                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bạn nhận về</p>
                 <p className="mt-2 font-semibold">{s.viDu.nhan}</p>
                 <ul className="mt-2 space-y-1 text-[14px]">
                   {s.viDu.ketQua.map((k) => (
@@ -193,7 +193,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
 
         <aside className="space-y-6">
           <div className="sticky top-20 space-y-6">
-            <section className="rounded-2xl border border-vien p-5">
+            <section className="rounded-lg border border-vien p-5">
               <p className="text-2xl font-bold text-nhan">Miễn phí</p>
               <dl className="mt-3 space-y-2 text-[14px]">
                 {(
@@ -215,7 +215,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                 href={nguonSkill(s)}
                 target="_blank"
                 rel="noopener"
-                className="mt-4 block rounded-full border border-vien px-4 py-2 text-center text-[14px] font-semibold hover:border-nhan"
+                className="mt-4 block rounded-md border border-vien px-4 py-2 text-center text-[14px] font-semibold hover:border-nhan"
               >
                 Mã nguồn trên GitHub ↗
               </a>
@@ -226,7 +226,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
 
       {khac.length > 0 && (
         <section className="mt-14">
-          <p className="text-[12px] font-semibold tracking-wider text-nhan uppercase">Mục miễn phí khác</p>
+          <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Mục miễn phí khác</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {khac.map((x) => (
               <TheSkill

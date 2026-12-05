@@ -20,8 +20,8 @@ export default function TrangKhoRepo() {
   return (
     <>
       <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Tuyển tập repo GitHub mã nguồn mở</p>
-        <h1 className="mt-2 text-4xl leading-[1.2] font-bold">Kho repo</h1>
+        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Tuyển tập repo GitHub mã nguồn mở</p>
+        <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Kho repo</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
           Repo đáng chú ý về AI Agent, công cụ lập trình, giao diện, dữ liệu và tài liệu tự học. Mỗi repo có một câu giới thiệu tiếng Việt để
           biết nhanh nó dùng làm gì.

@@ -50,8 +50,8 @@ export default function TrangKhoToolAI() {
   return (
     <>
       <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-nhan uppercase">Kho tool AI</p>
-        <h1 className="mt-2 text-4xl leading-[1.2] font-bold">
+        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Kho tool AI</p>
+        <h1 className="mt-2 text-3xl leading-[1.25] font-bold">
           Tin AI mỗi ngày,
           <br />
           công cụ AI dùng được ngay.
@@ -61,17 +61,17 @@ export default function TrangKhoToolAI() {
           theo việc cần làm.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-[14px]">
-          <a href="#tin" className="rounded-full bg-nhan px-5 py-2.5 font-semibold text-white">
+          <a href="#tin" className="rounded-md bg-nhan px-5 py-2.5 font-semibold text-white">
             Tin nhanh
           </a>
-          <a href="#cong-cu" className="rounded-full border border-vien px-5 py-2.5 font-semibold hover:border-nhan">
+          <a href="#cong-cu" className="rounded-md border border-vien px-5 py-2.5 font-semibold hover:border-nhan">
             Công cụ AI
           </a>
         </div>
       </section>
 
       <section id="tin" className="scroll-mt-20">
-        <p className="text-[12px] font-semibold tracking-wider text-nhan uppercase">Cập nhật hằng giờ</p>
+        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Cập nhật hằng giờ</p>
         <h2 className="mt-1 text-2xl font-bold">Tin nhanh công nghệ AI</h2>
         <Suspense fallback={<p className="mt-5 text-chu-phu">Đang đọc tin…</p>}>
           <KhoiTin />
@@ -83,7 +83,7 @@ export default function TrangKhoToolAI() {
       </section>
 
       <section id="cong-cu" className="mt-16 scroll-mt-20">
-        <p className="text-[12px] font-semibold tracking-wider text-nhan uppercase">Chọn lọc</p>
+        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Chọn lọc</p>
         <h2 className="mt-1 text-2xl font-bold">Bộ công cụ AI hay</h2>
         <p className="mt-1 max-w-3xl text-[14px] text-chu-phu">
           Công cụ đã có tên tuổi, dùng được bằng tiếng Việt hoặc dễ dùng với người không biết lập trình. Giá ghi theo gói cơ bản, có thể thay đổi,

@@ -9,7 +9,7 @@ function Nut({ chon, onClick, children }: { chon: boolean; onClick: () => void; 
   return (
     <button
       onClick={onClick}
-      className={`rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${
+      className={`rounded-md border px-3.5 py-1.5 text-[13px] whitespace-nowrap ${
         chon ? "border-nhan bg-nhan font-semibold text-white" : "border-vien text-chu-phu hover:text-chu"
       }`}
     >
@@ -50,7 +50,7 @@ export function TinNhanhAI({ ngay }: { ngay: NgayTin[] }) {
           <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">
             {d.nhan} · <span className="so">{d.tin.length}</span> tin
           </p>
-          <ul className="mt-3 divide-y divide-vien rounded-2xl border border-vien">
+          <ul className="mt-3 divide-y divide-vien rounded-lg border border-vien">
             {d.tin.map((t) => (
               <li key={t.link}>
                 <a href={t.link} target="_blank" rel="noopener" className="flex gap-4 p-4 hover:bg-nen-phu">
@@ -67,7 +67,7 @@ export function TinNhanhAI({ ngay }: { ngay: NgayTin[] }) {
         </div>
       ))}
       {loc.length > soNgay && (
-        <button onClick={() => setSoNgay(loc.length)} className="mt-5 rounded-full border border-vien px-5 py-2.5 text-[14px] font-semibold hover:border-nhan">
+        <button onClick={() => setSoNgay(loc.length)} className="mt-5 rounded-md border border-vien px-5 py-2.5 text-[14px] font-semibold hover:border-nhan">
           Xem tin các ngày trước
         </button>
       )}
@@ -104,7 +104,7 @@ export function LuoiToolAI({ ds, nhom }: { ds: ToolGon[]; nhom: string[] }) {
             href={t.link}
             target="_blank"
             rel="noopener"
-            className="flex min-w-0 flex-col rounded-3xl border border-vien p-5 transition hover:-translate-y-0.5 hover:border-nhan"
+            className="flex min-w-0 flex-col rounded-xl border border-vien p-5 transition hover:-translate-y-0.5 hover:border-nhan"
           >
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,7 +120,7 @@ export function LuoiToolAI({ ds, nhom }: { ds: ToolGon[]; nhom: string[] }) {
                 <p className="truncate font-bold">{t.ten}</p>
                 <p className="truncate text-[12px] text-chu-phu">{t.nhom}</p>
               </div>
-              <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${MAU_GIA[t.gia] ?? "border border-vien"}`}>{t.gia}</span>
+              <span className={`shrink-0 rounded-md px-2.5 py-0.5 text-[11px] font-semibold ${MAU_GIA[t.gia] ?? "border border-vien"}`}>{t.gia}</span>
             </div>
             <p className="mt-3 flex-1 text-[14px] text-chu-phu">{t.moTa}</p>
             <span className="mt-3 truncate text-[12px] font-semibold text-nhan">{new URL(t.link).hostname.replace(/^www\./, "")} ↗</span>

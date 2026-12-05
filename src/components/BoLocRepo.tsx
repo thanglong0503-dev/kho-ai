@@ -122,11 +122,11 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
                 setTrang(1);
               }}
               placeholder="Tìm repo, ví dụ: agent, pdf, video…"
-              className="h-10 w-full rounded-full border border-vien bg-nen px-4 pr-16 outline-none focus:border-nhan"
+              className="h-10 w-full rounded-md border border-vien bg-nen px-4 pr-16 outline-none focus:border-nhan"
             />
             <kbd className="absolute top-2.5 right-3 rounded border border-vien px-1.5 text-[11px] text-chu-phu">Ctrl K</kbd>
           </div>
-          <select value={chuDe} onChange={(e) => chon(e.target.value)} className="h-10 max-w-full rounded-full border border-vien bg-nen px-3 lg:hidden">
+          <select value={chuDe} onChange={(e) => chon(e.target.value)} className="h-10 max-w-full rounded-md border border-vien bg-nen px-3 lg:hidden">
             <option value="">Tất cả chủ đề</option>
             {CHU_DE.map((c) => (
               <option key={c.ma} value={c.ma}>
@@ -140,14 +140,14 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
               setNgonNgu(e.target.value);
               setTrang(1);
             }}
-            className="h-10 rounded-full border border-vien bg-nen px-3"
+            className="h-10 rounded-md border border-vien bg-nen px-3"
           >
             <option value="">Mọi ngôn ngữ</option>
             {dsNgonNgu.map((n) => (
               <option key={n}>{n}</option>
             ))}
           </select>
-          <select value={sap} onChange={(e) => setSap(e.target.value as KieuSap)} className="h-10 rounded-full border border-vien bg-nen px-3">
+          <select value={sap} onChange={(e) => setSap(e.target.value as KieuSap)} className="h-10 rounded-md border border-vien bg-nen px-3">
             {Object.entries(SAP_XEP).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -168,7 +168,7 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
 
         {soTrang > 1 && (
           <div className="mt-6 flex items-center justify-center gap-2">
-            <button disabled={trangHien === 1} onClick={() => sangTrang(trangHien - 1)} className="h-9 rounded-full bg-nen-noi px-4 disabled:opacity-40">
+            <button disabled={trangHien === 1} onClick={() => sangTrang(trangHien - 1)} className="h-9 rounded-md bg-nen-noi px-4 disabled:opacity-40">
               Trước
             </button>
             <span className="px-2 text-[14px] text-chu-phu so">
@@ -177,7 +177,7 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
             <button
               disabled={trangHien === soTrang}
               onClick={() => sangTrang(trangHien + 1)}
-              className="h-9 rounded-full bg-nen-noi px-4 disabled:opacity-40"
+              className="h-9 rounded-md bg-nen-noi px-4 disabled:opacity-40"
             >
               Tiếp
             </button>

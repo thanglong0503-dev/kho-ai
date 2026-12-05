@@ -32,7 +32,7 @@ export function FormDangNhap({ tiep }: { tiep: string }) {
         className="w-full rounded-xl border border-vien bg-nen px-4 py-3 outline-none focus:border-nhan focus:ring-3 focus:ring-nhan/15"
       />
       {loi && <p className="text-[14px] font-medium text-nhan">{loi}</p>}
-      <button disabled={dangGui} className="w-full rounded-full bg-nhan px-6 py-3 font-semibold text-white hover:bg-nhan-dam disabled:opacity-60">
+      <button disabled={dangGui} className="w-full rounded-md bg-nhan px-6 py-3 font-semibold text-white hover:bg-nhan-dam disabled:opacity-60">
         {dangGui ? "Đang kiểm tra…" : "Vào trung tâm"}
       </button>
     </form>

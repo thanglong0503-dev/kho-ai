@@ -23,27 +23,33 @@ export function DauTrang() {
   const dangNhap = duong === "/dang-nhap";
   const dangO = (href: string) => (href === "/" ? duong === "/" : duong === href || duong.startsWith(href + "/"));
   return (
-    <header className="sticky top-0 z-30 border-b border-vien bg-nen/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:gap-5">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-bold whitespace-nowrap">
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-nhan text-[11px] text-white">DB</span>
-          <span className="max-sm:hidden">Digital Business Hub</span>
+    // Đầu trang theo nhận diện MAS: thanh cam mảnh trên cùng, logo navy, mục đang mở gạch chân cam
+    <header className="sticky top-0 z-30 border-t-4 border-cam border-b border-b-vien bg-nen">
+      <div className="mx-auto flex h-14 max-w-7xl items-stretch gap-3 px-4 sm:gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-mas.png" alt="Mirae Asset" width={96} height={30} className="h-[26px] w-auto" />
+          <span className="h-5 w-px bg-vien-ro max-sm:hidden" />
+          <span className="text-[13px] leading-tight font-bold tracking-wide text-nhan uppercase max-sm:hidden">
+            Digital Business
+            <span className="block text-[10px] font-semibold tracking-[0.18em] text-xam-chu">Hub nội bộ</span>
+          </span>
         </Link>
         {!dangNhap && (
           <>
-            <nav className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto text-[14px] whitespace-nowrap [scrollbar-width:none]">
+            <nav className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto text-[14px] whitespace-nowrap [scrollbar-width:none]">
               {MENU.filter((m) => duocSua || m.href !== "/quan-ly").map((m) => (
                 <Link
                   key={m.href}
                   href={m.href}
-                  className={`rounded-full px-2.5 py-1.5 whitespace-nowrap sm:px-3 ${dangO(m.href) ? "bg-nhan-nhat font-semibold text-nhan" : "text-chu-phu hover:bg-nen-noi hover:text-chu"}`}
+                  className={`-mb-px flex items-center border-b-[3px] px-2.5 whitespace-nowrap sm:px-3 ${dangO(m.href) ? "border-cam font-semibold text-nhan" : "border-transparent text-chu-phu hover:text-nhan"}`}
                 >
                   {m.ten}
                 </Link>
               ))}
             </nav>
-            <form action={dangXuat} className="shrink-0">
-              <button className="rounded-full px-2.5 py-1.5 text-[13px] text-chu-phu hover:bg-nen-noi hover:text-chu">Thoát</button>
+            <form action={dangXuat} className="flex shrink-0 items-center">
+              <button className="rounded-md px-2.5 py-1.5 text-[13px] text-chu-phu hover:bg-nen-noi hover:text-chu">Thoát</button>
             </form>
           </>
         )}
