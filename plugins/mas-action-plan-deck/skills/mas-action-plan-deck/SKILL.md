@@ -1,6 +1,6 @@
 ---
 name: mas-action-plan-deck
-description: Biến một chủ đề được giao (kể cả còn mơ hồ) thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS, từ câu hỏi khai thác đến bản FINAL.
+description: "Biến một chủ đề được giao (kể cả còn mơ hồ) thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS, từ câu hỏi khai thác đến bản FINAL."
 ---
 
 # MAS Action Plan Deck: từ chủ đề đến PDF trình lãnh đạo

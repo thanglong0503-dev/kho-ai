@@ -1,0 +1,8 @@
+{
+  "name": "mas-ci-cham-diem",
+  "description": "Chấm scorecard 7 nhóm năng lực CTCK, tách năng lực khỏi kết quả kinh doanh; SWOT có bằng chứng, gap với MAS, khuyến nghị.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
+}

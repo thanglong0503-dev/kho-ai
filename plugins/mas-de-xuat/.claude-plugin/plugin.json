@@ -1,6 +1,8 @@
 {
   "name": "mas-de-xuat",
-  "description": "Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word rồi PDF minh họa hoặc PowerPoint.",
-  "version": "1.0.0",
-  "author": { "name": "Phòng Digital Business" }
+  "description": "\"Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint.\"",
+  "version": "1.1.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
 }

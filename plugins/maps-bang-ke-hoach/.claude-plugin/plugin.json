@@ -1,0 +1,8 @@
+{
+  "name": "maps-bang-ke-hoach",
+  "description": "Trình bày bảng Excel JD, KPI, kế hoạch triển khai, man-day theo design system MAS, kèm bản canvas để trình và bước audit.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
+}

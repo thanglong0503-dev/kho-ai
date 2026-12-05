@@ -1,0 +1,17 @@
+[
+ {
+  "file": "ChanDungVPS.dc.html",
+  "find": "15,30%",
+  "replace": "14,28%"
+ },
+ {
+  "file": "ChanDungVPS.dc.html",
+  "find": "Vẫn số một, nhưng trượt bốn quý liền",
+  "replace": "Vẫn số một, nhưng mất 5,5 điểm trong bốn quý"
+ },
+ {
+  "file": "ChanDungVPS.dc.html",
+  "find": "Chín bản cập nhật gần nhất đều chỉ ghi \"sửa lỗi nhỏ\".",
+  "replace": "Chín bản cập nhật gần nhất chỉ ghi sửa lỗi, không có tính năng mới."
+ }
+]

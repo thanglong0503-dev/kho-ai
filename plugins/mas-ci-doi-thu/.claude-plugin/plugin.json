@@ -1,0 +1,8 @@
+{
+  "name": "mas-ci-doi-thu",
+  "description": "Điều phối khảo sát đối thủ (CI) cho MAS: chốt phạm vi, bảng 50 câu hỏi, thu thập, chấm điểm, dựng deck CI và cập nhật theo quý.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
+}

@@ -1,0 +1,3 @@
+/* Noto Sans (SIL OFL) — font duy nhất theo token chung MAS. Bộ Noto Sans của CI đã bỏ ngày 04.12.2026. */
+@font-face { font-family: 'Noto Sans'; font-style: normal; font-weight: 300 500; src: url(NotoSans-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Noto Sans'; font-style: normal; font-weight: 600 900; src: url(NotoSans-Bold.ttf) format('truetype'); }

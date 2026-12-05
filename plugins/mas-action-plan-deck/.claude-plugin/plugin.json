@@ -1,6 +1,8 @@
 {
   "name": "mas-action-plan-deck",
-  "description": "Biến chủ đề được giao thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS.",
-  "version": "1.0.0",
-  "author": { "name": "Phòng Digital Business" }
+  "description": "Biến một chủ đề được giao (kể cả còn mơ hồ) thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS, từ câu hỏi khai thác đến bản FINAL.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
 }

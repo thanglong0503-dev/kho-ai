@@ -6,14 +6,49 @@
   },
   "plugins": [
     {
+      "name": "maps-bang-ke-hoach",
+      "source": "./plugins/maps-bang-ke-hoach",
+      "description": "Trình bày bảng Excel JD, KPI, kế hoạch triển khai, man-day theo design system MAS, kèm bản canvas để trình và bước audit."
+    },
+    {
       "name": "mas-action-plan-deck",
       "source": "./plugins/mas-action-plan-deck",
       "description": "Biến một chủ đề được giao (kể cả còn mơ hồ) thành đề án Plan & Action trình lãnh đạo Mirae Asset, xuất PDF trình chiếu ngang 16:9 đúng mẫu MAPS, từ câu hỏi khai thác đến bản FINAL."
     },
     {
+      "name": "mas-ci-cham-diem",
+      "source": "./plugins/mas-ci-cham-diem",
+      "description": "Chấm scorecard 7 nhóm năng lực CTCK, tách năng lực khỏi kết quả kinh doanh; SWOT có bằng chứng, gap với MAS, khuyến nghị."
+    },
+    {
+      "name": "mas-ci-doi-thu",
+      "source": "./plugins/mas-ci-doi-thu",
+      "description": "Điều phối khảo sát đối thủ (CI) cho MAS: chốt phạm vi, bảng 50 câu hỏi, thu thập, chấm điểm, dựng deck CI và cập nhật theo quý."
+    },
+    {
+      "name": "mas-ci-dung-deck",
+      "source": "./plugins/mas-ci-dung-deck",
+      "description": "Dựng, soát và xuất PDF deck báo cáo cạnh tranh CI của MAS (1920×1080): sinh trang bảng, biểu đồ từ JSON, soát chữ tràn."
+    },
+    {
+      "name": "mas-ci-thu-thap",
+      "source": "./plugins/mas-ci-thu-thap",
+      "description": "Thu thập số liệu đối thủ CTCK: thị phần, phí, margin, tính năng app, marketing, đối tác; hồ sơ 8 mục, gắn nguồn và trạng thái xác minh."
+    },
+    {
       "name": "mas-de-xuat",
       "source": "./plugins/mas-de-xuat",
-      "description": "Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint."
+      "description": "\"Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint.\""
+    },
+    {
+      "name": "mas-ke-hoach",
+      "source": "./plugins/mas-ke-hoach",
+      "description": "Làm, sửa, rà soát deck kế hoạch .pptx trình lãnh đạo MAS: kinh doanh năm, Social Media, nhân sự theo JD; chia quý, soát số, xuất PDF."
+    },
+    {
+      "name": "mas-tai-lieu",
+      "source": "./plugins/mas-tai-lieu",
+      "description": "Bộ nhận diện, design system và quy trình làm tài liệu MAS: kế hoạch, báo cáo, nghiên cứu, khảo sát, đề xuất, deck theo mẫu CI."
     }
   ]
 }

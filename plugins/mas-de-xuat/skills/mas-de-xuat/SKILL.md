@@ -1,6 +1,6 @@
 ---
-name: "mas-de-xuat"
-description: "Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint."
+name: mas-de-xuat
+description: "\"Soạn đề xuất, báo cáo trình lãnh đạo cho Mirae Asset (MAS) theo Brand Kit: khung 8 mục, số liệu có nguồn, xuất Word ngắn rồi PDF minh họa hoặc PowerPoint.\""
 ---
 
 # MAS – Soạn đề xuất trình lãnh đạo theo Brand Kit
@@ -9,11 +9,13 @@ Dùng khi người dùng (Phòng Digital Business / Kinh doanh số, Chứng kho
 
 ## 1. Trước khi viết
 
-1. **Đọc Brand Kit.** Tìm file Brand Kit (PDF) do Marketing/Brand cấp, trong Project của Claude hoặc thư mục `brand/` trên máy. Skill này không kèm Brand Kit. Brand Kit thắng mọi quy tắc trong skill này nếu có xung đột, **trừ các quyết định riêng đã chốt ở bước 5**. Thứ tự ưu tiên: Pháp lý/tuân thủ > quyết định riêng của người dùng > Brand Kit > nền tảng > sáng tạo.
+1. **Đọc Brand Kit.** Tìm `mirae-asset-brand-kit-ai.pdf` trong project "Work MAS" (Projects tool) hoặc thư mục `brand/` trên máy. Brand Kit thắng mọi quy tắc trong skill này nếu có xung đột, **trừ các điểm ở mục 1.5 do người dùng đã chốt riêng**. Thứ tự ưu tiên: Pháp lý/tuân thủ > quyết định riêng của người dùng > Brand Kit > nền tảng > sáng tạo.
 2. **Đọc tài liệu đầu vào** người dùng đưa (biên bản họp, ghi chú, file Word đã sửa). Nếu người dùng gửi lại file đã chỉnh, **giữ nguyên nội dung của họ**, chỉ đổi định dạng; nếu sửa lỗi nhỏ (dấu câu) thì báo lại.
 3. **Tra thông tin thực tế** cho mọi thứ có thể thay đổi: giá công cụ, case study đối thủ/ngành, tin thị trường, số tài khoản chứng khoán (VSDC). Ghi nguồn + ngày. Ưu tiên nguồn gốc (trang case study chính chủ, trang giá chính thức, tài liệu API) hơn bài tổng hợp.
 4. Nếu thiếu thông tin quyết định (ngân sách, deadline, định dạng), hỏi 1 câu ngắn; nếu không hỏi được, chọn giả định hợp lý và ghi rõ ở đầu. Ngân sách chưa có thì ghi "ngân sách cần bổ sung ý kiến".
-5. **Quyết định riêng của người dùng hoặc của phòng** (ví dụ: tên nhân vật chưa chốt thì không dùng, cách diễn đạt mục tiêu kinh doanh đã thống nhất) ghi trong CLAUDE.md hoặc bộ nhớ của dự án. Những quyết định này ưu tiên hơn Brand Kit, nhưng không vượt quy định pháp lý và tuân thủ.
+5. **Quyết định riêng của người dùng (ưu tiên hơn Brand Kit):**
+   - **Không dùng tên nhân vật AI Minh, AI Linh** (Brand Kit mục 10.2) vì chưa chốt. Chỉ nói chung "nhân vật AI" / "KOL/KOC ảo", ghi "chốt nhân vật sau".
+   - **Mục tiêu kinh doanh của kênh truyền thông** được diễn đạt là: khách hàng tiếp cận và biết đến MAS qua kênh, giúp **tăng độ nhận diện thương hiệu** và **đóng góp một phần vào kết quả kinh doanh khi khách hàng mở tài khoản chứng khoán tại MAS thông qua kênh**. Không viết mục tiêu dạng "chuyển đổi, dẫn người xem về M-Stock / masvn.com / MASter". KPI kinh doanh tương ứng: "Tài khoản chứng khoán mở mới tại MAS thông qua kênh" và chỉ số nhận diện thương hiệu.
 
 ## 2. Khung nội dung chuẩn (8 mục)
 
@@ -28,7 +30,7 @@ Dùng cho đề xuất áp dụng công cụ/giải pháp:
 7. **Lộ trình 90 ngày** – 4 mốc: Tuần 1–2, 3–4, 5–8, 9–12.
 8. **Đề nghị phê duyệt** – 3 gạch: phạm vi/ngân sách pilot, đầu mối phối hợp (Research, Compliance, Công nghệ, Marketing/Brand), các quyền cần cấp.
 
-**Biến thể cho kế hoạch kênh truyền thông** (tên kênh, chiến lược nội dung): 1. Mục tiêu (tiếp cận, giáo dục, nhận diện và kinh doanh theo cách diễn đạt đã thống nhất) · 2. Tên kênh và định vị (2–3 tên đề xuất, ghi "cần Marketing/Brand duyệt"; câu định vị; giọng; không làm gì) · 3. Khách hàng mục tiêu (bảng nhóm tuổi | đặc điểm | nội dung phù hợp) · 4. Trụ cột nội dung (bảng trụ cột | series | ví dụ | tỷ trọng) · 5. Nền tảng và lịch đăng (bảng nền tảng + lịch tuần mẫu) · 6. KPI 90 ngày (ước tính) · 7. Lộ trình 90 ngày · 8. Đề nghị phê duyệt.
+**Biến thể cho kế hoạch kênh truyền thông** (tên kênh, chiến lược nội dung): 1. Mục tiêu (tiếp cận, giáo dục, nhận diện và kinh doanh theo mục 1.5) · 2. Tên kênh và định vị (2–3 tên đề xuất, ghi "cần Marketing/Brand duyệt"; câu định vị; giọng; không làm gì) · 3. Khách hàng mục tiêu (bảng nhóm tuổi | đặc điểm | nội dung phù hợp) · 4. Trụ cột nội dung (bảng trụ cột | series | ví dụ | tỷ trọng) · 5. Nền tảng và lịch đăng (bảng nền tảng + lịch tuần mẫu) · 6. KPI 90 ngày (ước tính) · 7. Lộ trình 90 ngày · 8. Đề nghị phê duyệt.
 
 Tùy đề tài có thể thêm: KPI và tiêu chí go/no-go, rủi ro và biện pháp, tuân thủ.
 
@@ -44,9 +46,17 @@ Tùy đề tài có thể thêm: KPI và tiêu chí go/no-go, rủi ro và biệ
 
 ## 4. Chuẩn thương hiệu
 
-- **Màu:** Cam `#F58220` (điểm nhấn, CTA, số thứ tự), Navy `#043B72` (tiêu đề, header bảng, nền nghiêm túc), Trắng (nền). Phụ: cam đậm `#CB6015`, nền ấm `#FFF4EA`, chữ `#1A2332`, chữ phụ `#5A6577`, đường kẻ `#E3E7EE`, nền thẻ `#F4F6F9`. Xanh `#1B9E57` / đỏ `#D93A3A` chỉ cho dữ liệu tăng/giảm.
+- **Màu:** dùng bộ token chung của MAS. Bảng đầy đủ ở `mas-ke-hoach/references/design-mas.md`, cùng bộ với `mas-action-plan-deck` và agent `maps-bang-ke-hoach`, nên Word, PDF, deck và bảng ghép vào một bộ hồ sơ không bị lệch màu.
+  - Cam `#F58220`: điểm nhấn, CTA, số thứ tự.
+  - Navy `#043B72`: tiêu đề, header bảng, nền nghiêm túc.
+  - Trắng `#FFFFFF`: nền.
+  - Chữ chính đen `#000000`; chữ phụ `#48535B`; chú thích `#80878D`.
+  - Cam đậm `#CB6015`; cam nhạt `#F0B26B`; nền ấm (cam nền) `#FFF4EA`.
+  - Nền thẻ `#ECEFF4`; viền `#CDCECB`; đường kẻ `#E5E4E1`.
+  - Xanh `#1B9E57` / đỏ `#D93A3A` chỉ cho dữ liệu tăng/giảm.
+  - Chữ đặt trên khối cam dùng màu đen.
 - **Tỷ lệ:** Trắng 60% – Navy/xám 25% – Cam 15%. Mỗi trang chỉ 1 vùng cam chủ đạo. Không gradient cam toàn trang, không phối tím/hồng.
-- **Font:** Inter hoặc Be Vietnam Pro cho PDF/HTML; Arial cho Word/PowerPoint (an toàn trên máy người nhận). Tối đa 2 họ font. Không viết hoa cả đoạn dài, không chữ cam cho đoạn dài.
+- **Font:** Noto Sans cho mọi định dạng: Word, PowerPoint, PDF, HTML. Nếu máy thiếu font thì dự phòng theo thứ tự Segoe UI → Arial. Khi gửi Word cho người ngoài, luôn gửi kèm bản PDF: máy người nhận không có Noto Sans thì Word sẽ thay font, và PDF giữ đúng giao diện. Chỉ dùng một họ font. Không viết hoa cả đoạn dài, không chữ cam cho đoạn dài.
 - **Tên gọi:** Mirae Asset, MAS, Chứng khoán Mirae Asset; pháp lý: Công ty Cổ phần Chứng khoán Mirae Asset (Việt Nam). Sản phẩm/series đúng mẫu: M-Stock, MAStrade, MASboard, MASter, masvn.com, MAStalk, MASelect, HotSector.
 - **Logo:** chỉ dùng file vector/PNG gốc do Marketing cấp (trong `brand/` hoặc người dùng đính kèm). Không vẽ lại, không tạo bằng AI. Nếu không có file: dùng chữ "MIRAE ASSET SECURITIES (VIETNAM)" làm chữ đại diện và báo người dùng.
 - Header/footer mỗi trang: "Mirae Asset Securities (Vietnam) · Phòng Digital Business" + số trang + "Bản nháp · tháng/năm".
@@ -55,14 +65,14 @@ Tùy đề tài có thể thêm: KPI và tiêu chí go/no-go, rủi ro và biệ
 
 **Bước A – Word ngắn để người dùng tự sửa (mặc định làm trước).**
 - 4–5 trang, chỉ ý chính, nhiều khoảng trống để sửa. Không nhồi chi tiết phụ.
-- Dùng skill docx (thư viện `docx` npm): tiêu đề Navy, nhãn trên cùng màu cam, đường kẻ cam dưới tiêu đề, Heading 1 Navy, bảng header Navy chữ trắng, dòng nhấn nền `#FFF4EA`, bullet dùng numbering (không gõ ký tự •), hàng bảng `cantSplit`. Ngắt trang trước các mục 3, 5, 7 để chia đều 4 trang. Font Arial 11pt.
+- Dùng skill docx (thư viện `docx` npm): tiêu đề Navy, nhãn trên cùng màu cam, đường kẻ cam dưới tiêu đề, Heading 1 Navy, bảng header Navy chữ trắng, dòng nhấn nền `#FFF4EA`, bullet dùng numbering (không gõ ký tự •), hàng bảng `cantSplit`. Ngắt trang trước các mục 3, 5, 7 để chia đều 4 trang. Font Noto Sans 11pt, chữ thân `#000000`, chữ phụ `#48535B`, kẻ bảng `#E5E4E1`.
 - Validate rồi render sang PDF để xem từng trang trước khi gửi.
 
 **Bước B – PDF có minh họa (khi người dùng gửi lại Word đã sửa và yêu cầu).**
 - Trích nội dung bằng `pandoc file.docx -t markdown`; giữ nguyên chữ; lấy cả ảnh người dùng chèn (`word/media/`) và đặt kèm chú thích.
 - Dựng HTML khổ A4 (mỗi `.page` 210×297mm), xuất PDF bằng Playwright Chromium (`print_background=True`, margin 0).
 - Trang bìa: khối Navy phía trên với tiêu đề trắng + hình minh họa phẳng; phía dưới hàng thẻ quy trình và các kênh liên quan.
-- Thành phần minh họa dùng lại: số thứ tự mục trong vòng tròn cam; thẻ biểu tượng (icon SVG nét Navy + điểm cam, trong vòng tròn trắng trên nền `#F4F6F9`/`#FFF4EA`); sơ đồ quy trình có mũi tên cam, bước cần con người duyệt viền cam; ô số liệu lớn; thẻ giá gói (gói đề xuất nền Navy, giá màu cam, nhãn "ĐỀ XUẤT"); biểu đồ thanh so sánh cũ (xám) với mới (cam); dòng thời gian 4 mốc (vòng tròn trắng viền Navy, mốc cuối viền cam); hộp "Bài học" nền Navy.
+- Thành phần minh họa dùng lại: số thứ tự mục trong vòng tròn cam; thẻ biểu tượng (icon SVG nét Navy + điểm cam, trong vòng tròn trắng trên nền `#ECEFF4`/`#FFF4EA`); sơ đồ quy trình có mũi tên cam, bước cần con người duyệt viền cam; ô số liệu lớn; thẻ giá gói (gói đề xuất nền Navy, giá màu cam, nhãn "ĐỀ XUẤT"); biểu đồ thanh so sánh cũ (xám) với mới (cam); dòng thời gian 4 mốc (vòng tròn trắng viền Navy, mốc cuối viền cam); hộp "Bài học" nền Navy.
 - Nhân vật minh họa là hình phẳng chung chung (đầu tròn, áo blazer Navy), không giống người thật và không đặt tên; nếu là nhân vật AI thì gắn nhãn "Nhân vật AI".
 - Kiểm tra: render từng trang thành ảnh, xem chữ tràn, chồng lấn, icon cùng màu nền, dấu tiếng Việt, trang trống quá nhiều.
 
@@ -82,7 +92,7 @@ Khi chạy theo lịch: chỉ xử lý file mới trong `dau-vao/` kể từ l�
 ## 7. Checklist trước khi giao
 
 - [ ] Đúng khung (8 mục hoặc biến thể kênh truyền thông, hoặc đúng nội dung người dùng đã sửa), độ dài đúng yêu cầu
-- [ ] Đúng các quyết định riêng đã chốt (bước 5 mục 1)
+- [ ] Không có tên AI Minh / AI Linh; mục tiêu kinh doanh đúng cách diễn đạt ở mục 1.5
 - [ ] Màu, font, tên gọi đúng Brand Kit; logo là file gốc hoặc đã báo là chữ đại diện
 - [ ] Mọi số liệu có nguồn hoặc ghi "ước tính"; có tỷ giá và ghi chú xác nhận giá
 - [ ] Có bước phê duyệt con người nếu có tự động hóa

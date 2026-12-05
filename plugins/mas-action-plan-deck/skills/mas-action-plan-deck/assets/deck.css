@@ -1,6 +1,9 @@
 /* MAS Action Plan Deck — khổ ngang 16:9 (1280×720 px = 13.333×7.5 in)
    Dựng lại theo mẫu "MAPS – Social Media Content Action Plan". Không đổi token nếu không có lý do. */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=block");
+/* Dự phòng khi không tải được Google Fonts lúc xuất PDF: dùng Noto Sans đã cài trên máy, tránh tự thay sang Segoe UI. */
+@font-face { font-family: "Noto Sans"; font-weight: 300 500; src: local("Noto Sans"), local("NotoSans-Regular"); }
+@font-face { font-family: "Noto Sans"; font-weight: 600 900; src: local("Noto Sans Bold"), local("NotoSans-Bold"); }
 
 :root {
   --cam: #F58220;          /* màu chủ đạo */

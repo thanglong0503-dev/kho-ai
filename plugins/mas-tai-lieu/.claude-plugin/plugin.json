@@ -1,0 +1,8 @@
+{
+  "name": "mas-tai-lieu",
+  "description": "Bộ nhận diện, design system và quy trình làm tài liệu MAS: kế hoạch, báo cáo, nghiên cứu, khảo sát, đề xuất, deck theo mẫu CI.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
+}

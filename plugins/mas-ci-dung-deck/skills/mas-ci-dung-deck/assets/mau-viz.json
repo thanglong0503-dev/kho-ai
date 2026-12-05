@@ -1,0 +1,153 @@
+[
+ {
+  "file": "NoiDung.dc.html",
+  "ch": "07",
+  "chname": "TIẾP THỊ VÀ PHÂN PHỐI",
+  "title": "Social Media / Content / KOL / KOC",
+  "headline": "Kênh MAS hạng 4 về người đăng ký, nhưng mỗi video chỉ khoảng 2.700 lượt xem",
+  "lede": "Kênh YouTube thương hiệu chính của 14 công ty, thu thập 25–29.11.2026. Lượt xem trung bình bằng tổng lượt xem chia số video, đã gồm clip chạy quảng cáo.",
+  "lead": "KIS",
+  "rows": [
+   [
+    "SSI",
+    "214 N",
+    "10.790",
+    "2 phiên/tuần",
+    "Clip VTV1 phát lại"
+   ],
+   [
+    "TCBS",
+    "25,4 N",
+    "15.318",
+    "Chỉ IR theo quý",
+    "Bản tin quỹ; Zalo OA"
+   ],
+   [
+    "VPS",
+    "35,6 N",
+    "1.376",
+    "Vài phiên/tuần",
+    "TikTok; LIVE cùng VTV"
+   ],
+   [
+    "DNSE",
+    "22,6 N",
+    "3.549",
+    "Radar ~1 tập/tuần",
+    "Bò và Gấu 777 N subs"
+   ],
+   [
+    "Vietcap",
+    "2,39 N",
+    "~50.000",
+    "Không làm",
+    "Phim TVC triệu lượt xem"
+   ],
+   [
+    "HSC",
+    "28,5 N",
+    "1.280",
+    "Dừng từ 03/2025",
+    "Web Stock Insight"
+   ],
+   [
+    "MBS",
+    "27 N",
+    "2.509",
+    "Gần hằng ngày",
+    "--"
+   ],
+   [
+    "VNDirect",
+    "45,6 N",
+    "3.611",
+    "Gần hằng ngày",
+    "Podcast; nhóm Facebook"
+   ],
+   [
+    "KIS",
+    "332 N",
+    "26.042",
+    "Dừng từ ~04/2026",
+    "TikTok chungkhoankisvn"
+   ],
+   [
+    "VPBankS",
+    "10,4 N",
+    "6.507",
+    "Nhiều phiên/ngày",
+    "TikTok VPBankS"
+   ],
+   [
+    "Shinhan",
+    "9,2 N",
+    "24.145",
+    "Chỉ phiên sự kiện",
+    "KOL Hoàng Yến Chibi"
+   ],
+   [
+    "Pinetree",
+    "354 N",
+    "6.462",
+    "Dừng từ ~06/2026",
+    "TikTok riêng; Zalo OA"
+   ],
+   [
+    "KBSV",
+    "221 N",
+    "2.530",
+    "Dừng từ ~12/2025",
+    "EveryBuddy 321 N subs"
+   ],
+   [
+    "Mirae Asset",
+    "200 N",
+    "2.672",
+    "~3 phiên/tuần",
+    "TikTok, Zalo, MAScham"
+   ]
+  ],
+  "cols": [
+   {
+    "h": "Người đăng ký",
+    "t": "bar",
+    "i": 1,
+    "max": 360,
+    "w": 330
+   },
+   {
+    "h": "Lượt xem TB mỗi video",
+    "t": "bar",
+    "i": 2,
+    "max": 50000,
+    "w": 330
+   },
+   {
+    "h": "Livestream 2026",
+    "t": "text",
+    "i": 3,
+    "w": 300
+   },
+   {
+    "h": "Kênh nổi bật khác",
+    "t": "text",
+    "i": 4
+   }
+  ],
+  "cards": [
+   [
+    "KÊNH LỚN, NGƯỜI XEM ÍT",
+    "Pinetree (354 N), KIS (332 N), KBSV (221 N), MAS (200 N) có kênh lớn nhất, nhưng **ba trong bốn đã dừng livestream**. MAS vẫn livestream ~3 phiên/tuần."
+   ],
+   [
+    "ĐỐI THỦ LIVESTREAM MẠNH NHẤT",
+    "MBS gần như mỗi ngày, **2,7–6,5 nghìn lượt xem mỗi phiên**, gấp khoảng 20 lần StockChat Live của MAS (108–191 người xem)."
+   ],
+   [
+    "KÊNH TÁCH THƯƠNG HIỆU",
+    "DNSE có Học viện Bò và Gấu (777 N, ~257 N lượt xem/video), KBSV có EveryBuddy (321 N). **Kênh không mang tên công ty** kéo người xem tốt hơn."
+   ]
+  ],
+  "src": "NGUỒN: TRANG YOUTUBE CHÍNH THỨC 14 CÔNG TY, ĐỌC 25–29.11.2026 · LƯỢT XEM TB = TỔNG LƯỢT XEM ÷ SỐ VIDEO, LÀ ƯỚC TÍNH"
+ }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "mas-ci-dung-deck",
+  "description": "Dựng, soát và xuất PDF deck báo cáo cạnh tranh CI của MAS (1920×1080): sinh trang bảng, biểu đồ từ JSON, soát chữ tràn.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phòng Digital Business"
+  }
+}
