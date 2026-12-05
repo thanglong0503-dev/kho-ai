@@ -5,15 +5,15 @@ import { dangXuat } from "@/app/dang-nhap/actions";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 
 export const MENU = [
-  { href: "/", ten: "Trung tâm" },
   { href: "/kpi-digital", ten: "KPI Digital" },
   { href: "/bao-cao", ten: "Báo cáo" },
+  { href: "/so-agent", ten: "Sổ agent" },
   { href: "/kho-skill", ten: "Kho skill" },
   { href: "/kho-repo", ten: "Kho repo" },
   { href: "/kho-tool-ai", ten: "Tool AI" },
   { href: "/tai-lieu", ten: "Tài liệu" },
   { href: "/du-lieu", ten: "Data" },
-  { href: "/quan-ly", ten: "Quản lý dữ liệu" },
+  { href: "/quan-ly", ten: "Quản lý" },
   { href: "/huong-dan", ten: "Hướng dẫn" },
 ];
 
