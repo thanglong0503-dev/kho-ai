@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ThaoTacAgent } from "@/components/SoAgent";
 import { MAU_TRANG_THAI, docSoAgent } from "@/lib/so-agent";
-import { BAY_NGAY, BA_MUOI_NGAY, bayGio, docNhatKyGanDay, gioTietKiem, laLinkWeb, tongHop } from "@/lib/nhat-ky-agent";
+import { BAY_NGAY, BA_MUOI_NGAY, bayGio, congToken, docNhatKyGanDay, docSoToken, gioTietKiem, laLinkWeb, tokenMoi, tongHop } from "@/lib/nhat-ky-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
 import { DongLenh, KhoiChep } from "@/components/NutChep";
 import type { Agent } from "@/lib/agent-chung";
@@ -108,6 +108,9 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
   const tuan = tongHop(nk.filter((l) => l.t >= moc));
   const tietKiem = gioTietKiem(nk.filter((l) => l.t >= bayGio() - BA_MUOI_NGAY), new Map([[a.id, a.phutLamTay ?? 0]]));
   const tenAgent = new Map(ds.map((x) => [x.id, x.ten]));
+  // Token 30 ngày: chỉ tính các lượt có gửi kèm số token
+  const coTk = nk.filter((l) => l.token);
+  const tongTk = congToken(coTk.map((l) => l.token));
   return (
     <>
       <section className="py-8">
@@ -166,6 +169,12 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
                     </div>
                   ))}
                 </div>
+                {tongTk && (
+                  <p className="mt-3 text-[13px] text-chu-phu">
+                    Token 30 ngày: <b className="so text-chu">{docSoToken(tokenMoi(tongTk))}</b> token mới qua {coTk.length} lượt, trung bình{" "}
+                    <b className="so text-chu">{docSoToken(Math.round(tokenMoi(tongTk) / coTk.length))}</b>/lượt · đọc lại cache {docSoToken(tongTk.cacheDoc)}
+                  </p>
+                )}
                 {tuan.loiGanNhat && (
                   <p className="mt-3 rounded-md bg-[#fbeaea] px-3 py-2 text-[13px] text-[#d93a3a]">
                     Lỗi gần nhất {ngayGioVN(tuan.loiGanNhat.t)}: {tuan.loiGanNhat.loi}
@@ -179,6 +188,12 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
                         <span className="text-chu-phu">{ngayGioVN(l.t)}</span>
                         {l.giay != null && <span className="text-xam-chu"> · {Math.round(l.giay)} giây</span>}
                         {l.chiPhi != null && <span className="text-xam-chu"> · {Math.round(l.chiPhi).toLocaleString("vi-VN")} đ</span>}
+                        {l.token && (
+                          <span className="text-xam-chu" title={`vào ${l.token.vao} · ghi cache ${l.token.cacheGhi} · ra ${l.token.ra} · đọc cache ${l.token.cacheDoc}`}>
+                            {" "}
+                            · {docSoToken(tokenMoi(l.token))} token
+                          </span>
+                        )}
                         <span className="text-xam-chu"> · {l.nguon}</span>
                         {l.loai === "tin" && <span className="text-cam-dam"> · tin trao đổi</span>}
                         {l.gui && <span className="text-chu-phu"> → {tenAgent.get(l.gui) ?? "agent đã xoá"}</span>}

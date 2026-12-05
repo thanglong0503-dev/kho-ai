@@ -5,7 +5,8 @@ import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
 //   Authorization: Bearer dbh_...
 //   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "...",
 //     "link": "https://... hoặc đường dẫn tệp", "lanChay": "id video", "duAn": "<mã quy trình>", "buoc": "<mã bước>",
-//     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy) }
+//     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy),
+//     "token": { "vao": 12, "ra": 3400, "cacheGhi": 20000, "cacheDoc": 900000, "model": "claude-..." } }
 // chiPhi tính bằng đồng. Mỗi yêu cầu tối đa 8 KB.
 export async function POST(req: Request) {
   const tra = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -30,6 +31,11 @@ export async function POST(req: Request) {
   const ngan = (x: unknown, max: number) => chu(x)?.trim().slice(0, max) || null;
   const gui = v.gui ? tim(String(v.gui).trim()) : undefined;
   if (v.gui && !gui) return tra({ loi: `Không có agent nhận "${String(v.gui).slice(0, 80)}" trong Sổ agent.` }, 404);
+  const tk = v.token && typeof v.token === "object" ? (v.token as Record<string, unknown>) : null;
+  const soNguyen = (x: unknown) => Math.round(so(x, 1e10) ?? 0);
+  const token = tk
+    ? { vao: soNguyen(tk.vao), ra: soNguyen(tk.ra), cacheGhi: soNguyen(tk.cacheGhi), cacheDoc: soNguyen(tk.cacheDoc), model: ngan(tk.model, 60) }
+    : null;
   await ghiLuot({
     t: Math.floor(Date.now() / 1000),
     agent: a.id,
@@ -45,6 +51,7 @@ export async function POST(req: Request) {
     buoc: ngan(v.buoc, 20),
     gui: gui?.id ?? null,
     loai: v.loai === "tin" ? "tin" : null,
+    token: token && token.vao + token.ra + token.cacheGhi + token.cacheDoc > 0 ? token : null,
   });
   return tra({ ok: true, agent: a.ten });
 }

@@ -4,6 +4,8 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { Token } from "@/lib/token-chung";
+export * from "@/lib/token-chung";
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP_MA = path.join(THU_MUC, "ma-bao-cao.json");
@@ -16,6 +18,7 @@ export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number };
 //   duAn, buoc: quy trình và bước trong quy trình đó (trang Quy trình)
 //   gui: agent nhận tiếp (hoặc nhận tin trao đổi), để vẽ hội thoại giữa các agent
 //   loai: "tin" là tin trao đổi giữa agent (ví dụ QC trả về FIX), không tính là một lượt chạy
+//   token: số token Claude Code dùng cho bước này (đọc từ nhật ký phiên trên máy chạy agent)
 export type LuotChay = {
   t: number;
   agent: string;
@@ -31,6 +34,7 @@ export type LuotChay = {
   buoc?: string | null;
   gui?: string | null;
   loai?: "tin" | null;
+  token?: Token | null;
 };
 export const laLuot = (l: LuotChay) => l.loai !== "tin";
 export const laLinkWeb = (s?: string | null) => !!s && /^https?:\/\/[^\s]+$/i.test(s);

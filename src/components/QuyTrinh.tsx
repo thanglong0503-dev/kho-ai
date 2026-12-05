@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { type Buoc, type QuyTrinh, sapThuTu, xepTuDong } from "@/lib/quy-trinh-chung";
+import { type Token, congToken, docSoToken, tokenMoi } from "@/lib/token-chung";
 
 export type AgentGon = { id: string; ten: string; nhom: string; trangThai: string };
 // Một dòng nhật ký gửi xuống trình duyệt (đã lọc theo quy trình)
@@ -37,16 +38,18 @@ export type DongNk = {
   buoc: string | null;
   gui: string | null;
   loai: string | null;
+  token: Token | null;
 };
 
 type TrangThaiBuoc = "xong" | "loi" | "tiep" | "cho";
 type NutData = { b: Buoc };
 type NutBuoc = Node<NutData, "buoc">;
 
-const BoiCanh = createContext<{ thuTu: Map<string, number>; trangThai: Map<string, TrangThaiBuoc>; tenAgent: Map<string, string> }>({
+const BoiCanh = createContext<{ thuTu: Map<string, number>; trangThai: Map<string, TrangThaiBuoc>; tenAgent: Map<string, string>; tokenBuoc: Map<string, Token> }>({
   thuTu: new Map(),
   trangThai: new Map(),
   tenAgent: new Map(),
+  tokenBuoc: new Map(),
 });
 
 const MAU: Record<TrangThaiBuoc, { vien: string; nhan: string; chu: string }> = {
@@ -57,9 +60,10 @@ const MAU: Record<TrangThaiBuoc, { vien: string; nhan: string; chu: string }> = 
 };
 
 function NutBuocView({ data, selected }: NodeProps<NutBuoc>) {
-  const { thuTu, trangThai, tenAgent } = useContext(BoiCanh);
+  const { thuTu, trangThai, tenAgent, tokenBuoc } = useContext(BoiCanh);
   const b = data.b;
   const tt = trangThai.get(b.id);
+  const tk = tokenBuoc.get(b.id);
   return (
     <div className={`w-[220px] rounded-xl border-2 bg-nen px-3.5 py-3 shadow-sm ${tt ? MAU[tt].vien : "border-vien-ro"} ${selected ? "ring-2 ring-nhan/40" : ""}`}>
       <Handle type="target" position={Position.Left} className="!h-3 !w-3 !border-2 !border-nen !bg-nhan" />
@@ -71,6 +75,7 @@ function NutBuocView({ data, selected }: NodeProps<NutBuoc>) {
       <div className="mt-2 flex flex-wrap gap-1">
         {b.duyet && <span className="rounded bg-nen-noi px-1.5 py-0.5 text-[11px] font-semibold text-nhan">Người duyệt</span>}
         {tt && <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${MAU[tt].nhan}`}>{MAU[tt].chu}</span>}
+        {tk && <span className="so rounded bg-nen-noi px-1.5 py-0.5 text-[11px] font-semibold text-chu-phu">{docSoToken(tokenMoi(tk))} token</span>}
       </div>
       <Handle type="source" position={Position.Right} className="!h-3 !w-3 !border-2 !border-nen !bg-cam" />
     </div>
@@ -85,7 +90,7 @@ const thanhCanh = (buoc: Buoc[]): Edge[] =>
 const thanhBuoc = (nodes: NutBuoc[], edges: Edge[]): Buoc[] =>
   nodes.map((n) => ({ ...n.data.b, x: Math.round(n.position.x), y: Math.round(n.position.y), sau: edges.filter((e) => e.target === n.id).map((e) => e.source) }));
 
-const gio = (t: number) => new Date(t * 1000).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "numeric" });
+const gio = (t: number) => new Date(t * 1000).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
 const maMoi = () => Math.random().toString(36).slice(2, 8);
 
 // Gom nhật ký theo lần chạy, mới nhất lên đầu
@@ -121,6 +126,15 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
     for (const b of buocHien) if (!m.has(b.id)) m.set(b.id, b.sau.every((s) => m.get(s) === "xong") ? "tiep" : "cho");
     return m;
   }, [lanChon, buocHien]);
+  // Token từng bước trong lần chạy đang chọn (cộng cả các lần chạy lại của bước đó)
+  const tokenBuoc = useMemo(() => {
+    const m = new Map<string, Token>();
+    for (const l of lanChon?.ds ?? []) {
+      if (!l.buoc || !l.token) continue;
+      m.set(l.buoc, congToken([m.get(l.buoc), l.token])!);
+    }
+    return m;
+  }, [lanChon]);
 
   // Lần chạy còn mới thì tự tải lại mỗi 20 giây để thấy agent làm tới đâu
   const moiNhat = cacLan[0]?.ds.at(-1)?.t ?? 0;
@@ -188,7 +202,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
   const nhan = "mb-1 block text-[12px] font-semibold text-chu-phu";
 
   return (
-    <BoiCanh.Provider value={{ thuTu, trangThai, tenAgent }}>
+    <BoiCanh.Provider value={{ thuTu, trangThai, tenAgent, tokenBuoc }}>
       {duocSua && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <button onClick={themBuoc} className="rounded-md bg-nen-noi px-4 py-2 text-[14px] font-semibold hover:text-nhan">
@@ -324,7 +338,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau }: { qt: QuyTrinh; agent: 
         </aside>
       </div>
 
-      <HoiThoai cacLan={cacLan} lan={lanChon} chonLan={chonLan} tenAgent={tenAgent} tenBuoc={new Map(buocHien.map((b) => [b.id, b.ten]))} tong={buocHien.length} trangThai={trangThai} />
+      <HoiThoai cacLan={cacLan} lan={lanChon} chonLan={chonLan} tenAgent={tenAgent} tenBuoc={new Map(buocHien.map((b) => [b.id, b.ten]))} tong={buocHien.length} trangThai={trangThai} tokenBuoc={tokenBuoc} />
     </BoiCanh.Provider>
   );
 }
@@ -338,6 +352,7 @@ function HoiThoai({
   tenBuoc,
   tong,
   trangThai,
+  tokenBuoc,
 }: {
   cacLan: { ma: string; ds: DongNk[] }[];
   lan: { ma: string; ds: DongNk[] } | null;
@@ -346,8 +361,12 @@ function HoiThoai({
   tenBuoc: Map<string, string>;
   tong: number;
   trangThai: Map<string, TrangThaiBuoc>;
+  tokenBuoc: Map<string, Token>;
 }) {
   const xong = [...trangThai.values()].filter((t) => t === "xong").length;
+  const tongTk = lan ? congToken(lan.ds.map((d) => d.token)) : null;
+  const xepTk = [...tokenBuoc].sort((a, b) => tokenMoi(b[1]) - tokenMoi(a[1]));
+  const tkMax = xepTk.length ? tokenMoi(xepTk[0][1]) : 0;
   return (
     <section className="mt-8 grid gap-4 lg:grid-cols-[300px_1fr]">
       <div>
@@ -357,6 +376,7 @@ function HoiThoai({
           {cacLan.map((l) => {
             const coLoi = l.ds.some((d) => !d.ok);
             const xongL = new Set(l.ds.filter((d) => d.ok && d.buoc && d.loai !== "tin").map((d) => d.buoc)).size;
+            const tkL = congToken(l.ds.map((d) => d.token));
             return (
               <li key={l.ma}>
                 <button
@@ -365,7 +385,8 @@ function HoiThoai({
                 >
                   <p className="truncate text-[14px] font-semibold">{l.ma}</p>
                   <p className="text-[12px] text-chu-phu">
-                    {gio(l.ds[0].t)} · {xongL}/{tong} bước xong{coLoi && <span className="text-[#d93a3a]"> · có lỗi</span>}
+                    {gio(l.ds[0].t)} · {xongL}/{tong} bước xong{tkL && <> · {docSoToken(tokenMoi(tkL))} token</>}
+                    {coLoi && <span className="text-[#d93a3a]"> · có lỗi</span>}
                   </p>
                 </button>
               </li>
@@ -383,6 +404,28 @@ function HoiThoai({
                 {xong}/{tong} bước xong
               </p>
             </div>
+            {tongTk && (
+              <div className="mt-3 rounded-xl border border-vien bg-nen p-4">
+                <p className="text-[13px] text-chu-phu">
+                  Token lần chạy này: <b className="so text-[15px] text-chu">{docSoToken(tokenMoi(tongTk))}</b> token mới (vào {docSoToken(tongTk.vao)} · ghi cache {docSoToken(tongTk.cacheGhi)} · ra{" "}
+                  {docSoToken(tongTk.ra)}) · đọc lại cache {docSoToken(tongTk.cacheDoc)}
+                </p>
+                <ul className="mt-3 space-y-1.5">
+                  {xepTk.map(([id, t]) => (
+                    <li key={id} className="grid grid-cols-[minmax(0,180px)_1fr_auto] items-center gap-3 text-[13px]">
+                      <span className="truncate">{tenBuoc.get(id) ?? "bước đã xoá"}</span>
+                      <span className="h-2 rounded-full bg-nen-noi">
+                        <span className="block h-2 rounded-full bg-cam" style={{ width: `${Math.max(3, (tokenMoi(t) / (tkMax || 1)) * 100)}%` }} />
+                      </span>
+                      <span className="so text-chu-phu">{docSoToken(tokenMoi(t))}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[12px] text-chu-phu">
+                  Token mới = vào + ghi cache + ra, là phần tốn chính. Đọc lại cache rẻ khoảng 1/10 nên tách riêng. Bước có thanh dài nhất là chỗ nên tối ưu trước.
+                </p>
+              </div>
+            )}
             <ol className="mt-3 space-y-3">
               {lan.ds.map((l, i) => {
                 const ten = tenAgent.get(l.agent) ?? "Agent đã xoá";
@@ -403,7 +446,8 @@ function HoiThoai({
                         <span className="text-chu-phu">
                           {" · "}
                           {l.buoc ? (tenBuoc.get(l.buoc) ?? "bước đã xoá") : l.loai === "tin" ? "tin trao đổi" : "không ghi bước"} · {gio(l.t)}
-                          {l.giay != null && ` · ${Math.round(l.giay)} giây`} · {l.nguon}
+                          {l.giay != null && ` · ${Math.round(l.giay)} giây`}
+                          {l.token && ` · ${docSoToken(tokenMoi(l.token))} token`} · {l.nguon}
                         </span>
                       </p>
                       {(l.loi || l.ghiChu) && <p className={`mt-1 text-[14px] break-words ${l.ok ? "" : "text-[#d93a3a]"}`}>{l.loi ?? l.ghiChu}</p>}
