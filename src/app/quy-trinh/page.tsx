@@ -146,17 +146,39 @@ function DangChay({ ds, tom, viec, ketQua }: { ds: QuyTrinh[]; tom: TomTat[][]; 
         Đang chạy <span className="text-[14px] font-normal text-chu-phu">({dong.length})</span>
       </h2>
       {dong.length ? (
-        <ul className="rounded-xl border border-vien">{dong.map(the)}</ul>
+        <DanhSachGon ds={dong} hien={5} the={the} />
       ) : (
         <p className="rounded-xl border border-dashed border-vien-ro p-5 text-[14px] text-chu-phu">Không có lần chạy nào đang dở. Giao việc ở Hộp việc của từng quy trình.</p>
       )}
       {vuaXong.length > 0 && (
-        <>
-          <h3 className="mt-6 mb-3 text-[15px] font-bold">Vừa hoàn tất (7 ngày)</h3>
-          <ul className="rounded-xl border border-vien">{vuaXong.sort((a, b) => b.capNhat - a.capNhat).map(the)}</ul>
-        </>
+        <details className="group mt-6">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-bold select-none">
+            <span className="inline-block transition-transform group-open:rotate-90">›</span>
+            Vừa hoàn tất (7 ngày) <span className="text-[14px] font-normal text-chu-phu">({vuaXong.length})</span>
+          </summary>
+          <div className="mt-3">
+            <DanhSachGon ds={vuaXong.sort((a, b) => b.capNhat - a.capNhat)} hien={3} the={the} />
+          </div>
+        </details>
       )}
     </section>
+  );
+}
+
+// Danh sách dài thì chỉ hiện vài dòng đầu, phần còn lại cuộn trong khung khi bấm "Xem thêm"
+function DanhSachGon<T>({ ds, hien, the }: { ds: T[]; hien: number; the: (x: T) => React.ReactNode }) {
+  if (ds.length <= hien) return <ul className="rounded-xl border border-vien">{ds.map(the)}</ul>;
+  return (
+    <div className="rounded-xl border border-vien">
+      <ul>{ds.slice(0, hien).map(the)}</ul>
+      <details className="group/them border-t border-vien">
+        <summary className="cursor-pointer list-none px-4 py-2.5 text-[14px] font-semibold text-nhan select-none hover:underline">
+          <span className="group-open/them:hidden">Xem thêm {ds.length - hien} lần chạy</span>
+          <span className="hidden group-open/them:inline">Thu gọn</span>
+        </summary>
+        <ul className="max-h-[420px] overflow-y-auto border-t border-vien">{ds.slice(hien).map(the)}</ul>
+      </details>
+    </div>
   );
 }
 
