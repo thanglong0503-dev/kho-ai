@@ -279,8 +279,8 @@ function KhungChatLuong({ nay, truoc }: { nay: ChatLuong | null; truoc: ChatLuon
           <thead>
             <tr className="text-left text-[11px] text-chu-phu">
               <th className="pb-1 font-semibold" />
-              <th className="pb-1 text-right font-semibold">30 ngày này</th>
-              <th className="pb-1 text-right font-semibold">30 ngày trước</th>
+              <th className="pb-1 pl-3 text-right font-semibold">30 ngày qua</th>
+              <th className="pb-1 pl-3 text-right font-semibold">Kỳ trước</th>
             </tr>
           </thead>
           <tbody>
@@ -291,8 +291,8 @@ function KhungChatLuong({ nay, truoc }: { nay: ChatLuong | null; truoc: ChatLuon
               return (
                 <tr key={ten} className="border-t border-vien">
                   <td className="py-1.5">{ten}</td>
-                  <td className={`so py-1.5 text-right font-semibold ${tot === true ? "text-[#1b9e57]" : tot === false ? "text-[#d93a3a]" : ""}`}>{nay ? hien(nay) : "–"}</td>
-                  <td className="so py-1.5 text-right text-chu-phu">{truoc ? hien(truoc) : "–"}</td>
+                  <td className={`so py-1.5 pl-3 text-right font-semibold ${tot === true ? "text-[#1b9e57]" : tot === false ? "text-[#d93a3a]" : ""}`}>{nay ? hien(nay) : "–"}</td>
+                  <td className="so py-1.5 pl-3 text-right text-chu-phu">{truoc ? hien(truoc) : "–"}</td>
                 </tr>
               );
             })}
@@ -301,7 +301,7 @@ function KhungChatLuong({ nay, truoc }: { nay: ChatLuong | null; truoc: ChatLuon
       ) : (
         <p className="mt-2 text-[13px] text-chu-phu">Chưa có số liệu. Chỉ số tính từ các bước agent làm trong một quy trình (báo cáo có mã lần chạy và mã bước).</p>
       )}
-      <p className="mt-2 text-[12px] text-chu-phu">Đạt ngay lần đầu: bước không bị người duyệt trả về và không bị bước kiểm tra bắt sửa. Xanh là tốt lên, đỏ là kém đi so với 30 ngày trước.</p>
+      <p className="mt-2 text-[12px] text-chu-phu">Đạt ngay lần đầu: bước không bị người duyệt trả về và không bị bước kiểm tra bắt sửa. Xanh là tốt lên, đỏ là kém đi so với kỳ trước (30 ngày liền trước đó).</p>
     </div>
   );
 }
