@@ -1,6 +1,6 @@
 // Hộp việc: mọi việc cho agent đi vào đây (người giao trên Hub, người duyệt / trả về, lịch định kỳ).
 // Bộ chạy nền trên máy (tác vụ hẹn giờ của Claude) đọc hộp, nhận một việc, làm tới khi chờ duyệt hoặc xong, rồi đánh dấu.
-// Mỗi quy trình chỉ một việc được làm cùng lúc; việc nhận quá 3 giờ mà chưa xong coi như bộ chạy đã chết, cho nhận lại.
+// Mỗi quy trình chỉ một việc được làm cùng lúc; việc nhận quá 8 giờ mà chưa xong coi như bộ chạy đã chết, cho nhận lại.
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -8,7 +8,8 @@ import { docQuyTrinh, lanDenHan } from "@/lib/quy-trinh";
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP = path.join(THU_MUC, "hop-viec.json");
-export const QUA_HAN_NHAN = 3 * 3600;
+// 8 giờ: bản cập nhật CI hằng tháng có thể chạy vài giờ liền; nhận lại sớm hơn dễ có hai bộ chạy làm cùng một lần chạy
+export const QUA_HAN_NHAN = 8 * 3600;
 
 export type Viec = {
   id: string;
@@ -84,7 +85,9 @@ export const kiemLich = () =>
       }
       if (k.lichCuoi[q.id] >= han) continue;
       const d = new Date((han + 7 * 3600) * 1000);
-      const ma = `${q.id.slice(0, 20)}-${String(d.getUTCDate()).padStart(2, "0")}${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+      const hai = (n: number) => String(n).padStart(2, "0");
+      // Lịch tháng: mã theo tháng (ví dụ ...-2026-12); lịch tuần: theo ngày (ví dụ ...-0712)
+      const ma = q.lich!.kieu === "thang" ? `${q.id.slice(0, 20)}-${d.getUTCFullYear()}-${hai(d.getUTCMonth() + 1)}` : `${q.id.slice(0, 20)}-${hai(d.getUTCDate())}${hai(d.getUTCMonth() + 1)}`;
       themVao(k, { duAn: q.id, lanChay: ma, deBai: q.lich!.deBai, nguon: "lich" });
       k.lichCuoi[q.id] = han;
       doi = true;

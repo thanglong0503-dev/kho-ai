@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { TaoQuyTrinh } from "@/components/QuyTrinh";
 import { BA_MUOI_NGAY, docNhatKyGanDay } from "@/lib/nhat-ky-agent";
-import { docQuyTrinh, type QuyTrinh } from "@/lib/quy-trinh";
+import { docQuyTrinh, moTaLich, type QuyTrinh } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
 import { conCho, dsViec, type Viec } from "@/lib/hop-viec";
@@ -40,7 +40,7 @@ async function DanhSach() {
               </span>
               {q.lich?.bat && (
                 <span className="rounded bg-[#e8f0fb] px-1.5 py-0.5 text-[11px] tracking-normal text-nhan normal-case">
-                  Lịch: {q.lich.thu.map((t) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][t]).join(", ")} lúc {q.lich.gio}h
+                  Lịch: {moTaLich(q.lich)}
                 </span>
               )}
             </p>

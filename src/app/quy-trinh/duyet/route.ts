@@ -3,6 +3,7 @@ import { themViec } from "@/lib/hop-viec";
 import { themBaiHoc } from "@/lib/bai-hoc";
 import { buocLamDuoc, docQuyTrinh, tinhLanChay } from "@/lib/quy-trinh";
 import { nhatKyQuyTrinh, thanhDongLan } from "@/lib/lan-chay";
+import { luuKhiDuyet } from "@/lib/luu-khi-duyet";
 import { tuCungTrang } from "@/lib/cung-trang";
 import { cookieTuHeader, docPhien } from "@/lib/phien";
 
@@ -35,10 +36,12 @@ export async function POST(req: Request) {
     loai: "duyet",
   });
   if (!ok) await themBaiHoc(qt.id, { buoc: b.id, noiDung: gopY, nguon: "tra-ve", lanChay: lan });
+  // Bước có đặt thư mục Tài liệu: lưu bản đã duyệt (lỗi lưu không làm hỏng việc duyệt)
+  const daLuu = ok ? await luuKhiDuyet(qt, b.id, lan).catch(() => null) : null;
   // Đánh thức bộ chạy nền: làm tiếp sau khi duyệt, hoặc sửa theo góp ý.
   // Duyệt bước cuối (lần chạy đã hoàn tất, không còn bước nào làm được) thì không thả việc thừa vào hộp.
   const tinh = tinhLanChay(qt.buoc, (await nhatKyQuyTrinh(qt.id)).filter((l) => l.lanChay === lan).map(thanhDongLan));
-  if (!buocLamDuoc(qt.buoc, tinh).length) return tra({ ok: true, hoanTat: true });
+  if (!buocLamDuoc(qt.buoc, tinh).length) return tra({ ok: true, hoanTat: true, daLuu });
   await themViec({ duAn: qt.id, lanChay: lan, nguon: "duyet", deBai: ok ? `Đã duyệt bước "${b.ten}": làm tiếp.` : `Trả về bước "${b.ten}": ${gopY}` });
-  return tra({ ok: true });
+  return tra({ ok: true, daLuu });
 }

@@ -74,6 +74,7 @@ export function lamSach(v: Record<string, unknown>): { du: Omit<QuyTrinh, "id" |
         khi: chu(v?.khi, 200),
         toiDa: Math.max(1, Math.min(5, Math.round(Number(v?.toiDa) || 2))),
       })),
+      luuTaiLieu: chu(b.luuTaiLieu, 60),
     });
   }
   for (const b of buoc) b.sau = b.sau.filter((s) => daCo.has(s) && s !== b.id);
@@ -91,8 +92,10 @@ export function lamSach(v: Record<string, unknown>): { du: Omit<QuyTrinh, "id" |
     thu: Array.isArray(l.thu) ? [...new Set((l.thu as unknown[]).map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x <= 6))].sort() : [],
     gio: Math.max(0, Math.min(23, Math.round(Number(l.gio) || 8))),
     deBai: chu(l.deBai, 500),
+    kieu: l.kieu === "thang" ? ("thang" as const) : ("tuan" as const),
+    ngay: Math.max(1, Math.min(28, Math.round(Number(l.ngay) || 1))),
   };
-  if (lich.bat && (!lich.thu.length || !lich.deBai)) return { loi: "Lịch tự chạy cần chọn ít nhất một ngày và ghi đề bài." };
+  if (lich.bat && ((lich.kieu === "tuan" && !lich.thu.length) || !lich.deBai)) return { loi: "Lịch tự chạy cần chọn ngày chạy và ghi đề bài." };
   return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc, lich, chayNen: v.chayNen === true } };
 }
 

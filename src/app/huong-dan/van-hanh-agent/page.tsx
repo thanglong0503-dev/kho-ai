@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { DongLenh } from "@/components/NutChep";
-import { docQuyTrinh } from "@/lib/quy-trinh";
+import { docQuyTrinh, moTaLich } from "@/lib/quy-trinh";
 
 export const metadata: Metadata = {
   title: "Vận hành agent từ A đến Z",
@@ -30,7 +30,6 @@ const Phan = ({ chu, tieuDe, moTa }: { chu: string; tieuDe: string; moTa?: strin
   </div>
 );
 
-const THU = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
 // Danh sách quy trình đang có, đọc thẳng từ Hub để hướng dẫn luôn khớp
 async function QuyTrinhDangCo() {
@@ -60,7 +59,7 @@ async function QuyTrinhDangCo() {
                 </span>
               </td>
               <td className="px-3 py-2">{q.chayNen ? "Bộ chạy nền tự làm" : "Bạn mở chat"}</td>
-              <td className="px-3 py-2">{q.lich?.bat ? `${q.lich.thu.map((t) => THU[t]).join(", ")} lúc ${q.lich.gio}h` : "Không"}</td>
+              <td className="px-3 py-2">{q.lich?.bat ? moTaLich(q.lich) : "Không"}</td>
               <td className="px-3 py-2">Chạy quy trình {q.id}: &lt;đề bài&gt;</td>
             </tr>
           ))}

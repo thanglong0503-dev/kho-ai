@@ -326,6 +326,10 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
                   <span className={nhan}>Đầu ra (bước này giao gì)</span>
                   <textarea rows={2} value={chon.data.b.dauRa ?? ""} onChange={(e) => suaBuoc(chon.id, { dauRa: e.target.value })} className={o} placeholder="Ví dụ: tệp MP4 1080p, link báo cáo" />
                 </label>
+                <label className="block">
+                  <span className={nhan}>Duyệt xong thì lưu kết quả vào Tài liệu, thư mục</span>
+                  <input value={chon.data.b.luuTaiLieu ?? ""} onChange={(e) => suaBuoc(chon.id, { luuTaiLieu: e.target.value })} className={o} placeholder="Bỏ trống là không lưu. Ví dụ: Khảo sát đối thủ" />
+                </label>
                 <SuaVongSua b={chon.data.b} truoc={sapThuTu(buocHien).filter((x) => cacBuocTruoc(buocHien, chon.id).has(x.id))} sua={(vongSua) => suaBuoc(chon.id, { vongSua })} o={o} nhan={nhan} />
                 <p className="text-[12px] text-chu-phu">Mã bước (agent ghi khi báo cáo): <code className="rounded bg-nen-noi px-1">{chon.id}</code></p>
                 <button onClick={() => xoaBuoc(chon.id)} className="text-[13px] font-semibold text-[#d93a3a] hover:underline">
@@ -446,17 +450,32 @@ function SuaLich({ lich, sua, o, nhan }: { lich: Lich; sua: (x: Partial<Lich>) =
       </label>
       {lich.bat && (
         <div className="mt-2 space-y-2">
-          <div className="flex flex-wrap gap-1">
-            {TEN_THU.map((t, i) => (
-              <button
-                key={t}
-                onClick={() => sua({ thu: lich.thu.includes(i) ? lich.thu.filter((x) => x !== i) : [...lich.thu, i].sort() })}
-                className={`rounded px-2 py-1 text-[12px] font-semibold ${lich.thu.includes(i) ? "bg-nhan text-white" : "bg-nen-noi text-chu-phu"}`}
-              >
-                {t}
+          <div className="flex gap-1 text-[12px] font-semibold">
+            {(["tuan", "thang"] as const).map((k) => (
+              <button key={k} onClick={() => sua({ kieu: k })} className={`rounded px-2 py-1 ${(lich.kieu ?? "tuan") === k ? "bg-nhan text-white" : "bg-nen-noi text-chu-phu"}`}>
+                {k === "tuan" ? "Hằng tuần" : "Hằng tháng"}
               </button>
             ))}
           </div>
+          {lich.kieu === "thang" ? (
+            <label className="flex items-center gap-2 text-[13px]">
+              Ngày
+              <input type="number" min={1} max={28} value={lich.ngay ?? 1} onChange={(e) => sua({ ngay: Math.max(1, Math.min(28, Number(e.target.value) || 1)) })} className={`${o} w-16`} />
+              mỗi tháng (1–28)
+            </label>
+          ) : (
+            <div className="flex flex-wrap gap-1">
+              {TEN_THU.map((t, i) => (
+                <button
+                  key={t}
+                  onClick={() => sua({ thu: lich.thu.includes(i) ? lich.thu.filter((x) => x !== i) : [...lich.thu, i].sort() })}
+                  className={`rounded px-2 py-1 text-[12px] font-semibold ${lich.thu.includes(i) ? "bg-nhan text-white" : "bg-nen-noi text-chu-phu"}`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          )}
           <label className="flex items-center gap-2 text-[13px]">
             Lúc
             <input type="number" min={0} max={23} value={lich.gio} onChange={(e) => sua({ gio: Math.max(0, Math.min(23, Number(e.target.value) || 0)) })} className={`${o} w-16`} />
@@ -727,6 +746,7 @@ function KhungDuyet({ qtId, lan, b, x }: { qtId: string; lan: string; b: Buoc; x
       <p className="mt-1 font-semibold">{b.ten}</p>
       {x.lyDo && x.lyDo !== "Chờ người duyệt" && <p className="mt-1 text-[13px] text-cam-dam">{x.lyDo}</p>}
       {x.ketQua?.ghiChu && <p className="mt-1 text-[14px] break-words">{x.ketQua.ghiChu}</p>}
+      {b.luuTaiLieu && <p className="mt-1 text-[13px] text-chu-phu">Bấm Duyệt là bản này tự lưu vào Tài liệu, thư mục “{b.luuTaiLieu}”.</p>}
       {x.ketQua?.tepHub && (
         <a href={`/ket-qua/${x.ketQua.tepHub}`} target="_blank" className="mt-1 mr-3 inline-block text-[13px] font-semibold text-nhan hover:underline">
           Xem kết quả trên Hub →

@@ -1,6 +1,8 @@
 import { docSoAgent } from "@/lib/so-agent";
 import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
 import { themBaiHoc } from "@/lib/bai-hoc";
+import { docQuyTrinh } from "@/lib/quy-trinh";
+import { luuKhiDuyet } from "@/lib/luu-khi-duyet";
 
 // Cổng nhận báo cáo từ agent. Không dùng phiên đăng nhập mà dùng mã báo cáo riêng:
 //   Authorization: Bearer dbh_...
@@ -67,5 +69,11 @@ export async function POST(req: Request) {
     if (loai === "duyet" && !ok && v.buoc) await themBaiHoc(duAn, { buoc: String(v.buoc), noiDung: gopY, nguon: "tra-ve", lanChay: ngan(v.lanChay, 60) });
     if (!loai && ok && v.traVe) await themBaiHoc(duAn, { buoc: String(v.traVe), noiDung: gopY, nguon: "fix", lanChay: ngan(v.lanChay, 60) });
   }
-  return tra({ ok: true, agent: a.ten });
+  // Duyệt ghi lại từ chat: bước có đặt thư mục Tài liệu thì lưu bản đã duyệt như khi bấm Duyệt trên Hub
+  let daLuu: string | null = null;
+  if (loai === "duyet" && ok && duAn && v.buoc && v.lanChay) {
+    const qt = (await docQuyTrinh()).find((q) => q.id === duAn);
+    if (qt) daLuu = await luuKhiDuyet(qt, String(v.buoc), String(v.lanChay).slice(0, 60)).catch(() => null);
+  }
+  return tra({ ok: true, agent: a.ten, daLuu });
 }

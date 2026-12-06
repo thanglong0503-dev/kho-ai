@@ -16,17 +16,32 @@ export type Buoc = {
   dauVao?: string;
   dauRa?: string;
   vongSua?: VongSua[];
+  // luuTaiLieu: tên thư mục trong Tài liệu; khi người duyệt bấm Duyệt bước này, Hub tự lưu tệp kết quả của bước vào đó
+  luuTaiLieu?: string;
 };
-// lich: tự giao việc định kỳ (giờ Việt Nam). thu: 0 = Chủ nhật … 6 = thứ Bảy.
-export type Lich = { bat: boolean; thu: number[]; gio: number; deBai: string };
+// lich: tự giao việc định kỳ (giờ Việt Nam). kieu "tuan": các thứ trong `thu` (0 = Chủ nhật … 6 = thứ Bảy);
+// kieu "thang": ngày `ngay` (1–28) mỗi tháng. Lịch cũ không có kieu là "tuan".
+export type Lich = { bat: boolean; thu: number[]; gio: number; deBai: string; kieu?: "tuan" | "thang"; ngay?: number };
+export const moTaLich = (l: Lich) =>
+  l.kieu === "thang" ? `Ngày ${l.ngay ?? 1} hằng tháng lúc ${l.gio}h` : `${l.thu.map((t) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][t]).join(", ")} lúc ${l.gio}h`;
 // chayNen: bộ chạy nền trên máy được tự nhận việc của quy trình này (chỉ bật cho quy trình không cần đăng nhập, không đăng gì ra ngoài)
 export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number; lich?: Lich; chayNen?: boolean };
 
 // Lần đến hạn gần nhất của lịch, tính tới thời điểm `bay` (giây). Việt Nam là UTC+7, không đổi giờ mùa hè.
 export function lanDenHan(lich: Lich | undefined, bay: number): number | null {
-  if (!lich?.bat || !lich.thu.length) return null;
+  if (!lich?.bat) return null;
   const LECH = 7 * 3600;
   const ngayVN = Math.floor((bay + LECH) / 86400);
+  if (lich.kieu === "thang") {
+    // Tìm lùi tối đa 62 ngày tới ngày `ngay` gần nhất đã qua giờ hẹn
+    for (let lui = 0; lui <= 62; lui++) {
+      const ngay = ngayVN - lui;
+      const luc = ngay * 86400 + lich.gio * 3600 - LECH;
+      if (new Date(ngay * 86400 * 1000).getUTCDate() === (lich.ngay ?? 1) && luc <= bay) return luc;
+    }
+    return null;
+  }
+  if (!lich.thu.length) return null;
   for (let lui = 0; lui <= 7; lui++) {
     const ngay = ngayVN - lui;
     const thu = (ngay + 4) % 7; // 1/1/1970 là thứ Năm
