@@ -8,6 +8,8 @@ import { docQuyTrinh } from "@/lib/quy-trinh";
 import { kichThuoc, ngayGioVN } from "@/lib/hien-tep";
 
 export const metadata: Metadata = { title: "Kết quả agent" };
+// Mã mẫu cho bước dựng; trang thật đọc kho lúc có yêu cầu
+export const generateStaticParams = () => [{ id: "0000000000000000" }];
 
 const XEM_TRONG_KHUNG = new Set(["md", "txt", "csv", "json", "html", "htm", "pdf", "svg"]);
 const ANH = new Set(["png", "jpg", "jpeg", "webp"]);
