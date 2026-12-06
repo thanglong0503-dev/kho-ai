@@ -4,10 +4,10 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { TaoQuyTrinh } from "@/components/QuyTrinh";
 import { BA_MUOI_NGAY, docNhatKyGanDay } from "@/lib/nhat-ky-agent";
-import { docQuyTrinh } from "@/lib/quy-trinh";
+import { docQuyTrinh, type QuyTrinh } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
-import { conCho, dsViec } from "@/lib/hop-viec";
+import { conCho, dsViec, type Viec } from "@/lib/hop-viec";
 import { nhatKyQuyTrinh, tomTatLanChay } from "@/lib/lan-chay";
 
 export const metadata: Metadata = { title: "Quy trình" };
@@ -21,7 +21,10 @@ async function DanhSach() {
   const choDuyet = new Map(ds.map((q, i) => [q.id, tom[i].filter((l) => l.choDuyet > 0)]));
   if (!ds.length) return <p className="rounded-xl border border-dashed border-vien-ro p-8 text-center text-chu-phu">Chưa có quy trình nào. Tài khoản quản lý tạo quy trình đầu tiên ở ô phía trên.</p>;
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <>
+      <DangChay ds={ds} tom={tom} viec={viec} />
+      <h2 className="mb-3 text-xl font-bold">Tất cả quy trình</h2>
+      <div className="grid gap-4 md:grid-cols-2">
       {ds.map((q) => {
         const cua = nk.filter((l) => l.duAn === q.id);
         const lan = new Set(cua.map((l) => l.lanChay).filter(Boolean)).size;
@@ -49,7 +52,9 @@ async function DanhSach() {
               </p>
             )}
             {viec.some((v) => v.duAn === q.id && conCho(v)) && (
-              <p className="mt-2 text-[13px] text-cam-dam">{viec.filter((v) => v.duAn === q.id && conCho(v)).length} {q.chayNen ? " việc đang chờ bộ chạy" : " việc chờ làm trong chat"}</p>
+              <p className="mt-2 text-[13px] text-cam-dam">{viec.filter((v) => v.duAn === q.id && conCho(v)).length}
+                {q.chayNen ? " việc đang chờ bộ chạy" : " việc chờ làm trong chat"}
+              </p>
             )}
             <p className="mt-3 border-t border-vien pt-3 text-[13px] text-chu-phu">
               {lan ? `${lan} lần chạy 30 ngày · gần nhất ${ngayGioVN(cuoi)}` : "Chưa có lần chạy nào"}
@@ -57,7 +62,97 @@ async function DanhSach() {
           </Link>
         );
       })}
-    </div>
+      </div>
+    </>
+  );
+}
+
+type TomTat = ReturnType<typeof tomTatLanChay>[number];
+const NGAY = 86400;
+
+// Bảng "Đang chạy": nhìn một lần là biết lần chạy nào đang làm, chờ duyệt, kẹt hay vừa xong, khỏi mở từng quy trình
+function DangChay({ ds, tom, viec }: { ds: QuyTrinh[]; tom: TomTat[][]; viec: Viec[] }) {
+  const bay = Math.max(0, ...tom.flat().map((l) => l.capNhat), ...viec.map((v) => v.t));
+  type Dong = { q: QuyTrinh; ma: string; xong: number; tong: number; capNhat: number; nhan: string; mau: string; chiTiet: string; ketQua: TomTat["ketQuaCuoi"] };
+  const dong: Dong[] = [];
+  const vuaXong: Dong[] = [];
+  ds.forEach((q, i) => {
+    const viecCua = viec.filter((v) => v.duAn === q.id);
+    for (const l of tom[i]) {
+      if (bay - l.capNhat > 30 * NGAY) continue;
+      const v = viecCua.find((x) => x.lanChay === l.ma && conCho(x));
+      const dangLam = viecCua.find((x) => x.lanChay === l.ma && x.trangThai === "dang" && !conCho(x));
+      const goc = { q, ma: l.ma, xong: l.xong, tong: l.tong, capNhat: l.capNhat, ketQua: l.ketQuaCuoi };
+      if (l.hoanTat) {
+        if (bay - l.capNhat <= 7 * NGAY) vuaXong.push({ ...goc, nhan: "Hoàn tất", mau: "bg-[#e8f5ee] text-[#1b9e57]", chiTiet: "" });
+        continue;
+      }
+      if (dangLam) dong.push({ ...goc, nhan: "Agent đang làm", mau: "bg-[#e8f0fb] text-nhan", chiTiet: l.tenLamTiep.join(", ") });
+      else if (l.tenChoDuyet.length) dong.push({ ...goc, nhan: "Chờ bạn duyệt", mau: "bg-[#f7f4ff] text-[#6b4fd8]", chiTiet: l.tenChoDuyet.join(", ") });
+      else if (l.tenLoi.length) dong.push({ ...goc, nhan: "Lỗi", mau: "bg-[#fbeaea] text-[#d93a3a]", chiTiet: l.tenLoi.join(", ") });
+      else if (v) dong.push({ ...goc, nhan: q.chayNen ? "Chờ bộ chạy nhận" : "Chờ làm trong chat", mau: "bg-cam-nen text-cam-dam", chiTiet: l.tenLamTiep.join(", ") });
+      else dong.push({ ...goc, nhan: "Dừng giữa chừng", mau: "bg-nen-noi text-chu-phu", chiTiet: l.tenLamTiep.length ? `Làm tiếp được: ${l.tenLamTiep.join(", ")}` : "" });
+    }
+    // Việc mới giao, chưa có bước nào chạy
+    for (const v of viecCua) {
+      if (!conCho(v) || tom[i].some((l) => l.ma === v.lanChay)) continue;
+      dong.push({ q, ma: v.lanChay, xong: 0, tong: q.buoc.length, capNhat: v.t, nhan: q.chayNen ? "Chờ bộ chạy nhận" : "Chờ làm trong chat", mau: "bg-cam-nen text-cam-dam", chiTiet: v.deBai.split("\n")[0].slice(0, 120), ketQua: null });
+    }
+  });
+  dong.sort((a, b) => b.capNhat - a.capNhat);
+  const the = (d: Dong) => (
+    <li key={`${d.q.id}/${d.ma}`} className="grid gap-x-4 gap-y-1.5 border-t border-vien px-4 py-3 first:border-t-0 md:grid-cols-[1.3fr_1fr_1.4fr_auto] md:items-center">
+      <div className="min-w-0">
+        <Link href={`/quy-trinh/${d.q.id}?lan=${encodeURIComponent(d.ma)}`} className="font-semibold text-nhan hover:underline">
+          {d.q.ten}
+        </Link>
+        <span className="block truncate text-[12px] text-chu-phu">{d.ma}</span>
+      </div>
+      <div>
+        <div className="flex items-center gap-2 text-[12px] text-chu-phu">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-nen-noi">
+            <span className="block h-full rounded-full bg-cam" style={{ width: `${d.tong ? (100 * d.xong) / d.tong : 0}%` }} />
+          </span>
+          <span className="so shrink-0">
+            {d.xong}/{d.tong} bước
+          </span>
+        </div>
+      </div>
+      <div className="min-w-0 text-[13px]">
+        <span className={`mr-2 rounded px-1.5 py-0.5 text-[11px] font-semibold ${d.mau}`}>{d.nhan}</span>
+        <span className="text-chu-phu">{d.chiTiet}</span>
+      </div>
+      <div className="flex items-center gap-3 text-[12px] text-chu-phu md:justify-end">
+        <span>{ngayGioVN(d.capNhat)}</span>
+        {d.ketQua?.tepHub ? (
+          <Link href={`/ket-qua/${d.ketQua.tepHub}`} className="font-semibold text-nhan hover:underline">
+            Xem kết quả
+          </Link>
+        ) : d.ketQua?.link && /^https?:\/\//i.test(d.ketQua.link) ? (
+          <a href={d.ketQua.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-nhan hover:underline">
+            Xem kết quả
+          </a>
+        ) : null}
+      </div>
+    </li>
+  );
+  return (
+    <section className="mb-8">
+      <h2 className="mb-3 text-xl font-bold">
+        Đang chạy <span className="text-[14px] font-normal text-chu-phu">({dong.length})</span>
+      </h2>
+      {dong.length ? (
+        <ul className="rounded-xl border border-vien">{dong.map(the)}</ul>
+      ) : (
+        <p className="rounded-xl border border-dashed border-vien-ro p-5 text-[14px] text-chu-phu">Không có lần chạy nào đang dở. Giao việc ở Hộp việc của từng quy trình.</p>
+      )}
+      {vuaXong.length > 0 && (
+        <>
+          <h3 className="mt-6 mb-3 text-[15px] font-bold">Vừa hoàn tất (7 ngày)</h3>
+          <ul className="rounded-xl border border-vien">{vuaXong.sort((a, b) => b.capNhat - a.capNhat).map(the)}</ul>
+        </>
+      )}
+    </section>
   );
 }
 

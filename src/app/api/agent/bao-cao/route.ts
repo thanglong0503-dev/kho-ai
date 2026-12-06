@@ -7,6 +7,7 @@ import { themBaiHoc } from "@/lib/bai-hoc";
 //   { "agent": "<mã agent hoặc đúng tên>", "ketQua": "ok" | "loi", "giay": 42, "chiPhi": 3500, "loi": "...", "ghiChu": "...",
 //     "link": "https://... hoặc đường dẫn tệp", "lanChay": "id video", "duAn": "<mã quy trình>", "buoc": "<mã bước>",
 //     "gui": "<agent nhận tiếp>", "loai": "tin" (tin trao đổi, không tính là lượt chạy) | "duyet" (người duyệt bước, cần buoc),
+//     "tepHub": "<mã 16 ký tự từ /api/agent/ket-qua>" (bản tệp kết quả đã tải lên Hub),
 //     "traVe": "<mã bước>" (bước xong nhưng phải sửa, quay về bước đó theo vòng sửa),
 //     "token": { "vao": 12, "ra": 3400, "cacheGhi": 20000, "cacheDoc": 900000, "model": "claude-..." } }
 // chiPhi tính bằng đồng. Mỗi yêu cầu tối đa 8 KB.
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
     gui: gui?.id ?? null,
     loai,
     traVe: ngan(v.traVe, 20),
+    tepHub: typeof v.tepHub === "string" && /^[a-f0-9]{16}$/.test(v.tepHub) ? v.tepHub : null,
     token: loai ? null : token && token.vao + token.ra + token.cacheGhi + token.cacheDoc > 0 ? token : null,
   });
   // Sổ bài học: trả về trong chat, hoặc bước kiểm tra kết luận phải sửa bước trước

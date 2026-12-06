@@ -207,6 +207,11 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
                         {l.loai === "tin" && <span className="text-cam-dam"> · tin trao đổi</span>}
                         {l.gui && <span className="text-chu-phu"> → {tenAgent.get(l.gui) ?? "agent đã xoá"}</span>}
                         {(l.loi || l.ghiChu) && <span className="block break-words">{l.loi ?? l.ghiChu}</span>}
+                        {l.tepHub && (
+                          <a href={`/ket-qua/${l.tepHub}`} target="_blank" className="block font-semibold text-nhan hover:underline">
+                            Xem kết quả trên Hub →
+                          </a>
+                        )}
                         {l.link &&
                           (laLinkWeb(l.link) ? (
                             <a href={l.link} target="_blank" rel="noopener noreferrer" className="block truncate font-semibold text-nhan hover:underline">

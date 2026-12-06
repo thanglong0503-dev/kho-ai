@@ -20,6 +20,7 @@ export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number };
 //   loai: "tin" là tin trao đổi giữa agent, không tính là một lượt chạy
 //         "duyet" là người duyệt một bước (ok = duyệt, không ok = trả về kèm góp ý trong ghiChu)
 //   traVe: bước xong nhưng kết luận phải sửa, quay về bước này (theo vòng sửa của quy trình)
+//   tepHub: mã tệp kết quả agent đã tải lên Hub (/ket-qua/<mã>), để xem trên web; link vẫn giữ đường dẫn trên máy
 //   token: số token Claude Code dùng cho bước này (đọc từ nhật ký phiên trên máy chạy agent)
 export type LuotChay = {
   t: number;
@@ -38,6 +39,7 @@ export type LuotChay = {
   loai?: "tin" | "duyet" | null;
   traVe?: string | null;
   token?: Token | null;
+  tepHub?: string | null;
 };
 export const laLuot = (l: LuotChay) => l.loai !== "tin" && l.loai !== "duyet";
 export const laLinkWeb = (s?: string | null) => !!s && /^https?:\/\/[^\s]+$/i.test(s);

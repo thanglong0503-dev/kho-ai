@@ -41,6 +41,7 @@ export type DongNk = {
   loai: string | null;
   traVe: string | null;
   token: Token | null;
+  tepHub: string | null;
 };
 
 // Một việc trong hộp việc (rút gọn gửi xuống trình duyệt)
@@ -726,6 +727,11 @@ function KhungDuyet({ qtId, lan, b, x }: { qtId: string; lan: string; b: Buoc; x
       <p className="mt-1 font-semibold">{b.ten}</p>
       {x.lyDo && x.lyDo !== "Chờ người duyệt" && <p className="mt-1 text-[13px] text-cam-dam">{x.lyDo}</p>}
       {x.ketQua?.ghiChu && <p className="mt-1 text-[14px] break-words">{x.ketQua.ghiChu}</p>}
+      {x.ketQua?.tepHub && (
+        <a href={`/ket-qua/${x.ketQua.tepHub}`} target="_blank" className="mt-1 mr-3 inline-block text-[13px] font-semibold text-nhan hover:underline">
+          Xem kết quả trên Hub →
+        </a>
+      )}
       {x.ketQua?.link &&
         (/^https?:\/\//i.test(x.ketQua.link) ? (
           <a href={x.ketQua.link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[13px] font-semibold text-nhan hover:underline">
@@ -923,6 +929,11 @@ function HoiThoai({
                         </span>
                       </p>
                       {(l.loi || l.ghiChu) && <p className={`mt-1 text-[14px] break-words ${l.ok ? "" : "text-[#d93a3a]"}`}>{l.loi ?? l.ghiChu}</p>}
+                      {l.tepHub && (
+                        <a href={`/ket-qua/${l.tepHub}`} target="_blank" className="mt-1 mr-3 inline-block text-[13px] font-semibold text-nhan hover:underline">
+                          Xem kết quả trên Hub →
+                        </a>
+                      )}
                       {l.link &&
                         (/^https?:\/\//i.test(l.link) ? (
                           <a href={l.link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[13px] font-semibold text-nhan hover:underline">

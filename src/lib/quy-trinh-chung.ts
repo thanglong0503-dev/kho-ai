@@ -110,6 +110,7 @@ export type DongLan = {
   ghiChu: string | null;
   loi: string | null;
   link: string | null;
+  tepHub?: string | null;
 };
 export type TrangThaiBuoc = "xong" | "choDuyet" | "loi" | "tiep" | "lamLai" | "cho";
 export type TinhBuoc = {

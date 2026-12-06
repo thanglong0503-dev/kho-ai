@@ -43,7 +43,7 @@ export async function GET(req: Request) {
         agent: b.agent ? { id: b.agent, ten: tenAgent.get(b.agent) ?? null } : null,
         trangThai: x.trangThai,
         lyDo: x.lyDo,
-        ketQua: x.ketQua ? { link: x.ketQua.link, ghiChu: x.ketQua.ghiChu, luc: x.ketQua.t } : null,
+        ketQua: x.ketQua ? { link: x.ketQua.link, tepHub: x.ketQua.tepHub ?? null, ghiChu: x.ketQua.ghiChu, luc: x.ketQua.t } : null,
         nguoiDuyet: b.duyet,
         huongDan: b.huongDan,
         dauVao: b.dauVao ?? "",
