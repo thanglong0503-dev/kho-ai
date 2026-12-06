@@ -2,6 +2,7 @@ import { kiemTraMa } from "@/lib/nhat-ky-agent";
 import { docQuyTrinh, sapThuTu, buocLamDuoc, tinhLanChay } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
 import { nhatKyQuyTrinh, thanhDongLan, tomTatLanChay } from "@/lib/lan-chay";
+import { docBaiHoc } from "@/lib/bai-hoc";
 
 // Agent hỏi trạng thái lần chạy để làm tiếp đúng chỗ (kể cả sau khi bị ngắt giữa chừng).
 //   GET /api/agent/lan-chay?du-an=<mã quy trình>             → các lần chạy 90 ngày, lần nào còn dở
@@ -25,6 +26,7 @@ export async function GET(req: Request) {
   const tenAgent = new Map(agent.map((a) => [a.id, a.ten]));
   const tenBuoc = new Map(qt.buoc.map((b) => [b.id, b.ten]));
   const kq = (id: string) => tinh.get(id)?.ketQua;
+  const baiHoc = await docBaiHoc(qt.id);
   return tra({
     id: qt.id,
     ten: qt.ten,
@@ -48,6 +50,7 @@ export async function GET(req: Request) {
         dauRa: b.dauRa ?? "",
         nhanTu: b.sau.map((s) => ({ id: s, ten: tenBuoc.get(s), link: kq(s)?.link ?? null, ghiChu: kq(s)?.ghiChu ?? null })),
         vongSua: (b.vongSua ?? []).map((v) => ({ ve: { id: v.den, ten: tenBuoc.get(v.den) }, khi: v.khi, toiDa: v.toiDa, daDung: x.vong[v.den] ?? 0 })),
+        baiHoc: baiHoc.filter((h) => h.buoc === b.id).slice(0, 5).map((h) => ({ noiDung: h.noiDung, dem: h.dem, ghim: h.ghim })),
       };
     }),
   });

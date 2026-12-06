@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { BangAgent } from "@/components/SoAgent";
 import { ChiNguoiSua } from "@/components/ChiNguoiSua";
+import { chatLuong } from "@/lib/chat-luong";
+import { docQuyTrinh } from "@/lib/quy-trinh";
 import { BAY_NGAY, BA_MUOI_NGAY, bayGio, docNhatKyGanDay, gioTietKiem, tongHop } from "@/lib/nhat-ky-agent";
 import { MUC_TIEU, NHOM_AGENT, docSoAgent } from "@/lib/so-agent";
 
@@ -21,12 +23,17 @@ function O({ nhan, so, phu }: { nhan: string; so: React.ReactNode; phu: React.Re
 
 async function NoiDung() {
   await connection();
-  const [ds, nk30] = await Promise.all([docSoAgent(), docNhatKyGanDay(BA_MUOI_NGAY)]);
+  const [ds, nk30, qts] = await Promise.all([docSoAgent(), docNhatKyGanDay(BA_MUOI_NGAY), docQuyTrinh()]);
+  const duAnCo = new Set(qts.map((q) => q.id));
   const nk = nk30.filter((l) => l.t >= bayGio() - BAY_NGAY);
   const tuan = tongHop(nk);
   const tietKiem = gioTietKiem(nk30, new Map(ds.map((a) => [a.id, a.phutLamTay ?? 0])));
   const coKhai = ds.filter((a) => a.phutLamTay).length;
-  const thongKe = Object.fromEntries(ds.map((a) => [a.id, tongHop(nk.filter((l) => l.agent === a.id))]).filter(([, t]) => (t as { luot: number }).luot > 0));
+  const thongKe = Object.fromEntries(
+    ds
+      .map((a) => [a.id, { ...tongHop(nk.filter((l) => l.agent === a.id)), datLanDau: chatLuong(nk30, a.id, bayGio() - BA_MUOI_NGAY, bayGio() + 1, duAnCo)?.datLanDau ?? null }] as const)
+      .filter(([, t]) => t.luot > 0 || t.datLanDau != null),
+  );
   const chayThat = ds.filter((a) => a.trangThai === "Chạy thật").length;
   const dangLam = ds.filter((a) => a.trangThai === "Đang xây" || a.trangThai === "Chạy thử").length;
   const chuaGiao = ds.filter((a) => !a.phuTrach || !a.duPhong).length;

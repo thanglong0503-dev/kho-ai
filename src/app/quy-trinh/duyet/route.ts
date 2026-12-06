@@ -1,5 +1,6 @@
 import { ghiLuot } from "@/lib/nhat-ky-agent";
 import { themViec } from "@/lib/hop-viec";
+import { themBaiHoc } from "@/lib/bai-hoc";
 import { docQuyTrinh } from "@/lib/quy-trinh";
 import { tuCungTrang } from "@/lib/cung-trang";
 import { cookieTuHeader, docPhien } from "@/lib/phien";
@@ -32,6 +33,7 @@ export async function POST(req: Request) {
     buoc: b.id,
     loai: "duyet",
   });
+  if (!ok) await themBaiHoc(qt.id, { buoc: b.id, noiDung: gopY, nguon: "tra-ve", lanChay: lan });
   // Đánh thức bộ chạy nền: làm tiếp sau khi duyệt, hoặc sửa theo góp ý
   await themViec({ duAn: qt.id, lanChay: lan, nguon: "duyet", deBai: ok ? `Đã duyệt bước "${b.ten}": làm tiếp.` : `Trả về bước "${b.ten}": ${gopY}` });
   return tra({ ok: true });

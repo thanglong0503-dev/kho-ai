@@ -15,7 +15,7 @@ async function guiAgent(body: object) {
 }
 
 // Danh sách agent: cột nhóm JD bên trái (giống Kho repo), tìm kiếm, lọc trạng thái
-export function BangAgent({ ds, thongKe = {} }: { ds: Agent[]; thongKe?: Record<string, { luot: number; loi: number }> }) {
+export function BangAgent({ ds, thongKe = {} }: { ds: Agent[]; thongKe?: Record<string, { luot: number; loi: number; datLanDau?: number | null }> }) {
   const router = useRouter();
   const duocSua = useDuocSua();
   const [nhom, setNhom] = useState("");
@@ -143,6 +143,7 @@ export function BangAgent({ ds, thongKe = {} }: { ds: Agent[]; thongKe?: Record<
                       <>
                         {thongKe[a.id].luot} lượt
                         {thongKe[a.id].loi > 0 && <span className="block text-[12px] font-semibold text-[#d93a3a]">{thongKe[a.id].loi} lỗi</span>}
+                        {thongKe[a.id].datLanDau != null && <span className="block text-[12px] text-chu-phu">đạt lần đầu {Math.round(thongKe[a.id].datLanDau! * 100)}%</span>}
                       </>
                     ) : (
                       <span className="text-xam-chu">—</span>

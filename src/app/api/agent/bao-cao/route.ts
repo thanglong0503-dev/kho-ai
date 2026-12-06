@@ -1,5 +1,6 @@
 import { docSoAgent } from "@/lib/so-agent";
 import { ghiLuot, kiemTraMa } from "@/lib/nhat-ky-agent";
+import { themBaiHoc } from "@/lib/bai-hoc";
 
 // Cổng nhận báo cáo từ agent. Không dùng phiên đăng nhập mà dùng mã báo cáo riêng:
 //   Authorization: Bearer dbh_...
@@ -57,5 +58,12 @@ export async function POST(req: Request) {
     traVe: ngan(v.traVe, 20),
     token: loai ? null : token && token.vao + token.ra + token.cacheGhi + token.cacheDoc > 0 ? token : null,
   });
+  // Sổ bài học: trả về trong chat, hoặc bước kiểm tra kết luận phải sửa bước trước
+  const duAn = ngan(v.duAn, 60);
+  const gopY = chu(v.ghiChu)?.trim();
+  if (duAn && gopY) {
+    if (loai === "duyet" && !ok && v.buoc) await themBaiHoc(duAn, { buoc: String(v.buoc), noiDung: gopY, nguon: "tra-ve", lanChay: ngan(v.lanChay, 60) });
+    if (!loai && ok && v.traVe) await themBaiHoc(duAn, { buoc: String(v.traVe), noiDung: gopY, nguon: "fix", lanChay: ngan(v.lanChay, 60) });
+  }
   return tra({ ok: true, agent: a.ten });
 }

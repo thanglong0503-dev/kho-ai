@@ -22,6 +22,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { type Buoc, type Lich, type QuyTrinh, type TinhBuoc, type TrangThaiBuoc, buocLamDuoc, cacBuocTruoc, sapThuTu, tinhLanChay, xepTuDong } from "@/lib/quy-trinh-chung";
 import { type Token, congToken, docSoToken, tokenMoi } from "@/lib/token-chung";
+import type { BaiHoc } from "@/lib/bai-hoc-chung";
 
 export type AgentGon = { id: string; ten: string; nhom: string; trangThai: string };
 // Một dòng nhật ký gửi xuống trình duyệt (đã lọc theo quy trình)
@@ -136,7 +137,7 @@ function gomLanChay(nk: DongNk[]) {
   return [...m].map(([ma, ds]) => ({ ma, ds: ds.sort((a, b) => a.t - b.t) })).sort((a, b) => b.ds[b.ds.length - 1].t - a.ds[a.ds.length - 1].t);
 }
 
-export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec }: { qt: QuyTrinh; agent: AgentGon[]; nk: DongNk[]; lanDau: string | null; viec: ViecGon[] }) {
+export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: QuyTrinh; agent: AgentGon[]; nk: DongNk[]; lanDau: string | null; viec: ViecGon[]; baiHoc: BaiHoc[] }) {
   const duocSua = useDuocSua();
   const router = useRouter();
   const [nodes, setNodes, onNodesChange] = useNodesState<NutBuoc>(qt.buoc.map(thanhNut));
@@ -398,6 +399,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec }: { qt: QuyTrinh; a
       </div>
 
       <HopViec qtId={qt.id} viec={viec} duocSua={duocSua} chonLan={chonLan} />
+      <SoBaiHoc qtId={qt.id} baiHoc={baiHoc} buoc={sapThuTu(buocHien)} duocSua={duocSua} />
       <HoiThoai
         qtId={qt.id}
         buoc={buocHien}
@@ -460,6 +462,128 @@ const CHU_VIEC: Record<string, { chu: string; mau: string }> = {
   loi: { chu: "Lỗi", mau: "bg-[#fbeaea] text-[#d93a3a]" },
 };
 const NGUON_VIEC: Record<string, string> = { giao: "Giao trên Hub", duyet: "Sau khi duyệt", lich: "Theo lịch" };
+
+const NGUON_BAI_HOC: Record<string, string> = { "tra-ve": "Người duyệt trả về", fix: "Bước kiểm tra trả về", agent: "Agent rút ra", tay: "Người quản lý ghi" };
+
+// Sổ bài học: lỗi đã gặp theo từng bước; agent đọc trước khi làm bước đó
+function SoBaiHoc({ qtId, baiHoc, buoc, duocSua }: { qtId: string; baiHoc: BaiHoc[]; buoc: Buoc[]; duocSua: boolean }) {
+  const router = useRouter();
+  const [mo, setMo] = useState(false);
+  const [dangSua, setDangSua] = useState<string | null>(null);
+  const [noiDung, setNoiDung] = useState("");
+  const [buocMoi, setBuocMoi] = useState(buoc[0]?.id ?? "");
+  const [moi, setMoi] = useState("");
+  const [loi, setLoi] = useState<string | null>(null);
+  const gui = async (body: object) => {
+    setLoi(null);
+    const r = await fetch("/quy-trinh/bai-hoc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ duAn: qtId, ...body }) });
+    const kq = (await r.json().catch(() => ({}))) as { loi?: string };
+    if (!r.ok) {
+      setLoi(kq.loi ?? "Chưa lưu được.");
+      return false;
+    }
+    router.refresh();
+    return true;
+  };
+  const coBai = buoc.filter((b) => baiHoc.some((h) => h.buoc === b.id));
+  return (
+    <section className="mt-8 rounded-xl border border-vien p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-bold">Sổ bài học ({baiHoc.length})</h2>
+        <p className="text-[13px] text-chu-phu">Hub tự ghi mỗi lần bị trả về hoặc phải sửa; agent đọc bài học của bước trước khi làm. Ghim cái quan trọng, xoá cái đã lỗi thời.</p>
+      </div>
+      {coBai.map((b) => (
+        <div key={b.id} className="mt-3">
+          <p className="text-[13px] font-semibold text-cam-dam">{b.ten}</p>
+          <ul className="mt-1 space-y-1.5">
+            {baiHoc
+              .filter((h) => h.buoc === b.id)
+              .map((h) => (
+                <li key={h.id} className="rounded-md border border-vien px-3 py-2 text-[14px]">
+                  {dangSua === h.id ? (
+                    <div className="space-y-2">
+                      <textarea rows={2} value={noiDung} onChange={(e) => setNoiDung(e.target.value)} className="w-full rounded-md border border-vien bg-nen px-3 py-2 text-[14px] outline-none focus:border-nhan" />
+                      <div className="flex gap-3 text-[13px]">
+                        <button onClick={async () => (await gui({ id: h.id, noiDung })) && setDangSua(null)} className="font-semibold text-nhan">
+                          Lưu
+                        </button>
+                        <button onClick={() => setDangSua(null)} className="text-chu-phu">
+                          Thôi
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="break-words">
+                        {h.ghim && <b className="text-cam-dam">[Ghim] </b>}
+                        {h.noiDung}
+                      </p>
+                      <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-chu-phu">
+                        <span>
+                          {NGUON_BAI_HOC[h.nguon] ?? h.nguon} · gặp {h.dem} lần · {gio(h.t)}
+                          {h.lanChay && ` · ${h.lanChay}`}
+                        </span>
+                        {duocSua && (
+                          <>
+                            <button onClick={() => gui({ id: h.id, ghim: !h.ghim })} className="font-semibold text-nhan hover:underline">
+                              {h.ghim ? "Bỏ ghim" : "Ghim"}
+                            </button>
+                            <button
+                              onClick={() => {
+                                setDangSua(h.id);
+                                setNoiDung(h.noiDung);
+                              }}
+                              className="font-semibold text-nhan hover:underline"
+                            >
+                              Sửa
+                            </button>
+                            <button onClick={() => confirm("Xoá bài học này?") && gui({ id: h.id, xoa: true })} className="font-semibold text-[#d93a3a] hover:underline">
+                              Xoá
+                            </button>
+                          </>
+                        )}
+                      </p>
+                    </>
+                  )}
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+      {!baiHoc.length && <p className="mt-2 text-[14px] text-chu-phu">Chưa có bài học nào. Khi một bước bị trả về hoặc phải sửa, góp ý sẽ tự vào đây.</p>}
+      {duocSua &&
+        (mo ? (
+          <div className="mt-3 grid gap-2 md:grid-cols-[200px_1fr_auto]">
+            <select value={buocMoi} onChange={(e) => setBuocMoi(e.target.value)} className="h-fit rounded-md border border-vien bg-nen px-3 py-2 text-[14px]">
+              {buoc.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.ten}
+                </option>
+              ))}
+            </select>
+            <textarea rows={2} value={moi} onChange={(e) => setMoi(e.target.value)} placeholder="Ví dụ: số liệu phí phải ghi rõ đã gồm phí Sở hay chưa" className="rounded-md border border-vien bg-nen px-3 py-2 text-[14px] outline-none focus:border-nhan" />
+            <button
+              disabled={!moi.trim()}
+              onClick={async () => {
+                if (await gui({ buoc: buocMoi, noiDung: moi })) {
+                  setMoi("");
+                  setMo(false);
+                }
+              }}
+              className="h-fit rounded-md bg-nhan px-5 py-2 text-[14px] font-semibold text-white disabled:opacity-40"
+            >
+              Thêm
+            </button>
+          </div>
+        ) : (
+          <button onClick={() => setMo(true)} className="mt-3 text-[13px] font-semibold text-nhan hover:underline">
+            + Thêm bài học
+          </button>
+        ))}
+      {loi && <p className="mt-2 text-[13px] text-[#d93a3a]">{loi}</p>}
+    </section>
+  );
+}
 
 // Hộp việc: giao việc mới và xem bộ chạy nền đã nhận / làm tới đâu
 function HopViec({ qtId, viec, duocSua, chonLan }: { qtId: string; viec: ViecGon[]; duocSua: boolean; chonLan: (ma: string) => void }) {

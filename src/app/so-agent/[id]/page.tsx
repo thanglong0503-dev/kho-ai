@@ -7,6 +7,8 @@ import { ThaoTacAgent } from "@/components/SoAgent";
 import { MAU_TRANG_THAI, docSoAgent } from "@/lib/so-agent";
 import { BAY_NGAY, BA_MUOI_NGAY, bayGio, congToken, docNhatKyGanDay, docSoToken, gioTietKiem, laLinkWeb, tokenMoi, tongHop } from "@/lib/nhat-ky-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
+import { type ChatLuong, chatLuong } from "@/lib/chat-luong";
+import { docQuyTrinh } from "@/lib/quy-trinh";
 import { DongLenh, KhoiChep } from "@/components/NutChep";
 import type { Agent } from "@/lib/agent-chung";
 
@@ -103,7 +105,13 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
   if (!a) notFound();
   // Agent đứng trước / sau trong dây chuyền: khớp đầu ra của agent này với đầu vào của agent khác (gợi ý, không bắt buộc)
   const cungNhom = ds.filter((x) => x.id !== a.id && x.nhom === a.nhom);
-  const nk = (await docNhatKyGanDay(30 * 24 * 3600)).filter((l) => l.agent === a.id).sort((x, y) => y.t - x.t);
+  // 60 ngày để so chất lượng 30 ngày này với 30 ngày trước; các ô khác vẫn chỉ dùng 30 ngày
+  const [nk60, qts] = await Promise.all([docNhatKyGanDay(2 * BA_MUOI_NGAY), docQuyTrinh()]);
+  const bay = bayGio();
+  const duAnCo = new Set(qts.map((q) => q.id));
+  const clNay = chatLuong(nk60, a.id, bay - BA_MUOI_NGAY, bay + 1, duAnCo);
+  const clTruoc = chatLuong(nk60, a.id, bay - 2 * BA_MUOI_NGAY, bay - BA_MUOI_NGAY, duAnCo);
+  const nk = nk60.filter((l) => l.agent === a.id && l.t >= bay - BA_MUOI_NGAY).sort((x, y) => y.t - x.t);
   const moc = bayGio() - BAY_NGAY;
   const tuan = tongHop(nk.filter((l) => l.t >= moc));
   const tietKiem = gioTietKiem(nk.filter((l) => l.t >= bayGio() - BA_MUOI_NGAY), new Map([[a.id, a.phutLamTay ?? 0]]));
@@ -152,6 +160,7 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </div>
         <aside>
+          <KhungChatLuong nay={clNay} truoc={clTruoc} />
           <div className="rounded-xl border border-vien p-5">
             <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Nhật ký chạy</p>
             {!a.phutLamTay && <p className="mt-1 text-[12px] text-chu-phu">Khai &ldquo;Làm tay mất bao nhiêu phút&rdquo; trong Sửa thông tin để tính giờ tiết kiệm.</p>}
@@ -249,5 +258,50 @@ export default function TrangAgent({ params }: PageProps<"/so-agent/[id]">) {
     <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-nen-phu" />}>
       <ChiTiet params={params} />
     </Suspense>
+  );
+}
+
+// Chất lượng: đạt ngay lần đầu, vòng sửa, token mỗi lần chạy; so với 30 ngày trước để biết sửa skill có hiệu quả không
+function KhungChatLuong({ nay, truoc }: { nay: ChatLuong | null; truoc: ChatLuong | null }) {
+  const pt = (x: number) => `${Math.round(x * 100)}%`;
+  const so = (x: number) => x.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+  const dong: [string, (c: ChatLuong) => string, (c: ChatLuong) => number | null, boolean][] = [
+    ["Bước đã làm", (c) => String(c.soBuoc), () => null, true],
+    ["Đạt ngay lần đầu", (c) => pt(c.datLanDau), (c) => c.datLanDau, true],
+    ["Vòng sửa trung bình", (c) => so(c.vongTB), (c) => c.vongTB, false],
+    ["Token mới mỗi lần chạy", (c) => (c.tokenTB == null ? "–" : docSoToken(Math.round(c.tokenTB))), (c) => c.tokenTB, false],
+  ];
+  return (
+    <div className="mb-4 rounded-xl border border-vien p-5">
+      <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Chất lượng</p>
+      {nay || truoc ? (
+        <table className="mt-3 w-full text-[13px]">
+          <thead>
+            <tr className="text-left text-[11px] text-chu-phu">
+              <th className="pb-1 font-semibold" />
+              <th className="pb-1 text-right font-semibold">30 ngày này</th>
+              <th className="pb-1 text-right font-semibold">30 ngày trước</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dong.map(([ten, hien, giaTri, caoLaTot]) => {
+              const a = nay ? giaTri(nay) : null;
+              const b = truoc ? giaTri(truoc) : null;
+              const tot = a != null && b != null && a !== b ? (a > b) === caoLaTot : null;
+              return (
+                <tr key={ten} className="border-t border-vien">
+                  <td className="py-1.5">{ten}</td>
+                  <td className={`so py-1.5 text-right font-semibold ${tot === true ? "text-[#1b9e57]" : tot === false ? "text-[#d93a3a]" : ""}`}>{nay ? hien(nay) : "–"}</td>
+                  <td className="so py-1.5 text-right text-chu-phu">{truoc ? hien(truoc) : "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      ) : (
+        <p className="mt-2 text-[13px] text-chu-phu">Chưa có số liệu. Chỉ số tính từ các bước agent làm trong một quy trình (báo cáo có mã lần chạy và mã bước).</p>
+      )}
+      <p className="mt-2 text-[12px] text-chu-phu">Đạt ngay lần đầu: bước không bị người duyệt trả về và không bị bước kiểm tra bắt sửa. Xanh là tốt lên, đỏ là kém đi so với 30 ngày trước.</p>
+    </div>
   );
 }
