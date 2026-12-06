@@ -649,7 +649,7 @@ function HopViec({ qtId, viec, duocSua, chonLan, chayNen }: { qtId: string; viec
         <h2 className="text-lg font-bold">Hộp việc</h2>
         <p className="text-[13px] text-chu-phu">
           {chayNen
-            ? "Bộ chạy nền trên máy thức dậy mỗi 15 phút (7h–22h, mọi ngày), nhận việc ở đây và làm tới bước cần duyệt."
+            ? "Bộ chạy nền trên máy thức dậy đầu mỗi giờ (8h–18h, mọi ngày), nhận việc ở đây và làm tới bước cần duyệt."
             : "Quy trình này làm trong chat: mở Claude Code ở thư mục F:\\MAPS và gõ “Làm việc trong hộp của quy trình " + qtId + "”."}
         </p>
       </div>
