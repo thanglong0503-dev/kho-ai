@@ -9,6 +9,7 @@ import { docBaiHoc } from "@/lib/bai-hoc";
 import { BA_MUOI_NGAY, docNhatKyGanDay } from "@/lib/nhat-ky-agent";
 import { docQuyTrinh } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
+import { dsKetQua } from "@/lib/ket-qua";
 
 export const metadata: Metadata = { title: "Quy trình" };
 
@@ -24,9 +25,12 @@ async function ChiTiet({ params, searchParams }: { params: Promise<{ id: string 
   const viec = (await dsViec(id)).slice(0, 15).map((v) => ({ id: v.id, t: v.t, lanChay: v.lanChay, deBai: v.deBai, nguon: v.nguon, trangThai: v.trangThai, xong: v.xong, ketQua: v.ketQua }));
   const qt = ds.find((q) => q.id === id);
   if (!qt) notFound();
+  // Kết quả đã tải lên Hub theo (lần chạy, bước): dùng cho cả dòng báo cáo cũ chưa kèm tepHub (tệp tải riêng bằng luu-ket-qua)
+  const tepTheoBuoc = new Map<string, string>();
+  for (const k of [...(await dsKetQua({ duAn: qt.id }))].reverse()) if (k.lanChay && k.buoc) tepTheoBuoc.set(`${k.lanChay}/${k.buoc}`, k.id);
   const nk: DongNk[] = nkTat
     .filter((l) => l.duAn === qt.id)
-    .map((l) => ({ t: l.t, agent: l.agent, ok: l.ok, giay: l.giay, loi: l.loi, ghiChu: l.ghiChu, nguon: l.nguon, link: l.link ?? null, lanChay: l.lanChay ?? null, buoc: l.buoc ?? null, gui: l.gui ?? null, loai: l.loai ?? null, traVe: l.traVe ?? null, token: l.token ?? null, tepHub: l.tepHub ?? null }));
+    .map((l) => ({ t: l.t, agent: l.agent, ok: l.ok, giay: l.giay, loi: l.loi, ghiChu: l.ghiChu, nguon: l.nguon, link: l.link ?? null, lanChay: l.lanChay ?? null, buoc: l.buoc ?? null, gui: l.gui ?? null, loai: l.loai ?? null, traVe: l.traVe ?? null, token: l.token ?? null, tepHub: l.tepHub ?? (l.ok && !l.loai && l.buoc ? (tepTheoBuoc.get(`${l.lanChay}/${l.buoc}`) ?? null) : null) }));
   return (
     <>
       <section className="py-8">

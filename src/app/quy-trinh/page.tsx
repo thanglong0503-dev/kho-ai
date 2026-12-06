@@ -8,6 +8,7 @@ import { docQuyTrinh, type QuyTrinh } from "@/lib/quy-trinh";
 import { docSoAgent } from "@/lib/so-agent";
 import { ngayGioVN } from "@/lib/hien-tep";
 import { conCho, dsViec, type Viec } from "@/lib/hop-viec";
+import { dsKetQua, type KetQua } from "@/lib/ket-qua";
 import { nhatKyQuyTrinh, tomTatLanChay } from "@/lib/lan-chay";
 
 export const metadata: Metadata = { title: "Quy trình" };
@@ -17,12 +18,12 @@ async function DanhSach() {
   const [ds, nk, agent] = await Promise.all([docQuyTrinh(), docNhatKyGanDay(BA_MUOI_NGAY), docSoAgent()]);
   const tenAgent = new Map(agent.map((a) => [a.id, a.ten]));
   // Hộp thư báo: lần chạy đang chờ duyệt và việc còn trong hộp của từng quy trình
-  const [tom, viec] = await Promise.all([Promise.all(ds.map(async (q) => tomTatLanChay(q, await nhatKyQuyTrinh(q.id)))), dsViec()]);
+  const [tom, viec, ketQua] = await Promise.all([Promise.all(ds.map(async (q) => tomTatLanChay(q, await nhatKyQuyTrinh(q.id)))), dsViec(), dsKetQua()]);
   const choDuyet = new Map(ds.map((q, i) => [q.id, tom[i].filter((l) => l.choDuyet > 0)]));
   if (!ds.length) return <p className="rounded-xl border border-dashed border-vien-ro p-8 text-center text-chu-phu">Chưa có quy trình nào. Tài khoản quản lý tạo quy trình đầu tiên ở ô phía trên.</p>;
   return (
     <>
-      <DangChay ds={ds} tom={tom} viec={viec} />
+      <DangChay ds={ds} tom={tom} viec={viec} ketQua={ketQua} />
       <h2 className="mb-3 text-xl font-bold">Tất cả quy trình</h2>
       <div className="grid gap-4 md:grid-cols-2">
       {ds.map((q) => {
@@ -71,7 +72,7 @@ type TomTat = ReturnType<typeof tomTatLanChay>[number];
 const NGAY = 86400;
 
 // Bảng "Đang chạy": nhìn một lần là biết lần chạy nào đang làm, chờ duyệt, kẹt hay vừa xong, khỏi mở từng quy trình
-function DangChay({ ds, tom, viec }: { ds: QuyTrinh[]; tom: TomTat[][]; viec: Viec[] }) {
+function DangChay({ ds, tom, viec, ketQua }: { ds: QuyTrinh[]; tom: TomTat[][]; viec: Viec[]; ketQua: KetQua[] }) {
   const bay = Math.max(0, ...tom.flat().map((l) => l.capNhat), ...viec.map((v) => v.t));
   type Dong = { q: QuyTrinh; ma: string; xong: number; tong: number; capNhat: number; nhan: string; mau: string; chiTiet: string; ketQua: TomTat["ketQuaCuoi"] };
   const dong: Dong[] = [];
@@ -82,7 +83,10 @@ function DangChay({ ds, tom, viec }: { ds: QuyTrinh[]; tom: TomTat[][]; viec: Vi
       if (bay - l.capNhat > 30 * NGAY) continue;
       const v = viecCua.find((x) => x.lanChay === l.ma && conCho(x));
       const dangLam = viecCua.find((x) => x.lanChay === l.ma && x.trangThai === "dang" && !conCho(x));
-      const goc = { q, ma: l.ma, xong: l.xong, tong: l.tong, capNhat: l.capNhat, ketQua: l.ketQuaCuoi };
+      // Kết quả mới nhất của lần chạy: tepHub kèm báo cáo, nếu không có thì tệp tải riêng lên Hub (ketQua xếp mới nhất trước)
+      const tepRieng = ketQua.find((k) => k.duAn === q.id && k.lanChay === l.ma)?.id ?? null;
+      const kqCuoi = l.ketQuaCuoi ? { ...l.ketQuaCuoi, tepHub: l.ketQuaCuoi.tepHub ?? tepRieng } : tepRieng ? { tepHub: tepRieng, link: null, ghiChu: null } : null;
+      const goc = { q, ma: l.ma, xong: l.xong, tong: l.tong, capNhat: l.capNhat, ketQua: kqCuoi };
       if (l.hoanTat) {
         if (bay - l.capNhat <= 7 * NGAY) vuaXong.push({ ...goc, nhan: "Hoàn tất", mau: "bg-[#e8f5ee] text-[#1b9e57]", chiTiet: "" });
         continue;
