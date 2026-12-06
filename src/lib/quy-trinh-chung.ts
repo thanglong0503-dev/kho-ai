@@ -19,7 +19,8 @@ export type Buoc = {
 };
 // lich: tự giao việc định kỳ (giờ Việt Nam). thu: 0 = Chủ nhật … 6 = thứ Bảy.
 export type Lich = { bat: boolean; thu: number[]; gio: number; deBai: string };
-export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number; lich?: Lich };
+// chayNen: bộ chạy nền trên máy được tự nhận việc của quy trình này (chỉ bật cho quy trình không cần đăng nhập, không đăng gì ra ngoài)
+export type QuyTrinh = { id: string; ten: string; moTa: string; buoc: Buoc[]; ngay: number; lich?: Lich; chayNen?: boolean };
 
 // Lần đến hạn gần nhất của lịch, tính tới thời điểm `bay` (giây). Việt Nam là UTC+7, không đổi giờ mùa hè.
 export function lanDenHan(lich: Lich | undefined, bay: number): number | null {

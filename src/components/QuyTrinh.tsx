@@ -145,6 +145,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
   const [ten, setTen] = useState(qt.ten);
   const [moTa, setMoTa] = useState(qt.moTa);
   const [lich, setLich] = useState<Lich>(qt.lich ?? { bat: false, thu: [1], gio: 8, deBai: "" });
+  const [chayNen, setChayNen] = useState(qt.chayNen === true);
   const [doi, setDoi] = useState(false);
   const [dang, setDang] = useState(false);
   const [baoLoi, setBaoLoi] = useState<string | null>(null);
@@ -216,7 +217,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
   const luu = async () => {
     setDang(true);
     setBaoLoi(null);
-    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, ten, moTa, buoc: buocHien, lich }) });
+    const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, ten, moTa, buoc: buocHien, lich, chayNen }) });
     const kq = (await r.json().catch(() => ({}))) as { loi?: string };
     setDang(false);
     if (!r.ok) return setBaoLoi(kq.loi ?? "Chưa lưu được, thử lại sau.");
@@ -384,6 +385,21 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
                 o={o}
                 nhan={nhan}
               />
+              <label className="flex items-start gap-2 rounded-md border border-vien p-3 text-[14px]">
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  checked={chayNen}
+                  onChange={(e) => {
+                    setChayNen(e.target.checked);
+                    setDoi(true);
+                  }}
+                />
+                <span>
+                  <span className="font-semibold">Cho bộ chạy nền tự làm</span>
+                  <span className="block text-[12px] text-chu-phu">Chỉ bật khi mọi bước làm được trên máy mà không cần đăng nhập trang nào và không đăng gì ra ngoài. Tắt thì việc trong hộp chờ bạn làm trong chat.</span>
+                </span>
+              </label>
               <p className="text-[13px] text-chu-phu">Bấm vào một bước trên sơ đồ để sửa tên, agent, điểm duyệt, lời dặn, đầu vào, đầu ra và vòng sửa.</p>
               <p className="text-[12px] text-chu-phu">
                 Mã quy trình (agent dùng để đọc): <code className="rounded bg-nen-noi px-1">{qt.id}</code>
@@ -398,7 +414,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
         </aside>
       </div>
 
-      <HopViec qtId={qt.id} viec={viec} duocSua={duocSua} chonLan={chonLan} />
+      <HopViec qtId={qt.id} viec={viec} duocSua={duocSua} chonLan={chonLan} chayNen={qt.chayNen === true} />
       <SoBaiHoc qtId={qt.id} baiHoc={baiHoc} buoc={sapThuTu(buocHien)} duocSua={duocSua} />
       <HoiThoai
         qtId={qt.id}
@@ -586,7 +602,7 @@ function SoBaiHoc({ qtId, baiHoc, buoc, duocSua }: { qtId: string; baiHoc: BaiHo
 }
 
 // Hộp việc: giao việc mới và xem bộ chạy nền đã nhận / làm tới đâu
-function HopViec({ qtId, viec, duocSua, chonLan }: { qtId: string; viec: ViecGon[]; duocSua: boolean; chonLan: (ma: string) => void }) {
+function HopViec({ qtId, viec, duocSua, chonLan, chayNen }: { qtId: string; viec: ViecGon[]; duocSua: boolean; chonLan: (ma: string) => void; chayNen: boolean }) {
   const router = useRouter();
   const [deBai, setDeBai] = useState("");
   const [ma, setMa] = useState("");
@@ -604,14 +620,18 @@ function HopViec({ qtId, viec, duocSua, chonLan }: { qtId: string; viec: ViecGon
     if (!r.ok) return setBao(kq.loi ?? "Chưa giao được, thử lại.");
     setDeBai("");
     setMa("");
-    setBao(`Đã giao việc ${kq.lanChay}. Bộ chạy trên máy sẽ nhận ở lần thức dậy kế tiếp.`);
+    setBao(chayNen ? `Đã giao việc ${kq.lanChay}. Bộ chạy trên máy sẽ nhận ở lần thức dậy kế tiếp.` : `Đã giao việc ${kq.lanChay}. Mở Claude Code ở F:\\MAPS để làm.`);
     router.refresh();
   };
   return (
     <section className="mt-8 rounded-xl border border-vien p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-bold">Hộp việc</h2>
-        <p className="text-[13px] text-chu-phu">Bộ chạy nền trên máy thức dậy định kỳ, nhận việc ở đây và làm tới bước cần duyệt.</p>
+        <p className="text-[13px] text-chu-phu">
+          {chayNen
+            ? "Bộ chạy nền trên máy thức dậy mỗi giờ (8h–19h, thứ Hai–thứ Bảy), nhận việc ở đây và làm tới bước cần duyệt."
+            : "Quy trình này làm trong chat: mở Claude Code ở thư mục F:\\MAPS và gõ “Làm việc trong hộp của quy trình " + qtId + "”."}
+        </p>
       </div>
       {duocSua && (
         <div className="mt-3 grid gap-2 md:grid-cols-[1fr_220px_auto]">

@@ -93,7 +93,7 @@ export function lamSach(v: Record<string, unknown>): { du: Omit<QuyTrinh, "id" |
     deBai: chu(l.deBai, 500),
   };
   if (lich.bat && (!lich.thu.length || !lich.deBai)) return { loi: "Lịch tự chạy cần chọn ít nhất một ngày và ghi đề bài." };
-  return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc, lich } };
+  return { du: { ten, moTa: chu(v.moTa, 400), buoc: chongNhau ? xepTuDong(buoc) : buoc, lich, chayNen: v.chayNen === true } };
 }
 
 // Thêm (id null) hoặc sửa. Trả về mã quy trình.

@@ -29,7 +29,17 @@ async function DanhSach() {
         const agentDung = [...new Set(q.buoc.map((b) => b.agent).filter(Boolean))];
         return (
           <Link key={q.id} href={`/quy-trinh/${q.id}`} className="group rounded-xl border border-vien p-5 hover:border-nhan">
-            <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">{q.buoc.length} bước · {agentDung.length} agent</p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold tracking-wider text-cam-dam uppercase">
+              {q.buoc.length} bước · {agentDung.length} agent
+              <span className={`rounded px-1.5 py-0.5 text-[11px] tracking-normal normal-case ${q.chayNen ? "bg-[#e8f5ee] text-[#1b9e57]" : "bg-nen-noi text-chu-phu"}`}>
+                {q.chayNen ? "Bộ chạy nền tự làm" : "Làm trong chat"}
+              </span>
+              {q.lich?.bat && (
+                <span className="rounded bg-[#e8f0fb] px-1.5 py-0.5 text-[11px] tracking-normal text-nhan normal-case">
+                  Lịch: {q.lich.thu.map((t) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][t]).join(", ")} lúc {q.lich.gio}h
+                </span>
+              )}
+            </p>
             <p className="mt-1 text-lg font-bold group-hover:text-nhan">{q.ten}</p>
             {q.moTa && <p className="mt-1 text-[14px] text-chu-phu">{q.moTa}</p>}
             <p className="mt-3 text-[13px] text-chu-phu">{agentDung.map((a) => (tenAgent.get(a) ?? "").replace(/^Agent\s+/i, "")).filter(Boolean).join(" → ")}</p>
@@ -39,7 +49,7 @@ async function DanhSach() {
               </p>
             )}
             {viec.some((v) => v.duAn === q.id && conCho(v)) && (
-              <p className="mt-2 text-[13px] text-cam-dam">{viec.filter((v) => v.duAn === q.id && conCho(v)).length} việc đang chờ bộ chạy</p>
+              <p className="mt-2 text-[13px] text-cam-dam">{viec.filter((v) => v.duAn === q.id && conCho(v)).length} {q.chayNen ? " việc đang chờ bộ chạy" : " việc chờ làm trong chat"}</p>
             )}
             <p className="mt-3 border-t border-vien pt-3 text-[13px] text-chu-phu">
               {lan ? `${lan} lần chạy 30 ngày · gần nhất ${ngayGioVN(cuoi)}` : "Chưa có lần chạy nào"}
@@ -59,6 +69,13 @@ export default function TrangQuyTrinh() {
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Quy trình</h1>
         <p className="mt-3 max-w-3xl text-chu-phu">
           Mỗi dự án một quy trình: các bước nối nhau, mỗi bước giao cho một agent trong Sổ agent. Agent đọc quy trình ở đây rồi làm đúng thứ tự, báo cáo từng bước; bạn xem các agent trao đổi với nhau trong từng lần chạy và kéo thả để đổi thứ tự bất cứ lúc nào.
+        </p>
+        <p className="mt-2 text-[14px]">
+          Mới dùng? Đọc{" "}
+          <Link href="/huong-dan/van-hanh-agent" className="font-semibold text-nhan underline">
+            Vận hành agent từ A đến Z
+          </Link>
+          .
         </p>
       </section>
       <div className="mb-6">

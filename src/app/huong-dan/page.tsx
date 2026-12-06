@@ -31,6 +31,11 @@ export default function HuongDan() {
           Skill là một thư mục có tệp SKILL.md hướng dẫn Claude cách làm một việc. Claude chỉ đọc skill khi việc đang làm khớp với mô tả của skill,
           nên cài nhiều skill không làm Claude chậm đi.
         </p>
+        <Link href="/huong-dan/van-hanh-agent" className="mt-5 block rounded-xl border border-vien p-4 hover:border-nhan">
+          <span className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Hướng dẫn khác</span>
+          <span className="mt-1 block font-bold text-nhan">Vận hành agent từ A đến Z</span>
+          <span className="mt-1 block text-[14px] text-chu-phu">Cài máy một lần, giao việc, duyệt, sửa quy trình và theo dõi chất lượng agent.</span>
+        </Link>
       </section>
 
       <h2 className="text-2xl font-bold">Ứng dụng Claude (claude.ai, Claude Desktop)</h2>
