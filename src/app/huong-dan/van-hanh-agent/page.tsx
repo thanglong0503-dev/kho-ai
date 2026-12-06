@@ -123,7 +123,7 @@ export default function VanHanhAgent() {
         </Buoc>
         <Buoc so={6} tieuDe="Bật bộ chạy nền (nếu muốn máy tự làm)">
           <p>
-            Trong ứng dụng Claude, mở mục <b>Scheduled</b> (tác vụ hẹn giờ), chọn <b>Bộ chạy nền MAPS</b>. Tác vụ thức dậy mỗi giờ từ 8h đến 19h, thứ Hai đến thứ Bảy.
+            Trong ứng dụng Claude, mở mục <b>Scheduled</b> (tác vụ hẹn giờ), chọn <b>Bộ chạy nền MAPS</b>. Tác vụ thức dậy mỗi 15 phút từ 7h đến 22h, mọi ngày trong tuần.
             Bấm <b>Run now</b> một lần để thử; lần đầu ứng dụng hỏi quyền chạy lệnh thì cho phép.
           </p>
           <p>Bộ chạy chỉ làm khi máy bật và ứng dụng Claude đang mở. Đổi tài khoản Claude thì phải tạo lại tác vụ này.</p>
@@ -137,7 +137,7 @@ export default function VanHanhAgent() {
             Vào <Link href="/quy-trinh" className="text-nhan underline">Quy trình</Link>, mở quy trình có nhãn <b>Bộ chạy nền tự làm</b>. Ở khung <b>Hộp việc</b>, ghi đề
             bài (ví dụ &quot;Khảo sát VPS, phí giao dịch trực tuyến và lãi margin so với MAS&quot;) rồi bấm <b>Giao việc</b>.
           </p>
-          <p>Trong vòng một giờ, bộ chạy nhận việc, làm tới bước cần duyệt và hiện thông báo trên máy.</p>
+          <p>Trong vòng khoảng 15 phút (7h–22h), bộ chạy nhận việc, làm tới bước cần duyệt và hiện thông báo trên máy.</p>
         </Buoc>
         <Buoc so="B" tieuDe="Làm trong chat">
           <p>Dùng cho quy trình có nhãn Làm trong chat, hoặc khi bạn muốn xem agent làm. Mở tab Code ở thư mục F:\MAPS và gõ một trong các câu:</p>
