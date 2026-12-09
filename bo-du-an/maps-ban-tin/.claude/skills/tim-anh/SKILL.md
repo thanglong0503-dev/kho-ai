@@ -9,6 +9,8 @@ description: Tìm, kiểm chứng và TỰ ĐỘNG tải ảnh, footage thật c
 
 **Anh cho phép (30.11.2026): tự tìm và tải, không hỏi từng file.** Sau khi làm xong chỉ báo lại đã lấy gì, từ đâu.
 
+> **Từ 1.12.2026 (anh chốt): skill này là nguồn của MỌI hình minh họa**, không chỉ ảnh người/logo. Mỗi chỗ cần minh họa (sự vật, nơi chốn, việc cụ thể như ký hợp đồng, cảng, nhà máy, quầy giao dịch) đều tìm ảnh thật trước; chỉ khi không có ảnh phù hợp mới chuyển sang graphic thiết kế đẹp (xem `ve-storyboard`). Ảnh kho: chỉ thấy tay/đồ vật, không mặt người, không logo bên thứ ba, không tiền giấy; tìm Pexels bằng Chrome (`pexels.com/search/<từ khóa>/?orientation=portrait`), tải `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&w=900` qua `tai-anh.ps1 -DefaultUA -License "Pexels License"`.
+
 ## Thứ tự ưu tiên nguồn
 1. **Kho đã có:** `ban-giao/kho-anh.tsv`.
 2. **Giấy phép mở:**
@@ -65,7 +67,7 @@ Không qua đủ 5 bước thì không dùng.
   [...document.querySelectorAll('img')].map(e=>({src:e.currentSrc||e.src,alt:e.alt,w:e.naturalWidth})).filter(x=>/logo/i.test(x.src+x.alt))
   ```
   Chọn logo màu ở header; bỏ logo chứng nhận, mạng xã hội, đối tác.
-- Đặt: thẻ giấy trắng, logo cao khoảng 84 px, mã cổ phiếu Roboto Mono bên dưới. Giữ nguyên màu và tỷ lệ, không chồng chữ. Logo không cần ghi ở dòng nguồn.
+- Đặt: thẻ giấy trắng, logo cao khoảng 84 px, mã cổ phiếu Helvetica Neue/Arimo bên dưới. Giữ nguyên màu và tỷ lệ, không chồng chữ. Logo không cần ghi ở dòng nguồn.
 
 ## Đặt ảnh người trên khung
 Khung giấy tư liệu nghiêng 1–2° có bóng (như ảnh dán trên tờ báo), chú thích tên và chức danh trung tính. Không đặt sát logo MAPS, không cạnh biểu đồ hay mũi tên theo kiểu ngụ ý quan điểm, không cắt ghép, không đổi màu mặt. Trước khi gửi anh: agent `hd-tuan-thu` duyệt.

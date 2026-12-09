@@ -1,6 +1,6 @@
 ---
 name: dung-video
-description: Dựng video short dọc 1080×1920, 75–90 giây cho kênh MAPS – Bản tin thị trường theo bộ khung đã duyệt "Tờ báo sống trên nền Phòng điều hành": logo, watermark "Trung Tâm Kinh Doanh Số", phụ đề karaoke, biểu đồ dữ liệu thật, 4 bộ màu chủ đạo. Dùng skill này bất cứ khi nào người dùng muốn dựng video, làm video thử, "lên hình" chủ đề đã chốt, đổi mẫu cảnh, đổi màu hoặc nhịp video bản tin, kể cả khi chỉ nói "dựng đi", "làm video hôm nay".
+description: Dựng video short dọc 1080×1920, nhịp nhanh (thời lượng không cố định) cho kênh MAPS – Bản tin thị trường theo bộ khung đã duyệt "Tờ báo sống trên nền Phòng điều hành": logo, watermark "Trung Tâm Kinh Doanh Số", phụ đề karaoke, biểu đồ dữ liệu thật, 4 bộ màu chủ đạo. Dùng skill này bất cứ khi nào người dùng muốn dựng video, làm video thử, "lên hình" chủ đề đã chốt, đổi mẫu cảnh, đổi màu hoặc nhịp video bản tin, kể cả khi chỉ nói "dựng đi", "làm video hôm nay".
 ---
 
 # Dựng video – MAPS Bản tin thị trường
@@ -31,7 +31,9 @@ Sau khi anh duyệt kịch bản, **100% khung hình do Design canvas vẽ** (qu
 ## Cách dựng từ storyboard (chuẩn từ 30.11.2026)
 
 1. Gắn chuyển động vào từng khung storyboard bằng thuộc tính trên phần tử: `data-a` (in, slide, rise, pop, stamp, flip, count, draw, hl) và `data-t` (giây bắt đầu, khớp lúc lời đọc tới ý đó), `data-d` (thời lượng). Không đổi bố cục.
-2. Viết `data/<ngày>/storyboard/phim.json`: thứ tự cảnh, thời lượng (lời khoảng 3,25 tiếng/giây phải đọc kịp), các trang phụ đề (2 dòng ≤ 24 ký tự, `t` = giây bắt đầu trang). Cảnh cuối luôn là `outro` 16 giây.
+   Kiểm nhịp sau khi dựng (bắt buộc): `powershell -NoProfile -ExecutionPolicy Bypass -File engine-v2\kiem-nhip.ps1 -Day <ngày>` → 0 lỗi; dòng thời gian ở `film-v3/kiem-nhip.txt`. Engine `lib/sb.js` (30.11.2026): số `data-a="count"` ẩn tới mốc, giữ dấu +/−, %, dấu chấm hàng nghìn khi đang đếm. Trang thử `test.html` chép từ ngày trước, sửa bảng ảnh `const A`.
+   Tăng/giảm nhịp cả phim (anh chê "hơi chậm" 30.11.2026): `dung-phim-storyboard.ps1 -Day <ngày> -TocDo 1.08` chia mọi mốc thời gian (thời lượng cảnh, trang phụ đề, `data-t`, `data-d`) cho hệ số; outro giữ nguyên.
+2. Viết `data/<ngày>/storyboard/phim.json`: thứ tự cảnh, thời lượng (ước ở 4,5 tiếng/giây; có giọng thật thì thời lượng lấy theo giọng, xem mục giọng đọc), các trang phụ đề (2 dòng ≤ 24 ký tự, `t` = giây bắt đầu trang). Cảnh cuối luôn là `outro` 16 giây.
 3. Chạy `powershell -NoProfile -ExecutionPolicy Bypass -File engine-v2\dung-phim-storyboard.ps1 -Day <ngày>`. Kết quả ở `data/<ngày>/film-v3/`:
    - mỗi cảnh = markup khung storyboard + runtime `engine-v2/lib/sb.js`;
    - font chuyển sang `var(--sans/--serif/--mono)`, logo vẽ bằng mặt nạ `logo-text.txt` và `logo-mark.txt` (Motion không nhận SVG tải lên);
@@ -48,7 +50,7 @@ Sau khi anh duyệt kịch bản, **100% khung hình do Design canvas vẽ** (qu
    - **Phụ đề kiểu moodboard đã duyệt** (anh chốt 27.11.2026, bỏ K06): trọn 2 dòng, 51 px, từ đang đọc màu cam. Xem mục 4 của quy chuẩn.
    - Tránh để một từ đứng lẻ cuối dòng. Mỗi cụm nên ≤ 16 ký tự.
 4. Ghi `scenes.json`: cập nhật `desc` từng cảnh theo nội dung mới, giữ nguyên `palettes`, `fonts` và kích thước.
-5. Chủ đề không cần đủ các nhịp thì bỏ cảnh, nhưng tổng thời lượng vẫn phải 75–90 giây và **luôn kết bằng cảnh `outro`**.
+5. Chủ đề không cần đủ các nhịp thì bỏ cảnh, và **luôn kết bằng cảnh `outro`**.
 6. **Outro (đã chốt 27.11.2026):**
    - Chép **nguyên văn** `template/scene-outro.js`, không sửa bố cục, chuyển động hay câu chữ.
    - Upload `natural-earth/maps/flat-asia.png` làm asset tên `flat-asia.png`.
@@ -128,18 +130,40 @@ Quy tắc khi dùng bản đồ:
 - **Tuân thủ:** cảnh `watch` luôn có dòng "Thông tin tham khảo, không phải khuyến nghị đầu tư". Outro không ghi dòng này.
 - **Bộ màu: luôn dùng MAPS Navy** (#03294E, #ECEFF4, #FFFFFF, #F58220), anh đã chốt ngày 27.11.2026. 8 bộ màu khác vẫn có trong `scenes.json` để tham khảo, chỉ đổi khi anh yêu cầu. Đổi trong tab Theme (bản cũ ghi là Style). Mọi màu trong code chỉ dùng 4 biến và `color-mix` để đổi bộ màu không vỡ.
 
+## Thiết kế âm thanh (TẠM GÁC: anh chốt 01.12.2026 bỏ nhạc nền và hiệu ứng từ clip sau 30.11; nếu cần sẽ đưa vào ở hậu kỳ. Ghi lại để dùng khi bật lại)
+- **Hiện trạng:** `score.js` lấy danh sách cảnh tự động. Nó đặt whoosh ở mọi điểm cắt; outro có pop, tick, chime. Video được ghép với nhạc ở mức 0,15 (anh chốt) nên whoosh gần như không nghe thấy. Audit chấm "âm thanh còn phẳng".
+- **Hướng sửa:**
+  - Tách hai lớp: lớp nền (pad, bass) giữ thấp; lớp hiệu ứng (whoosh ở điểm cắt, pop/tick khi số dừng, tiếng đóng dấu khi nhãn `stamp` hiện) to hơn khoảng 8–10 dB so với lớp nền.
+  - Hạ nhạc khi có giọng, nâng nhạc ở quãng nghỉ và ở outro.
+  - Cách làm không cần FFmpeg: trong `score.js` giảm `gain` của pad, bass, ep và tăng `vel` của `S.fx`. Mốc pop đọc từ `data-a="count"`/`stamp` của các cảnh.
+- **Trước khi áp dụng:** làm một bản thử, anh nghe so với bản hiện tại, anh duyệt rồi mới đổi mặc định. Hiệu ứng ngoài (file âm thanh) chỉ dùng khi có giấy phép rõ, lưu `ban-giao/am-thanh/` + `giay-phep.tsv`.
+
 ## Kiểm tra trước khi giao
 
 - [ ] Mọi con số khớp `topic.md`, có nguồn và thời điểm.
 - [ ] Không còn chỗ giữ chỗ (`[Ngày]`, "minh họa" ở nơi đáng lẽ là dữ liệu thật).
 - [ ] Phụ đề mỗi dòng ≤ 24 ký tự, không cắt giữa một con số.
 - [ ] Đã đi hết danh sách soát ở mục 11 của `quy-chuan-maps`.
-- [ ] Tổng 75–90 giây, cảnh cuối là `outro`, số tổng tài sản và ngày cập nhật là của quý gần nhất.
+- [ ] Thời lượng theo nội dung, cảnh cuối là `outro`, số tổng tài sản và ngày cập nhật là của quý gần nhất.
 - [ ] Gửi link phim cho anh duyệt. Chưa có giọng đọc thì nói rõ là chưa có.
 
 ## Giới hạn hiện tại
 
-- **Chưa có giọng đọc ElevenLabs** (chờ voice ID). Phụ đề karaoke đang chạy theo nhịp ước lượng; khi có giọng đọc, phải đồng bộ theo mốc thời gian từng từ.
+- **Quy trình và bài học đầy đủ:** `ban-giao/rut-kinh-nghiem-giong-01-12.md`. Thu giọng **ngay sau khi anh duyệt kịch bản**, dựng phim theo giọng thật, soát bằng `kiem-truoc-xuat.ps1`, mỗi phim export Motion **một lần**.
+- **Giọng đọc (chốt 1.12.2026): tạm thời Vbee, giọng HN - Mạnh Dũng (Tin tức); về sau chuyển ElevenLabs (quy trình phía sau giữ nguyên, xem quy chuẩn)**, **1.25x cho mọi cảnh** (anh chốt 01.12.2026; gõ 1.25 vào ô tốc độ, menu chỉ tới 1.15x); outro cũng 1.25x, không chèn khoảng nghỉ (Vbee không tăng tốc khoảng nghỉ). Thu **một lần** cho cả 8 đoạn nội dung, cách nhau `<break time=3s/>` (gõ thẳng thẻ này vào văn bản, Vbee nhận và tô đậm; đoạn dài gõ xong trang có thể đứng khoảng 1 phút), rồi `engine-v2/tach-giong.ps1` cắt ra; gõ xong đợi khoảng 8 giây hết "Đang lưu" mới bấm Tạo audio. Mỗi cảnh một file, lưu `data/<ngày>/giong/01.mp3…08.mp3, outro.mp3`; trong `phim.json` mỗi cảnh ghi `"giong": "01"` (và `"lead"` nếu cần nghỉ đầu cảnh, mặc định 0,1 giây).
+  - `dung-phim-storyboard.ps1` tự canh:
+    - cảnh = lead + giọng + 0,1 giây (Vbee để sẵn khoảng 0,45 giây lặng cuối file);
+    - **trang phụ đề neo vào quãng lặng thật**: mỗi dấu , . ? giữa lời ứng với một quãng lặng đo trong mp3; trang bắt đầu sau dấu câu = lúc hết quãng lặng đó; giữa hai neo chia theo số tiếng đọc (chữ viết tắt tính theo tiếng đọc: HOSE 2, VN-Index 4, VnEconomy 6, mã 3 chữ cái 3; thêm vào `$DOC_TAT` khi gặp chữ mới). Số dấu câu khác số quãng lặng thì script cảnh báo và chia đều;
+    - **chuyển động `data-t` nội suy theo mốc trang** (cũ → mới), nên số/thanh/logo hiện cùng câu nó minh họa; `data-d` co giãn đều.
+    - Với giọng thật, **không dùng `kiem-nhip.ps1` để kết luận** (nó giả định nhịp cố định nên báo nhầm); soát bằng khung chụp tại mốc trang.
+  - **Outro** (hình và chữ chép nguyên văn template): chỉ đổi mốc phụ đề và lúc hiện tên công ty theo giọng, khai trong `phim.json` của cảnh outro: `"subs": [[bắt đầu, kết thúc] × 4]`, `"hien_ten": <giây>`. Lấy số từ `do-mp3.ps1 -Dir data\<ngày>\giong -Lang` (quãng lặng của outro.mp3, cộng lead 0,3): câu 1 hết ở quãng lặng 1, câu 2 ở quãng lặng 3, câu 3 "Sau gần N năm, tổng tài sản đã đạt" kết thúc ngay trước lúc đọc số, câu 4 hết ở quãng lặng áp chót, tên công ty hiện ở quãng lặng áp chót + 0,1. Phụ đề cuối phải tắt trước khi tên hiện (cùng vị trí y).
+  - `engine-v2/ghep-giong.ps1 -Day <ngày>` ghép thành một file `giong/giong-lien.mp3` dài đúng bằng phim (kèm `moc.tsv`). Motion không nhận file giọng: Export phim ra MP4, rồi đặt `giong-lien.mp3` vào phần mềm dựng (CapCut, Premiere) tại 0:00.
+  - Đo thời lượng mp3: `engine-v2/do-mp3.ps1 -Dir <thư mục>`.
+- **Xuất video hoàn chỉnh (tự động, không cần FFmpeg):**
+  1. Phim Motion → nút tải (Export): MP4, **1080p**, 30 fps, High, Sharper text bật. Render trong trình duyệt khoảng 3 khung/giây (70 giây phim ≈ 11 phút), giữ tab mở.
+  2. claude.ai hỏi "Cho phép artifact này tải xuống một tệp?": **anh tự bấm "Lưu tệp"** (Claude không được bấm hộp xin quyền thay anh). File về `Downloads\<tên phim>.mp4`.
+  3. `engine-v2/ghep-video.ps1 -Day <ngày>` (bộ dựng có sẵn của Windows, Windows.Media.Editing): lấy MP4 mới nhất trong Downloads, mặc định **tắt tiếng MP4 Motion (`-NhacVol 0`, anh chốt 01.12.2026: clip sau 30.11 không nhạc nền, chỉ giọng)**; bản 30.11 dùng 0,15, đặt `giong-lien.mp3` ở 0:00, render ra `data/<ngày>/xuat/nhip-thi-truong-<ngày>.mp4`.
+  4. Script tự kiểm: thời lượng bản xuất so với gốc, giọng so với phim (lệch ≤ 0,3 giây), có rãnh tiếng, kích thước/fps; chụp khung giữa từng cảnh vào `xuat/kiem/`, ghi `xuat/kiem.txt`. Xem các khung kiểm trước khi gửi anh.
 - **Cảnh `impact` đang là hình vẽ**, chưa có footage có bản quyền.
-- **Font:** template đang chạy `system-ui` (đủ dấu tiếng Việt). Font chuẩn là Pretendard và Roboto Mono, nhưng chưa nhúng vì phải kiểm tra đủ dấu trước (xem quy chuẩn mục 2). Không fallback về Arial Black.
+- **Font (1.12.2026):** Helvetica Neue / Arimo cho mọi chữ (quy chuẩn mục 2). `dung-phim-storyboard.ps1` tự đặt `fonts` của phim = Arimo và đổi chữ SVG theo `var(--sans)`.
 - **Dữ liệu chưa thống nhất:** theo Yahoo, USD/VND thị trường giảm trong 6 tháng, trong khi tỷ giá trung tâm lập kỷ lục. Không nói "VND mất giá" khi chưa đối chiếu.

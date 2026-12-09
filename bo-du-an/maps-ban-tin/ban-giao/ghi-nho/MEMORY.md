@@ -1,0 +1,3 @@
+- [Hoàng Sa, Trường Sa bắt buộc](vn-map-sovereignty.md) — mọi bản đồ VN phải vẽ rõ và ghi nhãn hai quần đảo
+- [Định dạng ngày dd.MM.yyyy](date-format.md) — 18.12.2007, không dùng dấu /
+- [Dự án MAPS Bản tin](maps-ban-tin-project.md) — mục tiêu pipeline video tự động, quyết định đã chốt, yêu cầu tiết kiệm token

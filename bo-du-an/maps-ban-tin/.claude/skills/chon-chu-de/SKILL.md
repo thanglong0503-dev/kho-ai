@@ -1,6 +1,6 @@
 ---
 name: chon-chu-de
-description: Chọn và thẩm định chủ đề video hằng ngày cho kênh MAPS – Bản tin thị trường (short 75–90s, đăng 9h30). Gom tin trong cửa sổ phiên thành câu chuyện, chấm điểm, lập shortlist rồi triệu tập Hội đồng thẩm định (Biên tập, Kiểm chứng, Tuân thủ) để chốt 1 chủ đề + 1 dự phòng và báo cáo cả shortlist. Dùng skill này bất cứ khi nào người dùng muốn chọn chủ đề, hỏi "hôm nay làm video gì", "tin nào đáng làm", "chốt chủ đề", "đánh giá chủ đề", hoặc khi bắt đầu quy trình sản xuất bản tin hằng ngày.
+description: Chọn và thẩm định chủ đề video hằng ngày cho kênh MAPS – Bản tin thị trường (short ngắn, nhịp nhanh, đăng 9h30). Gom tin trong cửa sổ phiên thành câu chuyện, chấm điểm, lập shortlist rồi triệu tập Hội đồng thẩm định (Biên tập, Kiểm chứng, Tuân thủ) để chốt 1 chủ đề + 1 dự phòng và báo cáo cả shortlist. Dùng skill này bất cứ khi nào người dùng muốn chọn chủ đề, hỏi "hôm nay làm video gì", "tin nào đáng làm", "chốt chủ đề", "đánh giá chủ đề", hoặc khi bắt đầu quy trình sản xuất bản tin hằng ngày.
 ---
 
 # Chọn và thẩm định chủ đề – MAPS Bản tin thị trường
@@ -91,7 +91,7 @@ Tổng = Biên tập (0–80) + Kiểm chứng (0–20) − phạt Tuân thủ (
   - đề xuất một chủ đề giải thích kiến thức nền gắn với tin trong ngày.
 
   Không trả về "không có chủ đề".
-- Chủ đề chính và chủ đề dự phòng là 2 brief hợp lệ điểm cao nhất.
+- **Bản tin gồm 2 tin (anh chốt 30.11.2026):** tin 1 và tin 2 là 2 brief hợp lệ điểm cao nhất **khác chủ đề** (không cùng một sự kiện); tin 1 là tin nóng nhất, mở hook. Gửi cả hai cho `hd-kiem-chung`. Dự phòng là brief hợp lệ kế tiếp. Có thể thêm tin 3 khi cả ba đều hot và vừa thời lượng.
 
 ## Bước 5 – Ghi lại và báo cáo
 

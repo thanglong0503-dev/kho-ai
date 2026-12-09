@@ -20,7 +20,7 @@ window.W = {
   // Phu de karaoke kieu MOODBOARD DA DUYET (anh chot 27.11.2026, bo K06): hien tron 2 dong kich ban,
   // Inter 800 51 px, can giua tu y 1200; tu da doc trang, tu dang doc cam, tu chua doc xanh xam.
   // lines: 2 dong (<= 24 ky tu/dong); dau '|' cua K06 cu duoc bo qua. a..b la khoang doc, chia deu cho tung tu
-  // (khi co moc thoi gian tung tu cua ElevenLabs thi thay mang 'at').
+  // (co giong that Vbee: moc trang neo vao quang lang mp3, xem dung-phim-storyboard.ps1).
   subs(kit, lines, a, b) {
     const box = kit.h('<div class="subs">' + lines.map((l) => '<p class="subs-line">' + l.replace(/\|/g, ' ').split(/\s+/).filter(Boolean).map((w) => '<span>' + kit.esc(w) + '</span>').join(' ') + '</p>').join('') + '</div>');
     kit.stage.append(box);

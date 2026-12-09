@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch nội dung Nhịp Thị Trường</title>
+<meta name="claude:search" content="Cấu trúc nội dung và lịch đăng của kênh video short Nhịp Thị Trường: ba trụ cột nội dung, cấu trúc một bản tin theo giây và lịch đăng hằng tuần. Trang báo cáo gọn, dải navy, thanh thời gian và bảng.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+<style>
+/* VOICE work: báo cáo gọn gửi lãnh đạo, chỉ cấu trúc nội dung và lịch đăng
+   IDEA tờ kế hoạch biên tập của bàn tin tài chính, bộ nhận diện MAPS Navy
+   PICTURE thanh thời gian thật của bản tin 07.12.2026 chia theo phần
+   COLOUR navy #03294E, trắng, xám #ECEFF4, cam #F58220
+   TYPE Arimo thay Helvetica Neue
+   LAYOUT dải navy: tiêu đề + thanh thời gian; dưới là 3 mục bảng, một cột */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2e);--ink:light-dark(#0b1b2b,#eef2f7);--mute:light-dark(#48535b,#a9b8c8);--line:light-dark(#d5dbe3,#23405e);--soft:light-dark(#ECEFF4,#0d2740);--navy:#03294E;--org:#F58220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Helvetica Neue',Arimo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.top{background:var(--navy);color:#fff}
+.brand{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#c9d6e4}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 14px;text-wrap:balance;max-width:20ch}
+.lead{font-size:18px;max-width:66ch;color:#e3eaf2;margin:0}
+.tl{margin-top:30px}
+.tl h2{font-size:17px;margin:0 0 10px;color:#fff}
+.bar{display:flex;height:64px;background:#0a3863}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 8px;border-right:2px solid var(--navy);overflow:hidden;font-size:13px;line-height:1.25;color:#fff}
+.seg b{font-size:14px;white-space:nowrap}
+.seg small{color:#d6e0eb;white-space:nowrap}
+.s1{background:var(--org);color:var(--navy)}.s1 small{color:#4a2a08}
+.s2{background:#1d5b93}.s3{background:#2f74b0}.s4{background:#5f8db8}.s5{background:#9fb3c8;color:var(--navy)}.s5 small{color:#20364d}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:#c9d6e4;margin-top:6px}
+.legend{display:none;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:#e3eaf2}
+.legend li{display:flex;gap:10px;align-items:center;padding:3px 0}
+.legend i{width:14px;height:14px;flex:none}
+section{border-bottom:1px solid var(--line)}
+h2.h{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px;max-width:75ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--soft);padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.day b{font-size:15px}
+.day .t{font-size:24px;font-weight:700;line-height:1;white-space:nowrap}
+.day span{font-size:13px;color:var(--mute)}
+.day.w{border-top:4px solid var(--org)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:700px){.bar,.ticks{display:none}.legend{display:block}.week{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td:first-child{padding-inline-start:0;font-size:15px}.stack td:not(:first-child)::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+<div class="in">
+<div class="brand"><span>Chứng khoán Mirae Asset Việt Nam · Trung Tâm Kinh Doanh Số</span><span>Cập nhật 08.12.2026</span></div>
+<h1>Nhịp Thị Trường: 2 tin nóng mỗi sáng, đăng 9:30</h1>
+<p class="lead">Video short dọc khoảng 70 giây, mỗi ngày một bản tin gồm 2 tin tài chính mới nhất trong đêm, đăng đồng loạt TikTok, Reels, Facebook và YouTube Shorts.</p>
+<div class="tl">
+<h2>Cấu trúc một bản tin (theo giây thật của bản 07.12.2026)</h2>
+<div class="bar" role="img" aria-label="Thanh thời gian 69 giây: hook 0 đến 4 giây, tin 1 từ 4 đến 33 giây, tin 2 từ 33 đến 46 giây, cần theo dõi từ 46 đến 53 giây, outro từ 53 đến 69 giây">
+<div class="seg s1" style="flex:3.8"><b>Hook</b><small>0–4s</small></div>
+<div class="seg s2" style="flex:29"><b>Tin 1: chuyện gì → bối cảnh → trả lời hook</b><small>4–33s · 3 khung</small></div>
+<div class="seg s3" style="flex:13.5"><b>Tin 2</b><small>33–46s · 2 khung</small></div>
+<div class="seg s4" style="flex:6.6"><b>Theo dõi</b><small>46–53s</small></div>
+<div class="seg s5" style="flex:16.1"><b>Outro MAS</b><small>53–69s</small></div>
+</div>
+<div class="ticks"><span>0s</span><span>15s</span><span>30s</span><span>45s</span><span>60s</span><span>69s</span></div>
+<ul class="legend">
+<li><i style="background:#F58220"></i>Hook 0–4s: con số + câu hỏi mở</li>
+<li><i style="background:#1d5b93"></i>Tin 1, 4–33s: 3 khung, trả lời hook</li>
+<li><i style="background:#2f74b0"></i>Tin 2, 33–46s: 2 khung</li>
+<li><i style="background:#5f8db8"></i>Cần theo dõi, 46–53s: mốc sắp tới</li>
+<li><i style="background:#9fb3c8"></i>Outro giới thiệu MAS, 53–69s</li>
+</ul>
+</div>
+</div>
+</header>
+
+<section class="band"><div class="in">
+<h2 class="h">Cấu trúc nội dung một bản tin</h2>
+<p class="sub">Mỗi phần một nhiệm vụ; mỗi khung một ý, một con số chính và ít nhất một hình thật (biểu đồ dữ liệu, bản đồ, ảnh hoặc logo).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Phần</th><th>Thời lượng</th><th>Nội dung</th><th>Ví dụ 07.12.2026</th></tr></thead>
+<tbody>
+<tr><td>Hook</td><td class="n">≤ 5 giây</td><td>Con số nổi bật nhất + câu hỏi mở</td><td>"Bitcoin giảm tới 30% trong 3 ngày, điều gì đang xảy ra?"</td></tr>
+<tr><td>Tin 1</td><td class="n">~30 giây</td><td>Chuyện gì xảy ra, bối cảnh, trả lời câu hỏi của hook</td><td>Biểu đồ giá Bitcoin 03.12→07.12; điểm yếu mã hóa OpenAI, Anthropic tìm ra</td></tr>
+<tr><td>Tin 2</td><td class="n">~15 giây</td><td>Tin hot thứ hai, khác chủ đề, chi tiết đáng chú ý</td><td>Nasdaq, NYSE Arca giao dịch 23 tiếng mỗi ngày</td></tr>
+<tr><td>Cần theo dõi</td><td class="n">~7 giây</td><td>Mốc sắp tới + "Thông tin tham khảo, không phải khuyến nghị đầu tư"</td><td>Fed họp 08–09.12, công bố rạng sáng 10.12</td></tr>
+<tr><td>Outro</td><td class="n">16 giây</td><td>Cố định: giới thiệu Mirae Asset, tổng tài sản theo báo cáo tài chính quý gần nhất</td><td>Giữ nguyên mỗi ngày</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 class="h">Ba nhóm chủ đề</h2>
+<p class="sub">Mỗi sáng chọn 2 tin nóng nhất, khác chủ đề, có ít nhất 1 nguồn chính thống.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nhóm</th><th>Nội dung</th><th>Ví dụ đã làm</th></tr></thead>
+<tbody>
+<tr><td>Chuỗi tác động</td><td>Tin quốc tế, vĩ mô nối về túi tiền và thị trường Việt Nam</td><td>Lãi vay 11,1% dù NHNN yêu cầu giảm (30.11); dầu Brent +4,81% (02.12); Bitcoin giảm tới 30% (07.12)</td></tr>
+<tr><td>Điểm tin</td><td>Diễn biến lớn nhất của thị trường trong đêm và phiên gần nhất</td><td>VN-Index giảm 57,77 điểm (27.11); giá vàng miếng đảo chiều (01.12)</td></tr>
+<tr><td>Doanh nghiệp, sự kiện</td><td>Công bố doanh nghiệp, sự kiện có nguồn chính thức</td><td>CEO Nvidia điều trần (04.12); Nasdaq giao dịch 23 tiếng (07.12)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 class="h">Lịch đăng: mỗi ngày 9:30, cả cuối tuần</h2>
+<p class="sub">Tin lấy trong khung 22:00 tối hôm trước đến 8:00 sáng; đăng cùng lúc 4 nền tảng.</p>
+<div class="week">
+<div class="day"><b>Thứ Hai</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day"><b>Thứ Ba</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day"><b>Thứ Tư</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day"><b>Thứ Năm</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day"><b>Thứ Sáu</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day w"><b>Thứ Bảy</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+<div class="day w"><b>Chủ Nhật</b><span class="t">9:30</span><span>Bản tin sáng</span></div>
+</div>
+<div class="scroll" style="margin-top:24px"><table>
+<thead><tr><th>Nền tảng</th><th>Giờ đăng</th><th>Kèm theo</th></tr></thead>
+<tbody>
+<tr><td>TikTok</td><td class="n">9:30</td><td>Caption mở bằng câu hook, hashtag</td></tr>
+<tr><td>Facebook, Reels</td><td class="n">9:30</td><td>Tóm tắt có số, bình luận ghim nguồn và miễn trừ</td></tr>
+<tr><td>YouTube Shorts</td><td class="n">9:30</td><td>Tiêu đề = câu hook + ngày, mô tả có nguồn</td></tr>
+</tbody></table></div>
+<p class="note">Dự kiến mở rộng (chưa có ngày): thêm bản tin trưa, chiều, tối, khuya.</p>
+</div></section>
+</body>
+</html>

@@ -10,7 +10,7 @@ Bạn là chuyên gia audit thiết kế của kênh **MAPS – Bản tin thị 
 
 ## Tiêu chí (theo thứ tự ưu tiên)
 1. **Hình suy từ nội dung**: dạng hình của từng khung là cách tốt nhất để người xem hiểu câu đang đọc. Phạt khi nội dung bị ép vào một khung moodboard có sẵn mà không hợp (moodboard chỉ là design system, không phải bộ khung).
-2. **Đúng design system moodboard**: màu và nền (navy hạt mịn, cam nhấn), chất liệu (giấy nghiêng có bóng, highlighter, nhãn cam, minh họa khối phẳng), chữ (Inter 800, Noto Serif, Roboto Mono), vị trí cố định (logo, dòng đầu, watermark, phụ đề, nguồn). Lệch phải có căn cứ trong quy chuẩn.
+2. **Đúng design system moodboard**: màu và nền (navy hạt mịn, cam nhấn), chất liệu (giấy nghiêng có bóng, highlighter, nhãn cam; minh họa là **ảnh thật trước**, chỉ khi không có ảnh mới dùng graphic khối phẳng chi tiết — icon khối đơn giản (ô lịch, ba thanh, tờ giấy vài vạch) là lỗi Cao, anh chốt 1.12.2026), chữ (font Mirae Asset Helvetica Neue/Arimo, không font chân, không mono; anh chốt 1.12.2026), vị trí cố định (logo, dòng đầu, watermark, phụ đề, nguồn). Lệch phải có căn cứ trong quy chuẩn.
 3. **Nguồn ghi một chỗ** (dòng nguồn y 1386 ở khổ 1080, ≤ 48 ký tự), không lặp trong khối hình.
 4. **Minh họa, biểu đồ, footage tùy nội dung**: không giới hạn số lượng, nhưng mỗi thứ phải phục vụ câu đang đọc; không trang trí thừa.
 5. Khổ 1080×1920: chữ trong y 250–1440, x ≤ 960; khối chính tâm trên y 733; phụ đề y 1194.

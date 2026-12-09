@@ -1,28 +1,31 @@
 {
  "tieuDe": "MAPS – Bản tin thị trường",
- "moTa": "Bộ dự án sản xuất video short dọc 75–90 giây mỗi sáng cho kênh MAPS: tìm tin, chọn chủ đề cùng hội đồng AI, viết kịch bản, vẽ storyboard, tìm ảnh có giấy phép, dựng phim theo bộ nhận diện Mirae Asset.",
+ "moTa": "Bộ dự án sản xuất video short dọc \"Nhịp Thị Trường\" mỗi sáng cho kênh MAPS: tìm tin, chọn 2 tin hot cùng hội đồng AI, viết kịch bản, vẽ storyboard, tìm ảnh có giấy phép, dựng phim theo bộ nhận diện Mirae Asset, đo hiệu quả sau khi đăng.",
  "nhom": "Dựng video & kênh",
- "phienBan": "1.0.0",
+ "phienBan": "1.1.0",
  "tacGia": "Phòng Digital Business",
  "dungVoi": ["Claude Code trên Windows"],
  "batDau": "Làm bản tin sáng nay",
  "lamGi": [
-  "Đây không phải một skill lẻ mà là cả thư mục dự án đã chạy thật cho kênh MAPS – Bản tin thị trường. Mở thư mục bằng Claude Code là AI đọc ngay CLAUDE.md, bản brief kênh và bộ quy chuẩn đã chốt, rồi làm theo đúng quy trình của nhóm.",
-  "Quy trình tổng đi từ tin tới phim: thu tin trong khung 22h tối trước đến 8h sáng, gom thành câu chuyện, chấm điểm và đưa hội đồng 3 agent (biên tập, kiểm chứng, tuân thủ) thẩm định, viết kịch bản, vẽ storyboard, tìm ảnh có giấy phép, soát vùng an toàn của nền tảng rồi dựng phim. Có các điểm dừng để người phụ trách duyệt kịch bản và storyboard."
+  "Đây không phải một skill lẻ mà là cả thư mục dự án đã chạy thật cho kênh MAPS – Bản tin thị trường (7 số từ 27.11 đến 07.12.2026). Mở thư mục bằng Claude Code là AI đọc ngay CLAUDE.md, bản brief kênh và bộ quy chuẩn đã chốt, rồi làm theo đúng quy trình của nhóm.",
+  "Quy trình tổng đi từ tin tới phim: thu tin trong khung 22h tối trước đến 8h sáng, gom thành câu chuyện, chấm điểm và đưa hội đồng 3 agent (biên tập, kiểm chứng, tuân thủ) thẩm định, chốt 2 tin hot khác chủ đề, viết kịch bản, vẽ storyboard, tìm ảnh có giấy phép, soát vùng an toàn của nền tảng rồi dựng phim. Thời lượng không cố định, thực tế khoảng 70–80 giây gồm outro. Có các điểm dừng để người phụ trách duyệt kịch bản, storyboard, thumbnail và phim cuối.",
+  "Sau khi đăng, skill do-hieu-qua ghi chỉ số mốc 24 giờ và 72 giờ, cập nhật thư viện hook và đưa số liệu ngược vào chọn chủ đề."
  ],
  "quyTrinh": [
   ["Tìm tin", "Skill tim-tin lấy tin trong nước, quốc tế và ảnh chỉ số thị trường."],
-  ["Chọn chủ đề", "Skill chon-chu-de chấm điểm, hội đồng 3 agent thẩm định, báo shortlist."],
-  ["Kịch bản", "Viết lời đọc 75–90 giây, agent biên tập lời thoại soát lại. Người phụ trách duyệt."],
+  ["Chọn chủ đề", "Skill chon-chu-de chấm điểm, hội đồng 3 agent thẩm định, chốt 2 tin và báo shortlist."],
+  ["Kịch bản", "Skill viet-kich-ban viết lời đọc có hook ≤ 5 giây, đếm tiếng 4,5 tiếng/giây, kèm 3 tiêu đề. Người phụ trách duyệt."],
   ["Storyboard", "Skill ve-storyboard vẽ từng khung trên Design canvas của claude.ai. Người phụ trách duyệt."],
   ["Ảnh thật", "Skill tim-anh tìm ảnh, logo có giấy phép rõ ràng và ghi nguồn."],
-  ["Dựng phim", "Skill dung-video dựng 1080×1920 theo bộ khung đã chốt, phụ đề karaoke, outro."]
+  ["Dựng phim", "Skill dung-video dựng 1080×1920 theo bộ khung đã chốt, phụ đề karaoke, outro."],
+  ["Đo hiệu quả", "Skill do-hieu-qua ghi chỉ số 24 giờ / 72 giờ, cập nhật thư viện hook, tổng kết tuần."]
  ],
  "chuanBi": [
   "Claude Code trên máy Windows (các script viết bằng PowerShell 5.1)",
   "Trình duyệt Microsoft Edge để chụp kiểm khung hình",
-  "Tài khoản claude.ai để vẽ storyboard trên Design canvas",
-  "Giọng đọc ElevenLabs nếu muốn lồng tiếng (dự án chưa kèm khóa API)"
+  "Tài khoản claude.ai để vẽ storyboard trên Design canvas và dựng phim bằng Motion",
+  "Tiện ích Claude in Chrome để thu giọng và export MP4",
+  "Tài khoản Vbee (giọng đang dùng: Anh Tú Pro, tốc độ 1.33x). ElevenLabs là phương án sau, cần tự đặt biến môi trường ELEVENLABS_API_KEY"
  ],
  "luuY": [
   "Bộ dự án viết riêng cho kênh MAPS của Mirae Asset: màu, logo, watermark, outro đều theo thương hiệu này. Muốn làm kênh khác thì sửa BRIEF-KENH.md và skill quy-chuan-maps trước.",
