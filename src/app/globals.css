@@ -62,3 +62,21 @@ body { background: var(--nen); color: var(--chu); }
 .bai-viet th { background: var(--nen-phu); }
 .bai-viet a { color: var(--nhan); text-decoration: underline; }
 .bai-viet strong { font-weight: 650; }
+
+/* Trang văn bản soạn trên Hub (Tiptap): dùng kiểu chữ bài viết, thêm phần riêng của trình soạn */
+.soan-van-ban { min-height: 60vh; outline: none; }
+.soan-van-ban > :first-child { margin-top: 0; }
+.soan-van-ban blockquote { border-left: 3px solid var(--cam); margin: .8em 0; padding-left: 14px; color: var(--chu-phu); }
+.soan-van-ban img { max-width: 100%; height: auto; border-radius: 6px; margin: .6em 0; }
+.soan-van-ban img.ProseMirror-selectednode { outline: 3px solid var(--cam); }
+.soan-van-ban table { display: table; table-layout: fixed; width: 100%; overflow: hidden; }
+.soan-van-ban td, .soan-van-ban th { position: relative; min-width: 60px; }
+.soan-van-ban td > p, .soan-van-ban th > p { margin: 0; }
+.soan-van-ban .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgba(4, 59, 114, .12); pointer-events: none; }
+.soan-van-ban .column-resize-handle { position: absolute; top: 0; right: -2px; bottom: -2px; width: 4px; background: var(--cam); pointer-events: none; }
+.soan-van-ban.resize-cursor, .resize-cursor { cursor: col-resize; }
+.soan-van-ban .tableWrapper { overflow-x: auto; margin: .7em 0; }
+.soan-van-ban p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--xam-chu); float: left; height: 0; pointer-events: none; }
+
+/* Bảng tính (Fortune-sheet) theo màu Hub */
+.bang-tinh-hub { font-family: var(--font-noto), Arial, sans-serif; }

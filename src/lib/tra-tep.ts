@@ -13,12 +13,13 @@ const KIEU: Record<string, string> = {
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
   webp: "image/webp",
+  gif: "image/gif",
   svg: "image/svg+xml",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
-const MO_TRONG_TRINH_DUYET = new Set(["html", "htm", "pdf", "txt", "png", "jpg", "jpeg", "webp", "md", "csv", "json"]);
+const MO_TRONG_TRINH_DUYET = new Set(["html", "htm", "pdf", "txt", "png", "jpg", "jpeg", "webp", "gif", "md", "csv", "json"]);
 
 // hopCat: chạy trang HTML/SVG trong hộp cát (nguồn riêng, không đọc được cookie hay gọi API của Hub)
 export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, hopCat = false) {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import type { Muc, TepRieng } from "@/lib/kho-rieng";
-import { CHUA_PHAN_LOAI, kichThuoc, khongDau, ngayVN, tenGon } from "@/lib/hien-tep";
+import { CHUA_PHAN_LOAI, kichThuoc, khongDau, laTepSoan, nhanSoan, ngayVN, tenGon } from "@/lib/hien-tep";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { NutChiaSe } from "@/components/NutChiaSe";
 import { NutXoa } from "@/app/quan-ly/NutXoa";
@@ -54,7 +54,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
     const k = khongDau(tim.trim());
     return ds
       .filter((t) => chon === TAT_CA || thuMucCua(t) === chon)
-      .filter((t) => !k || khongDau(`${t.ten} ${t.moTa ?? ""} ${t.thuMuc ?? ""} ${t.loai}`).includes(k))
+      .filter((t) => !k || khongDau(`${t.ten} ${t.moTa ?? ""} ${t.thuMuc ?? ""} ${t.loai} ${t.loai === "hdoc" ? "van ban word" : t.loai === "hsheet" ? "bang tinh excel" : ""}`).includes(k))
       .sort((a, b) => (sapXep === "moi" ? b.ngay - a.ngay : a.ten.localeCompare(b.ten, "vi")));
   }, [ds, chon, tim, sapXep]);
 
@@ -167,6 +167,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
           </p>
           {sua && chon !== CHUA_PHAN_LOAI && (
             <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold">
+              {muc === "tai-lieu" && <NutTaoMoi thuMuc={trongThuMuc ? chon : null} />}
               <NutTaiVao muc={muc} thuMuc={trongThuMuc ? chon : null} />
               {trongThuMuc && (
                 <>
@@ -238,6 +239,44 @@ function IconThuMuc() {
   );
 }
 
+// Tạo tài liệu mới soạn ngay trên web (văn bản kiểu Word, bảng tính kiểu Excel) trong thư mục đang xem
+function NutTaoMoi({ thuMuc }: { thuMuc: string | null }) {
+  const router = useRouter();
+  const [mo, setMo] = useState(false);
+  const [dang, setDang] = useState(false);
+  async function tao(kieu: "hdoc" | "hsheet") {
+    setMo(false);
+    setDang(true);
+    const r = await fetch("/quan-ly/soan/tao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kieu, thuMuc }) });
+    const kq = (await r.json().catch(() => ({}))) as { id?: string; loi?: string };
+    if (!r.ok || !kq.id) {
+      setDang(false);
+      return alert(kq.loi ?? "Chưa tạo được, thử lại sau.");
+    }
+    router.push(`/tai-lieu/soan/${kq.id}`);
+  }
+  const muc = "flex w-full flex-col rounded-md px-3 py-2 text-left hover:bg-nhan-nhat";
+  return (
+    <div className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMo(false)}>
+      <button type="button" disabled={dang} onClick={() => setMo(!mo)} aria-expanded={mo} className="rounded-md border border-nhan px-3.5 py-1.5 text-nhan hover:bg-nhan-nhat disabled:opacity-50">
+        {dang ? "Đang tạo…" : "+ Tạo mới"}
+      </button>
+      {mo && (
+        <div className="absolute right-0 z-20 mt-1 w-64 rounded-xl border border-vien bg-nen p-1.5 font-normal shadow-lg">
+          <button type="button" onClick={() => tao("hdoc")} className={muc}>
+            <span className="font-semibold">Văn bản</span>
+            <span className="text-[12px] text-chu-phu">Kiểu Word: tiêu đề, danh sách, bảng, dán ảnh</span>
+          </button>
+          <button type="button" onClick={() => tao("hsheet")} className={muc}>
+            <span className="font-semibold">Bảng tính</span>
+            <span className="text-[12px] text-chu-phu">Kiểu Excel: ô, hàng, cột, công thức</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Tải tệp thẳng vào thư mục đang xem (cùng route với trang Quản lý)
 function NutTaiVao({ muc, thuMuc }: { muc: Muc; thuMuc: string | null }) {
   const router = useRouter();
@@ -281,17 +320,19 @@ function LuoiTep(p: { ds: TepRieng[]; muc: Muc; thuMuc: string[]; sua: boolean; 
 function TheTep({ t, muc, thuMuc, sua, quanLy, hienThuMuc }: { t: TepRieng; muc: Muc; thuMuc: string[]; sua: boolean; quanLy: boolean; hienThuMuc: boolean }) {
   const [moSua, setMoSua] = useState(false);
   const baoCao = muc === "bao-cao";
+  const soan = laTepSoan(t.loai);
   return (
     <li className="flex min-w-0 flex-col rounded-xl bg-nen-phu p-5">
       <div className="flex items-start gap-3">
         <span className={`grid h-10 w-12 shrink-0 place-items-center rounded-xl text-[11px] font-bold uppercase ${baoCao ? "bg-nhan text-white" : "bg-nhan-nhat text-nhan"}`}>
-          {baoCao ? "BI" : t.loai || "tệp"}
+          {baoCao ? "BI" : (nhanSoan(t.loai) ?? (t.loai || "tệp"))}
         </span>
         <div className="min-w-0">
           <p className="font-semibold break-words">{tenGon(t.ten)}</p>
           <p className="mt-0.5 text-[12px] text-chu-phu">
             {hienThuMuc && t.thuMuc && <span className="font-semibold text-nhan">{t.thuMuc} · </span>}
             {t.chiaSe && <span className="font-semibold text-nhan">Công khai · </span>}
+            {soan && <span className="font-semibold text-cam-dam">{t.loai === "hdoc" ? "Văn bản" : "Bảng tính"} soạn trên Hub · </span>}
             {kichThuoc(t.kichThuoc)} · cập nhật {ngayVN(t.ngay)}
           </p>
         </div>
@@ -299,7 +340,16 @@ function TheTep({ t, muc, thuMuc, sua, quanLy, hienThuMuc }: { t: TepRieng; muc:
       {t.moTa && !moSua && <p className="mt-3 text-[14px] text-chu-phu">{t.moTa}</p>}
       {moSua && <FormSua t={t} thuMuc={thuMuc} xong={() => setMoSua(false)} />}
       <div className="mt-auto flex flex-wrap gap-2 pt-4 text-[14px] font-semibold">
-        {baoCao ? (
+        {soan ? (
+          <>
+            <Link href={`/tai-lieu/soan/${t.id}`} className="rounded-md bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
+              {sua ? "Mở và sửa" : "Mở"}
+            </Link>
+            <a href={`/tai-lieu/soan/${t.id}/xuat?dang=${t.loai === "hdoc" ? "docx" : "xlsx"}`} className="rounded-md bg-nen-noi px-4 py-2">
+              Tải {t.loai === "hdoc" ? ".docx" : ".xlsx"}
+            </a>
+          </>
+        ) : baoCao ? (
           <>
             <Link href={`/bao-cao/${t.id}`} className="rounded-md bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
               Xem

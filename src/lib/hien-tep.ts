@@ -5,3 +5,8 @@ export const ngayGioVN = (giay: number) => new Date(giay * 1000).toLocaleString(
 export const khongDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 export const tenGon = (ten: string) => ten.replace(/\.[^.]+$/, "");
 export const CHUA_PHAN_LOAI = "Chưa phân loại";
+
+// Tài liệu soạn ngay trên web: .hdoc là văn bản kiểu Word, .hsheet là bảng tính kiểu Excel
+export type KieuSoan = "hdoc" | "hsheet";
+export const laTepSoan = (loai: string): loai is KieuSoan => loai === "hdoc" || loai === "hsheet";
+export const nhanSoan = (loai: string) => (loai === "hdoc" ? "DOC" : loai === "hsheet" ? "XLS" : null);

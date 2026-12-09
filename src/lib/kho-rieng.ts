@@ -4,20 +4,23 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { laTepSoan } from "@/lib/hien-tep";
 
 // bao-cao: trang HTML (dashboard, biểu đồ, bảng tính phí…) xem ngay trong Hub như Power BI
 export type Muc = "bao-cao" | "tai-lieu" | "data";
 export const CAC_MUC: Muc[] = ["bao-cao", "tai-lieu", "data"];
 // chiaSe: mã link công khai /chia-se/<mã> khi người quản trị bật chia sẻ; không có là chỉ người đăng nhập mới xem
 // thuMuc: thư mục / chủ đề để lọc và tra cứu (ví dụ "Backtest", "Margin & phí"); null là "Chưa phân loại"
-export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null; thuMuc?: string | null };
+// cua: (chỉ với ảnh dán vào trang soạn thảo) id tài liệu chứa ảnh, xoá tài liệu thì xoá luôn ảnh
+export type TepRieng = { id: string; ten: string; loai: string; kichThuoc: number; moTa: string | null; ngay: number; chiaSe?: string | null; thuMuc?: string | null; cua?: string | null };
 // cayThuMuc: thư mục người quản trị tạo sẵn cho từng mục (giữ cả thư mục đang trống)
-export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRieng[]; "tai-lieu": TepRieng[]; data: TepRieng[]; cayThuMuc: Record<Muc, string[]> };
+// anh: ảnh dán vào trang soạn thảo, không hiện trong danh sách tệp, chỉ mở được sau đăng nhập như tệp khác
+export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRieng[]; "tai-lieu": TepRieng[]; data: TepRieng[]; anh: TepRieng[]; cayThuMuc: Record<Muc, string[]> };
 
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP_MUC_LUC = path.join(THU_MUC, "muc-luc.json");
 const duongTep = (id: string) => path.join(THU_MUC, "tep", id);
-const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [], cayThuMuc: { "bao-cao": [], "tai-lieu": [], data: [] } });
+const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [], anh: [], cayThuMuc: { "bao-cao": [], "tai-lieu": [], data: [] } });
 
 export async function docMucLuc(): Promise<MucLuc> {
   try {
@@ -51,8 +54,9 @@ export const laHtml = (loai: string) => loai === "html" || loai === "htm";
 // Tên thư mục gọn: bỏ ký tự điều khiển và khoảng trắng thừa, tối đa 60 ký tự
 export const gonThuMuc = (s: unknown) => String(s ?? "").replace(/[\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60) || null;
 
-const tatCaTep = (ml: MucLuc) => [...ml["bao-cao"], ...ml["tai-lieu"], ...ml.data, ...(ml.kpi ? [ml.kpi] : [])];
-const timMuc = (ml: MucLuc, id: string): Muc | "kpi" | null => (ml.kpi?.id === id ? "kpi" : (CAC_MUC.find((m) => ml[m].some((t) => t.id === id)) ?? null));
+const tatCaTep = (ml: MucLuc) => [...ml["bao-cao"], ...ml["tai-lieu"], ...ml.data, ...ml.anh, ...(ml.kpi ? [ml.kpi] : [])];
+const timMuc = (ml: MucLuc, id: string): Muc | "kpi" | "anh" | null =>
+  ml.kpi?.id === id ? "kpi" : ml.anh.some((t) => t.id === id) ? "anh" : (CAC_MUC.find((m) => ml[m].some((t) => t.id === id)) ?? null);
 
 export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: string | null, thuMuc: string | null = null) {
   return lanLuot(async () => {
@@ -106,13 +110,16 @@ export function xoaTep(id: string) {
     if (!muc) return false;
     if (muc === "kpi") ml.kpi = null;
     else ml[muc] = ml[muc].filter((t) => t.id !== id);
+    // Xoá tài liệu soạn trên web thì xoá luôn ảnh đã dán vào nó
+    const anhKem = ml.anh.filter((t) => t.cua === id);
+    ml.anh = ml.anh.filter((t) => t.cua !== id);
     await ghiMucLuc(ml);
-    await rm(duongTep(id), { force: true });
+    for (const t of [{ id }, ...anhKem]) await rm(duongTep(t.id), { force: true });
     return true;
   });
 }
 
-export async function docTep(id: string): Promise<{ tep: TepRieng; muc: Muc | "kpi"; noiDung: Buffer } | null> {
+export async function docTep(id: string): Promise<{ tep: TepRieng; muc: Muc | "kpi" | "anh"; noiDung: Buffer } | null> {
   if (!/^[a-f0-9]{16}$/.test(id)) return null;
   const ml = await docMucLuc();
   const muc = timMuc(ml, id);
@@ -184,5 +191,63 @@ export function xoaThuMuc(muc: Muc, ten: string) {
     for (const t of ml[muc]) if (t.thuMuc === ten) t.thuMuc = null;
     await ghiMucLuc(ml);
     return true;
+  });
+}
+
+// ---- Tài liệu soạn ngay trên web (trang văn bản .hdoc, bảng tính .hsheet) ----
+// Lưu như mọi tệp trong mục "tai-lieu" (có thư mục, tìm kiếm, chia sẻ), nội dung là JSON.
+export { laTepSoan } from "@/lib/hien-tep";
+
+// Tên không trùng trong mục: "Báo cáo.hdoc" đã có thì thành "Báo cáo (2).hdoc" (luuTep coi trùng tên là thay bản mới)
+function tenKhongTrung(ds: TepRieng[], ten: string, boQua?: string) {
+  const co = (x: string) => ds.some((t) => t.id !== boQua && t.ten.toLowerCase() === x.toLowerCase());
+  if (!co(ten)) return ten;
+  const duoi = path.extname(ten);
+  const goc = ten.slice(0, ten.length - duoi.length);
+  for (let i = 2; ; i++) if (!co(`${goc} (${i})${duoi}`)) return `${goc} (${i})${duoi}`;
+}
+
+export function taoTepSoan(ten: string, noiDung: Buffer, thuMuc: string | null) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    const id = randomBytes(8).toString("hex");
+    await mkdir(path.join(THU_MUC, "tep"), { recursive: true });
+    await writeFile(duongTep(id), noiDung);
+    const tep: TepRieng = { id, ten: tenKhongTrung(ml["tai-lieu"], ten), loai: loaiTep(ten), kichThuoc: noiDung.length, moTa: null, ngay: Math.floor(Date.now() / 1000), thuMuc };
+    ml["tai-lieu"].unshift(tep);
+    await ghiMucLuc(ml);
+    return tep;
+  });
+}
+
+// Lưu bản mới của tài liệu soạn: giữ nguyên id (link đang mở, link chia sẻ, ảnh kèm vẫn dùng được), đổi tên nếu có
+export function ghiTepSoan(id: string, noiDung: Buffer, tenMoi: string | null) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    const tep = ml["tai-lieu"].find((t) => t.id === id);
+    if (!tep || !laTepSoan(tep.loai)) return null;
+    const tam = `${duongTep(id)}.${randomBytes(4).toString("hex")}.tam`;
+    await writeFile(tam, noiDung);
+    await rename(tam, duongTep(id));
+    if (tenMoi) tep.ten = tenKhongTrung(ml["tai-lieu"], `${tenMoi}.${tep.loai}`, id);
+    tep.kichThuoc = noiDung.length;
+    tep.ngay = Math.floor(Date.now() / 1000);
+    await ghiMucLuc(ml);
+    return tep;
+  });
+}
+
+// Ảnh dán vào trang soạn thảo: lưu trên máy chủ như tệp khác, gắn với tài liệu chứa nó
+export function luuAnhSoan(cua: string, loai: string, noiDung: Buffer) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    if (!ml["tai-lieu"].some((t) => t.id === cua && t.loai === "hdoc")) return null;
+    const id = randomBytes(8).toString("hex");
+    await mkdir(path.join(THU_MUC, "tep"), { recursive: true });
+    await writeFile(duongTep(id), noiDung);
+    const tep: TepRieng = { id, ten: `anh-${id}.${loai}`, loai, kichThuoc: noiDung.length, moTa: null, ngay: Math.floor(Date.now() / 1000), cua };
+    ml.anh.push(tep);
+    await ghiMucLuc(ml);
+    return tep;
   });
 }
