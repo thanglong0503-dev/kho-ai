@@ -16,7 +16,8 @@ async function NoiDung({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const kq = await docTep(id);
   if (!kq || kq.muc !== "tai-lieu" || !laTepSoan(kq.tep.loai)) notFound();
-  return <TrinhSoan tep={kq.tep} noiDung={docNoiDung(kq.tep, kq.noiDung)} />;
+  // key: chuyển sang tài liệu khác thì dựng lại trình soạn từ đầu
+  return <TrinhSoan key={kq.tep.id} tep={kq.tep} noiDung={docNoiDung(kq.tep, kq.noiDung)} />;
 }
 
 export default function TrangSoan({ params }: PageProps<"/tai-lieu/soan/[id]">) {

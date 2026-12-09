@@ -7,6 +7,7 @@ import type { BangTinh, VanBan } from "@/lib/xuat-soan";
 import { tenGon } from "@/lib/hien-tep";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { NutChiaSe } from "@/components/NutChiaSe";
+import { NutTaoMoi } from "@/components/NutTaoMoi";
 
 // Khung chung của trang soạn: tên tài liệu, trạng thái lưu, nút Lưu / xuất tệp / in PDF.
 // Trình soạn chỉ chạy trên trình duyệt nên nạp riêng, không dựng sẵn ở máy chủ.
@@ -112,6 +113,11 @@ export function TrinhSoan({ tep, noiDung }: { tep: TepRieng; noiDung: NoiDung })
     return () => {
       window.removeEventListener("keydown", phim, true);
       window.removeEventListener("beforeunload", roi);
+      // Chuyển trang trong Hub (sang tài liệu khác, về danh sách) thì lưu nốt phần chưa lưu.
+      // Đợi một nhịp để trình soạn kịp gửi thay đổi cuối cùng.
+      setTimeout(() => {
+        if (suaRef.current && conThayDoi()) void luuRef.current();
+      }, 0);
     };
   }, []);
 
@@ -195,6 +201,7 @@ export function TrinhSoan({ tep, noiDung }: { tep: TepRieng; noiDung: NoiDung })
             In / PDF
           </button>
           <NutChiaSe id={tep.id} ma={tep.chiaSe} />
+          {sua && <NutTaoMoi thuMuc={tep.thuMuc ?? null} nho />}
         </div>
       </div>
 
@@ -202,7 +209,7 @@ export function TrinhSoan({ tep, noiDung }: { tep: TepRieng; noiDung: NoiDung })
         {vanBan ? (
           <SoanVanBan key={String(sua)} id={tep.id} ban={noiDung as VanBan} sua={sua} doi={doi} />
         ) : (
-          <SoanBangTinh key={String(sua)} ban={noiDung as BangTinh} sua={sua} doi={doi} />
+          <SoanBangTinh key={String(sua)} id={tep.id} ban={noiDung as BangTinh} sua={sua} doi={doi} />
         )}
       </div>
     </div>

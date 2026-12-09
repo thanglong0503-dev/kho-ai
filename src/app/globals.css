@@ -78,5 +78,27 @@ body { background: var(--nen); color: var(--chu); }
 .soan-van-ban .tableWrapper { overflow-x: auto; margin: .7em 0; }
 .soan-van-ban p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--xam-chu); float: left; height: 0; pointer-events: none; }
 
-/* Bảng tính (Fortune-sheet) theo màu Hub */
+/* Bảng tính (Univer) */
 .bang-tinh-hub { font-family: var(--font-noto), Arial, sans-serif; }
+
+/* Văn bản kiểu Google Docs: danh sách việc, tô sáng, kẻ ngang, ảnh kéo đổi cỡ */
+.soan-van-ban ul[data-type="taskList"] { list-style: none; padding-left: .2em; }
+.soan-van-ban ul[data-type="taskList"] li { display: flex; gap: .5em; align-items: flex-start; }
+.soan-van-ban ul[data-type="taskList"] li > label { margin-top: .3em; user-select: none; }
+.soan-van-ban ul[data-type="taskList"] li > div { flex: 1; }
+.soan-van-ban ul[data-type="taskList"] li[data-checked="true"] > div { color: var(--chu-phu); text-decoration: line-through; }
+.soan-van-ban ul[data-type="taskList"] input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--nhan); cursor: pointer; }
+.soan-van-ban mark { border-radius: 2px; padding: 0 1px; color: inherit; }
+.soan-van-ban hr { border: 0; border-top: 1px solid #c7c7c7; margin: 1.2em 0; }
+.soan-van-ban hr.ProseMirror-selectednode { border-top-color: var(--cam); }
+.soan-van-ban a { color: #1155cc; text-decoration: underline; }
+.soan-van-ban [data-resize-container] { margin: .6em 0; }
+.soan-van-ban [data-resize-wrapper] img { margin: 0; }
+.soan-van-ban [data-resize-handle] { z-index: 2; opacity: 0; }
+.soan-van-ban [data-resize-wrapper]:hover [data-resize-handle],
+.soan-van-ban .ProseMirror-selectednode [data-resize-handle],
+.soan-van-ban [data-resize-state="true"] [data-resize-handle] { opacity: 1; }
+.soan-van-ban [data-resize-handle$="left"], .soan-van-ban [data-resize-handle$="right"], .soan-van-ban [data-resize-handle$="Left"], .soan-van-ban [data-resize-handle$="Right"] { width: 10px; height: 10px; background: #fff; border: 2px solid #1a73e8; border-radius: 2px; }
+.soan-van-ban [data-resize-handle="top"], .soan-van-ban [data-resize-handle="bottom"] { height: 6px; }
+.soan-van-ban [data-resize-handle="left"], .soan-van-ban [data-resize-handle="right"] { width: 6px; height: auto; background: transparent; border: 0; }
+.soan-van-ban img[src^="blob:"] { opacity: .85; }

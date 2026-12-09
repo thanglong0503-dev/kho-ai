@@ -15,7 +15,8 @@ export type Trang = {
   config?: { merge?: Record<string, { r: number; c: number; rs: number; cs: number }>; columnlen?: Record<string, number>; rowlen?: Record<string, number> };
   [k: string]: unknown;
 };
-export type BangTinh = { kieu: "hsheet"; sheets: Trang[] };
+// univer: dữ liệu đầy đủ của trình bảng tính (định dạng, lọc, ảnh…); sheets: bản gọn để xuất tệp
+export type BangTinh = { kieu: "hsheet"; sheets: Trang[]; univer?: unknown };
 
 export const vanBanTrong = (): VanBan => ({ kieu: "hdoc", json: { type: "doc", content: [{ type: "paragraph" }] }, html: "<p></p>" });
 export const bangTinhTrong = (): BangTinh => ({ kieu: "hsheet", sheets: [{ name: "Trang 1", order: 0, celldata: [] }] });
@@ -62,7 +63,7 @@ export async function docxTuVanBan(tep: TepRieng, vb: VanBan) {
 const CSS_TRANG = `body{font-family:"Noto Sans",Arial,sans-serif;color:#000;max-width:820px;margin:32px auto;padding:0 24px;line-height:1.6;font-size:15px}
 h1{font-size:1.7em}h2{font-size:1.35em}h3{font-size:1.15em}h1,h2,h3{line-height:1.3;margin:1.2em 0 .5em}
 img{max-width:100%;height:auto}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #cdcecb;padding:6px 10px;vertical-align:top;text-align:left}
-th{background:#f4f5f7}td>p,th>p{margin:0}blockquote{border-left:3px solid #f58220;margin:12px 0;padding-left:14px;color:#48535b}
+th{background:#f4f5f7}td>p,th>p{margin:0}ul[data-type=taskList]{list-style:none;padding-left:.2em}ul[data-type=taskList] li{display:flex;gap:.5em}ul[data-type=taskList] li>label{margin-top:.15em}hr{border:0;border-top:1px solid #c7c7c7}mark{padding:0 1px}a{color:#1155cc}blockquote{border-left:3px solid #f58220;margin:12px 0;padding-left:14px;color:#48535b}
 .tieu-de-trang{color:#043b72;border-bottom:2px solid #f58220;padding-bottom:8px}
 .bang td{min-width:64px;white-space:pre-wrap}.bang .so{text-align:right}.bang th{color:#48535b;font-weight:600}
 @media print{body{margin:0;max-width:none}}`;
