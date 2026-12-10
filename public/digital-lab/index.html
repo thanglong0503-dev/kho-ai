@@ -145,7 +145,7 @@ details.cb summary{cursor:pointer}
  </div>
  <div class="the" id="hoi" style="display:none"></div>
  <div class="thanh-cong-cu">
-  <div class="phan-doan" id="chon-ky"><button data-k="1n" class="on">1 năm</button><button data-k="3n">3 năm</button><button data-k="5n">5 năm</button><button data-k="toan_ky">Từ 2016</button></div>
+  <div class="phan-doan" id="chon-ky"><button data-k="toan_ky" class="on">Từ 2016</button><button data-k="5n">5 năm</button><button data-k="3n">3 năm</button><button data-k="1n">1 năm</button></div>
   <label class="sx">Sắp xếp <select id="sap-xep"><option value="on_dinh">Ổn định nhất</option><option value="lai">Lãi cao nhất trong kỳ</option>
     <option value="sut">Sụt ít nhất</option><option value="">Theo nhóm</option></select></label>
   <input id="tim-cl" class="tim" placeholder="Tìm chiến lược, mã…">
@@ -584,7 +584,7 @@ async function taiTongQuan() {
 }
 
 // ---------- thẻ chiến lược ----------
-let THE = null, NHOM = "Tất cả", KY = "1n", MUC_RR = null;
+let THE = null, NHOM = "Tất cả", KY = "toan_ky", MUC_RR = null;
 const TEN_KY = { "1n": "1 năm", "3n": "3 năm", "5n": "5 năm", toan_ky: "từ 2016" };
 const soKy = (t, k = KY) => k === "1n" ? t.ls_1n : k === "toan_ky" ? t.cagr_toan_ky : t["cagr_" + k];
 const MUC = { "Thấp": 1, "Trung bình": 2, "Cao": 3 };
