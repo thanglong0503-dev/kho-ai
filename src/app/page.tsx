@@ -44,6 +44,7 @@ export default function TrangChu() {
   const nhanh: Nhanh[] = [
     { href: "/kpi-digital", nhom: "Hiệu quả kinh doanh", ten: "KPI Digital", so: "KPI", moTa: "AUM, NAV, khách hàng, tăng trưởng và báo cáo tuần", hanhDong: "Xem bảng KPI", noiBat: true },
     { href: "/bao-cao", nhom: "Báo cáo", ten: "Báo cáo & Dashboard", so: <Suspense fallback="…"><SoTep muc="bao-cao" /></Suspense>, moTa: "Biểu đồ backtest, bảng margin và phí, dashboard HTML", hanhDong: "Xem báo cáo" },
+    { href: "/digital-lab", nhom: "Phân tích đầu tư", ten: "Digital Lab", so: "Lab", moTa: "Backtest chiến lược, rổ VN30, sự kiện FED và cú sốc lớn", hanhDong: "Mở Digital Lab" },
     { href: "/so-agent", nhom: "MAPS Harness", ten: "Sổ agent", so: <Suspense fallback="…"><SoAgentChayThat /></Suspense>, moTa: "Agent chạy thật, người phụ trách, runbook từng agent", hanhDong: "Mở sổ agent" },
     { href: "/kho-skill", nhom: "Tài sản AI", ten: "Kho skill", so: soSkill, moTa: `${BO_DU_AN.length + SKILL.length} của team · ${SKILL_MIEN_PHI.length} miễn phí · ${SKILL_NGOAI.length} bộ trọn gói`, hanhDong: "Cài cho Claude" },
     { href: "/kho-repo", nhom: "Tài sản AI", ten: "Kho repo", so: soVN(REPO.length), moTa: `${CHU_DE.length} chủ đề · ${saoGon(tongSao)} sao GitHub`, hanhDong: "Tìm repo" },
