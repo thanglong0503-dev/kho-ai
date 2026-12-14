@@ -24,7 +24,7 @@
   "soTep": 3
  },
  "ad-creative": {
-  "dungLuong": 105079,
+  "dungLuong": 105460,
   "soTep": 16
  },
  "marketing-psychology": {
@@ -40,7 +40,7 @@
   "soTep": 3
  },
  "copywriting": {
-  "dungLuong": 31808,
+  "dungLuong": 33383,
   "soTep": 7
  },
  "draft-content": {
@@ -52,24 +52,24 @@
   "soTep": 7
  },
  "humanizer": {
-  "dungLuong": 17093,
-  "soTep": 4
+  "dungLuong": 16227,
+  "soTep": 6
  },
  "content-strategy": {
-  "dungLuong": 20003,
+  "dungLuong": 20122,
   "soTep": 6
  },
  "social": {
-  "dungLuong": 58680,
+  "dungLuong": 59579,
   "soTep": 15
  },
  "seo-audit": {
-  "dungLuong": 37669,
-  "soTep": 11
+  "dungLuong": 39882,
+  "soTep": 13
  },
  "ai-seo": {
-  "dungLuong": 87988,
-  "soTep": 19
+  "dungLuong": 101629,
+  "soTep": 22
  },
  "brand-review": {
   "dungLuong": 10464,
@@ -156,11 +156,11 @@
   "soTep": 3
  },
  "brainstorming": {
-  "dungLuong": 32467,
+  "dungLuong": 34400,
   "soTep": 10
  },
  "writing-plans": {
-  "dungLuong": 5744,
+  "dungLuong": 5723,
   "soTep": 3
  },
  "dispatching-parallel-agents": {
@@ -168,7 +168,7 @@
   "soTep": 3
  },
  "systematic-debugging": {
-  "dungLuong": 14115,
+  "dungLuong": 14196,
   "soTep": 8
  },
  "skill-creator": {
