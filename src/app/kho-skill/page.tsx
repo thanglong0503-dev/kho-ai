@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { BoLocKhoSkill, type MucSkill } from "@/components/BoLocSkill";
 import { DongLenh } from "@/components/NutChep";
 import { chipSao } from "@/components/TheSkill";
-import { BO_DU_AN, REPO_KHO, SKILL, SKILL_MIEN_PHI, SKILL_NGOAI, TEN_MARKETPLACE } from "@/lib/du-lieu";
+import { BO_DU_AN, REPO_KHO, SKILL, SKILL_CA_NHAN, SKILL_MIEN_PHI, SKILL_NGOAI, TEN_MARKETPLACE } from "@/lib/du-lieu";
 import { dungLuong } from "@/lib/dinh-dang";
 
 export const metadata: Metadata = {
@@ -67,6 +67,18 @@ export default function TrangKhoSkill() {
       chip: [],
       nut: "",
       tronGoi: { lenh: s.claudeCode, ghiChu: s.ghiChu ?? undefined, nguon: s.nguon, giayPhep: s.giayPhep ?? undefined, sao: s.sao },
+    })),
+    ...SKILL_CA_NHAN.map((s) => ({
+      khoa: `cn-${s.ten}`,
+      nguon: "ca-nhan" as const,
+      chuDe: s.nhom,
+      href: s.nguon ? `https://github.com/${s.nguon}` : "#",
+      nhan: s.trangThai,
+      tieuDe: s.tieuDe,
+      moTa: s.moTa,
+      chip: [s.trangThai, s.thuongMai ?? "", s.giayPhep ?? ""].filter(Boolean),
+      nut: "",
+      caNhan: { trangThai: s.trangThai, nguon: s.nguon, giayPhep: s.giayPhep, thuongMai: s.thuongMai, dungLuong: s.dungLuong, viTri: s.viTri, lenh: s.lenh, ghiChu: s.ghiChu },
     })),
   ];
   return (

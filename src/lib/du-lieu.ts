@@ -10,6 +10,7 @@ import zipNgoaiJson from "../../du-lieu/zip-ngoai.json";
 import githubJson from "../../du-lieu/github.json";
 import boDuAnJson from "../../du-lieu/bo-du-an.json";
 import toolJson from "../../du-lieu/tool-ai.json";
+import caNhanJson from "../../du-lieu/skill-ca-nhan.json";
 
 // Số liệu GitHub làm mới hằng tuần bằng GitHub Actions (scripts/lam-moi-github.mjs)
 export type SoLieuGithub = {
@@ -148,5 +149,22 @@ export const TOOL_AI = toolJson as ToolAI[];
 
 export const SKILL = skillJson as Skill[];
 export const SKILL_NGOAI = (skillNgoaiJson as SkillNgoai[]).map((s) => ({ ...s, sao: soLieu(s.nguon)?.sao ?? s.sao }));
+// Skill và tool cá nhân trên máy của chủ Hub: tool AI chạy local, skill tải từ GitHub, skill tự xây, repo đã xem
+export type SkillCaNhan = {
+  ten: string;
+  tieuDe: string;
+  nhom: string;
+  trangThai: string;
+  moTa: string;
+  nguon?: string;
+  giayPhep?: string;
+  thuongMai?: string;
+  dungLuong?: string;
+  viTri?: string;
+  lenh?: string[];
+  ghiChu?: string;
+};
+export const SKILL_CA_NHAN = caNhanJson as SkillCaNhan[];
+
 export const TEN_MARKETPLACE = "kho-skill";
 export const REPO_KHO = "thanglong0503-dev/kho-ai";

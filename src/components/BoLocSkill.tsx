@@ -7,7 +7,8 @@ import { TheSkill } from "@/components/TheSkill";
 import { saoGon } from "@/lib/dinh-dang";
 
 // Một mục trong kho skill. nguon tách rõ skill của Team với skill miễn phí trên mạng và bộ trọn gói.
-export type Nguon = "team" | "mien-phi" | "tron-goi";
+export type Nguon = "team" | "mien-phi" | "tron-goi" | "ca-nhan";
+type ThongTinCaNhan = { trangThai: string; nguon?: string; giayPhep?: string; thuongMai?: string; dungLuong?: string; viTri?: string; lenh?: string[]; ghiChu?: string };
 export type MucSkill = {
   khoa: string;
   nguon: Nguon;
@@ -21,12 +22,15 @@ export type MucSkill = {
   noiBat?: boolean;
   // Chỉ bộ trọn gói: cài thẳng từ kho gốc bằng lệnh
   tronGoi?: { lenh: string[]; ghiChu?: string; nguon: string; giayPhep?: string; sao: number };
+  // Chỉ skill cá nhân: trạng thái, vị trí trên máy, lệnh chạy
+  caNhan?: ThongTinCaNhan;
 };
 
 const NGUON: { ma: Nguon; ten: string; moTa: string }[] = [
   { ma: "team", ten: "Của Team", moTa: "Do team Digital Business tự xây và kiểm tra trước khi đưa lên." },
   { ma: "mien-phi", ten: "Skill miễn phí trên mạng", moTa: "Skill mã nguồn mở chọn lọc từ cộng đồng, có giới thiệu tiếng Việt, prompt cài và file zip. Skill thuộc về tác giả gốc." },
   { ma: "tron-goi", ten: "Bộ trọn gói", moTa: "Kho skill lớn của tác giả khác, cài thẳng từ kho gốc bằng lệnh để luôn có bản mới." },
+  { ma: "ca-nhan", ten: "Skill cá nhân", moTa: "Tool AI và skill đang có trên máy cá nhân: tải từ GitHub về chạy local, tự xây, cất sẵn, và các repo đã xem nhưng không cài. Mỗi mục ghi chỗ cài, lệnh chạy và có dùng thương mại được không." },
 ];
 
 const khongDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -147,7 +151,13 @@ export function BoLocKhoSkill({ ds, ghiChuTeam }: { ds: MucSkill[]; ghiChuTeam?:
             · {loc.length} mục
           </p>
 
-          {nguon === "tron-goi" ? (
+          {nguon === "ca-nhan" ? (
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {loc.map((s) => (
+                <TheCaNhan key={s.khoa} s={s} />
+              ))}
+            </div>
+          ) : nguon === "tron-goi" ? (
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {loc.map((s) => (
                 <TheTronGoi key={s.khoa} s={s} />
@@ -165,6 +175,70 @@ export function BoLocKhoSkill({ ds, ghiChuTeam }: { ds: MucSkill[]; ghiChuTeam?:
         </div>
       </div>
     </div>
+  );
+}
+
+const MAU_TRANG_THAI: Record<string, string> = {
+  "Đang dùng": "bg-[#e6f4ea] text-[#1e6b34]",
+  "Cất sẵn": "bg-[#fff4e5] text-cam-dam",
+  "Không cài": "bg-nen-noi text-chu-phu",
+};
+
+function TheCaNhan({ s }: { s: MucSkill }) {
+  const c = s.caNhan!;
+  return (
+    <article className="flex min-w-0 flex-col rounded-xl border border-vien p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{s.chuDe}</p>
+          <p className="mt-1 font-semibold">{s.tieuDe}</p>
+        </div>
+        <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap ${MAU_TRANG_THAI[c.trangThai] ?? "bg-nen-noi text-chu-phu"}`}>{c.trangThai}</span>
+      </div>
+      <p className="mt-1 text-[14px] text-chu-phu">{s.moTa}</p>
+      {(c.thuongMai || c.dungLuong || c.giayPhep) && (
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+          {c.thuongMai && (
+            <>
+              <dt className="text-chu-phu">Thương mại</dt>
+              <dd>{c.thuongMai}</dd>
+            </>
+          )}
+          {c.giayPhep && (
+            <>
+              <dt className="text-chu-phu">Giấy phép</dt>
+              <dd>{c.giayPhep}</dd>
+            </>
+          )}
+          {c.dungLuong && (
+            <>
+              <dt className="text-chu-phu">Dung lượng</dt>
+              <dd>{c.dungLuong}</dd>
+            </>
+          )}
+        </dl>
+      )}
+      {c.lenh && c.lenh.length > 0 && (
+        <div className="mt-3 space-y-1.5">
+          {c.lenh.map((l) => (
+            <DongLenh key={l} lenh={l} />
+          ))}
+        </div>
+      )}
+      {c.viTri && (
+        <p className="mt-2 text-[12px] break-all text-chu-phu">
+          Nằm ở: <code className="font-mono">{c.viTri}</code>
+        </p>
+      )}
+      {c.ghiChu && <p className="mt-1 text-[12px] text-chu-phu">{c.ghiChu}</p>}
+      {c.nguon && (
+        <p className="mt-3 text-[12px]">
+          <a href={`https://github.com/${c.nguon}`} target="_blank" rel="noopener" className="font-semibold text-chu hover:text-nhan">
+            Nguồn: {c.nguon} →
+          </a>
+        </p>
+      )}
+    </article>
   );
 }
 
