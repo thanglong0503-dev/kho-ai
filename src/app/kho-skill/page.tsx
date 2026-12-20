@@ -83,8 +83,8 @@ export default function TrangKhoSkill() {
   ];
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Kho skill dùng chung</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Kho skill dùng chung</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Kho skill</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
           Mỗi skill là một quy trình đóng gói sẵn để Claude làm giúp một việc từ đầu đến cuối. Chọn nguồn, rồi chọn chủ đề ở cột bên trái để xem skill phù hợp.

@@ -46,7 +46,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
   }
 
   return (
-    <div className="rounded-xl bg-nen-phu p-5 sm:p-6">
+    <div className="rounded-xl bg-the p-5 sm:p-6">
       <h2 className="text-lg font-bold">Tải tệp lên</h2>
       <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {MUC.map((m) => (

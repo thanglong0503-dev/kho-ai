@@ -3,14 +3,18 @@
 /* Design token MAS (đồng bộ với deck, bảng, PDF của phòng): navy cho thao tác chính, cam cho điểm nhấn thương hiệu.
    Không gradient, không tím/hồng; xanh lá / đỏ chỉ dùng cho số tăng giảm. */
 :root {
+  --trang: #f3f4f8;     /* nền trang, xám nhạt kiểu iOS để thẻ trắng nổi lên */
+  --the: #ffffff;       /* thẻ */
+  --lop: rgb(118 124 140 / 0.13);      /* lớp phủ cho ô nhập, thanh chọn, nút phụ */
+  --lop-dam: rgb(118 124 140 / 0.22);
   --nen: #ffffff;
-  --nen-phu: #f4f5f7;   /* nen-the-2 */
-  --nen-noi: #eceff4;   /* nen-the */
+  --nen-phu: #f6f7fa;   /* vùng phụ nằm trong thẻ */
+  --nen-noi: #e6e9f0;   /* nút phụ */
   --chu: #000000;       /* den: tiêu đề */
   --chu-phu: #48535b;   /* chu-phu: thân bài */
   --xam-chu: #80878d;   /* chú thích, nguồn */
-  --vien: #e5e4e1;      /* ke */
-  --vien-ro: #cdcecb;   /* vien */
+  --vien: #e4e5ea;      /* ke */
+  --vien-ro: #cfd1d8;   /* vien */
   --nhan: #043b72;      /* navy */
   --nhan-dam: #032f5b;
   --nhan-nhat: #eceff4;
@@ -21,7 +25,18 @@
   --sao: #cb6015;
 }
 
+/* Góc bo lớn và mềm hơn mặc định của Tailwind, áp cho cả Hub */
+@theme {
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
 @theme inline {
+  --color-trang: var(--trang);
+  --color-the: var(--the);
+  --color-lop: var(--lop);
+  --color-lop-dam: var(--lop-dam);
   --color-nen: var(--nen);
   --color-nen-phu: var(--nen-phu);
   --color-nen-noi: var(--nen-noi);
@@ -42,7 +57,28 @@
 }
 
 html { color-scheme: light; }
-body { background: var(--nen); color: var(--chu); }
+body { background: var(--trang); color: var(--chu); -webkit-tap-highlight-color: transparent; }
+
+@layer base {
+  h1, h2 { letter-spacing: -0.015em; }
+  /* Khung có viền trong trang đều là thẻ trắng; lớp bg-* ghi riêng vẫn thắng vì nằm ở tầng utilities */
+  main :is(.rounded-xl, .rounded-lg).border-vien { background-color: var(--the); }
+  main .animate-pulse { background-color: var(--lop) !important; }
+  button, summary, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid color-mix(in srgb, var(--nhan) 55%, transparent); outline-offset: 2px; }
+}
+
+/* Vật liệu kính mờ của thanh đầu trang và thanh tab */
+.kinh { background: rgb(250 250 252 / 0.86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.bang-noi { background: #fff; border-radius: 22px; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 18px 50px -12px rgb(4 25 55 / 0.28); }
+.hien-ra { transform-origin: top center; animation: hien-ra .16s cubic-bezier(.2, .9, .3, 1); }
+.truot-len { animation: truot-len .24s cubic-bezier(.2, .9, .3, 1); }
+@keyframes hien-ra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+@keyframes truot-len { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .hien-ra, .truot-len { animation: none; } }
+/* Danh sách kiểu iOS: dòng kẻ thụt vào thẳng hàng với chữ, không chạm mép trái */
+.ds-ios > * + * { position: relative; }
+.ds-ios > * + *::before { content: ""; position: absolute; top: 0; right: 0; left: var(--thut, 16px); border-top: 1px solid var(--vien); }
 .so { font-variant-numeric: tabular-nums; }
 
 /* Nội dung SKILL.md hiển thị dạng bài viết */

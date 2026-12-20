@@ -24,15 +24,15 @@ export default function HuongDan() {
   const vd = SKILL[0]?.ten ?? "ten-skill";
   return (
     <div className="max-w-3xl">
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Hướng dẫn</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Hướng dẫn</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Cài skill cho Claude</h1>
         <p className="mt-3 text-chu-phu">
           Skill là một thư mục có tệp SKILL.md hướng dẫn Claude cách làm một việc. Claude chỉ đọc skill khi việc đang làm khớp với mô tả của skill,
           nên cài nhiều skill không làm Claude chậm đi.
         </p>
         <Link href="/huong-dan/van-hanh-agent" className="mt-5 block rounded-xl border border-vien p-4 hover:border-nhan">
-          <span className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Hướng dẫn khác</span>
+          <span className="text-[12px] font-semibold text-cam-dam">Hướng dẫn khác</span>
           <span className="mt-1 block font-bold text-nhan">Vận hành agent từ A đến Z</span>
           <span className="mt-1 block text-[14px] text-chu-phu">Cài máy một lần, giao việc, duyệt, sửa quy trình và theo dõi chất lượng agent.</span>
         </Link>

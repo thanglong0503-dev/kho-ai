@@ -49,8 +49,8 @@ export default function TrangKhoToolAI() {
   const nhom = [...new Set(TOOL_AI.map((t) => t.nhom))];
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Kho tool AI</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Kho tool AI</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">
           Tin AI mỗi ngày,
           <br />
@@ -71,7 +71,7 @@ export default function TrangKhoToolAI() {
       </section>
 
       <section id="tin" className="scroll-mt-20">
-        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Cập nhật hằng giờ</p>
+        <p className="text-[12px] font-semibold text-cam-dam">Cập nhật hằng giờ</p>
         <h2 className="mt-1 text-2xl font-bold">Tin nhanh công nghệ AI</h2>
         <Suspense fallback={<p className="mt-5 text-chu-phu">Đang đọc tin…</p>}>
           <KhoiTin />
@@ -83,7 +83,7 @@ export default function TrangKhoToolAI() {
       </section>
 
       <section id="cong-cu" className="mt-16 scroll-mt-20">
-        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Chọn lọc</p>
+        <p className="text-[12px] font-semibold text-cam-dam">Chọn lọc</p>
         <h2 className="mt-1 text-2xl font-bold">Bộ công cụ AI hay</h2>
         <p className="mt-1 max-w-3xl text-[14px] text-chu-phu">
           Công cụ đã có tên tuổi, dùng được bằng tiếng Việt hoặc dễ dùng với người không biết lập trình. Giá ghi theo gói cơ bản, có thể thay đổi,

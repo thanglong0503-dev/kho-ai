@@ -32,8 +32,8 @@ export default async function TrangBoDuAn({ params }: PageProps<"/kho-skill/bo/[
         </Link>
       </nav>
 
-      <section className="mt-4 rounded-xl bg-nen-phu p-6 sm:p-8">
-        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bộ dự án của nhóm · {b.nhom}</p>
+      <section className="mt-4 rounded-xl bg-the p-6 sm:p-8">
+        <p className="text-[12px] font-semibold text-cam-dam">Bộ dự án của nhóm · {b.nhom}</p>
         <h1 className="mt-2 text-3xl leading-[1.2] font-bold sm:text-4xl">{b.tieuDe}</h1>
         <p className="mt-3 max-w-3xl text-[17px] text-chu-phu">{b.moTa}</p>
         <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
@@ -112,7 +112,7 @@ export default async function TrangBoDuAn({ params }: PageProps<"/kho-skill/bo/[
             <h2 className="text-xl font-bold">{b.skill.length} skill trong bộ</h2>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {b.skill.map((s) => (
-                <div key={s.ten} className="rounded-lg bg-nen-phu p-4">
+                <div key={s.ten} className="rounded-lg bg-the p-4">
                   <p className="font-mono text-[14px] font-semibold">{s.ten}</p>
                   <p className="mt-1 text-[14px] text-chu-phu">{cauDau(s.moTa)}</p>
                 </div>

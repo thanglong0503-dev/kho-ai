@@ -80,7 +80,7 @@ export function BangAgent({ ds, thongKe = {} }: { ds: Agent[]; thongKe?: Record<
       <aside className="hidden lg:block">
         <div className="sticky top-20 text-[14px]">
           {nutCot("", "Tất cả agent", ds.length)}
-          <p className="mt-4 px-3 text-[11px] font-semibold tracking-wider text-cam-dam uppercase">Nhóm trách nhiệm</p>
+          <p className="mt-4 px-3 text-[11px] font-semibold text-cam-dam">Nhóm trách nhiệm</p>
           {NHOM_AGENT.map((n) => nutCot(n, n, dem.get(n) ?? 0))}
         </div>
       </aside>

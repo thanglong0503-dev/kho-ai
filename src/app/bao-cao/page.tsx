@@ -34,8 +34,8 @@ async function NoiDung() {
 export default function BaoCao() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Báo cáo & Dashboard</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Báo cáo & Dashboard</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Không gian báo cáo chung</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
           Mỗi báo cáo là một trang HTML (biểu đồ, bảng tính, dashboard) mở xem ngay trong Hub, chia theo thư mục. Bật chia sẻ để gửi link cho người ngoài xem mà không cần đăng nhập.

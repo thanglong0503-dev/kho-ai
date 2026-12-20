@@ -26,7 +26,7 @@ async function NoiDung() {
 export default function TrangMa() {
   return (
     <>
-      <section className="py-10">
+      <section className="pt-8 pb-6">
         <p className="text-[13px] text-chu-phu">
           <Link href="/so-agent" className="hover:text-nhan">
             Sổ agent

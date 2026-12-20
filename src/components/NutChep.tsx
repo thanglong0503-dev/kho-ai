@@ -29,7 +29,7 @@ export function KhoiChep({ noiDung, nhan = "Chép prompt", tieuDe = "Prompt cài
   return (
     <div className="overflow-hidden rounded-lg border border-vien">
       <div className="flex items-center justify-between gap-3 border-b border-vien bg-nen-phu px-4 py-2">
-        <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{tieuDe}</span>
+        <span className="text-[12px] font-semibold text-chu-phu">{tieuDe}</span>
         <button
           onClick={() => {
             navigator.clipboard.writeText(noiDung).then(() => {

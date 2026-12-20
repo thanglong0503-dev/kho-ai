@@ -25,10 +25,10 @@ export function TheSkill({
     <Link
       href={href}
       prefetch={false}
-      className={`group flex min-w-0 flex-col rounded-xl border bg-nen p-6 transition hover:-translate-y-0.5 hover:border-nhan ${noiBat ? "border-nhan" : "border-vien"}`}
+      className={`group flex min-w-0 flex-col rounded-xl border bg-nen p-6 transition hover:border-nhan ${noiBat ? "border-nhan" : "border-vien"}`}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{nhom}</p>
+        <p className="text-[12px] font-semibold text-chu-phu">{nhom}</p>
         <span className="shrink-0 rounded-md bg-nhan-nhat px-2.5 py-0.5 text-[12px] font-semibold text-nhan">{nhan}</span>
       </div>
       <h3 className="mt-2 text-[19px] leading-snug font-bold">{tieuDe}</h3>
