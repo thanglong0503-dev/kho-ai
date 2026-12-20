@@ -26,7 +26,7 @@ async function NoiDung({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <section className="py-8">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">
+        <p className="text-[13px] font-semibold text-cam-dam">
           {qt ? (
             <Link href={`/quy-trinh/${qt.id}${tep.lanChay ? `?lan=${encodeURIComponent(tep.lanChay)}` : ""}`} className="hover:underline">
               {qt.ten}

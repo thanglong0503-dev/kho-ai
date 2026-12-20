@@ -34,8 +34,8 @@ async function NoiDung() {
 export default function TaiLieu() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Tài liệu nội bộ</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Tài liệu nội bộ</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Tài liệu của team</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">Quy trình, biểu mẫu, hướng dẫn và tài liệu đào tạo dùng chung. Tệp lưu trên máy chủ của team, không nằm trên GitHub, chỉ mở được sau khi đăng nhập.</p>
         <ChiNguoiSua>

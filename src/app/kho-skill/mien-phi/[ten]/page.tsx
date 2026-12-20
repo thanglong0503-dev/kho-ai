@@ -59,7 +59,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-6">
           <header>
-            <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">{s.nhom}</p>
+            <p className="text-[12px] font-semibold text-cam-dam">{s.nhom}</p>
             <h1 className="mt-2 text-3xl leading-[1.2] font-bold sm:text-4xl">{s.tieuDe}</h1>
             <p className="mt-3 text-[17px] text-chu-phu">{s.moTa}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
@@ -75,7 +75,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
               Dán vào khung chat của Claude Code. Skill do bên thứ ba viết, nên xem qua mã nguồn trước khi cho AI chạy trên dữ liệu quan trọng.
             </p>
             {coApp && s.zip && (
-              <div className="flex flex-wrap items-center gap-3 rounded-lg bg-nen-phu p-4">
+              <div className="flex flex-wrap items-center gap-3 rounded-lg bg-the p-4">
                 <div className="min-w-0 flex-1 basis-60 text-[14px]">
                   <p className="font-semibold">Dùng ứng dụng Claude (claude.ai, Claude Desktop)?</p>
                   <p className="text-chu-phu">Tải zip rồi vào Customize → Skills → tải skill lên. Zip đã kèm giấy phép và ghi nguồn.</p>
@@ -94,7 +94,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
                 ["Cài và đăng nhập", "Cài theo hướng dẫn của Anthropic. Không cần biết lập trình."],
                 ["Dán prompt hoặc tải zip", "Rồi giao việc bằng tiếng Việt như bình thường."],
               ].map(([a, b], i) => (
-                <li key={a} className="rounded-xl bg-nen-phu p-4">
+                <li key={a} className="rounded-xl bg-the p-4">
                   <span className="grid h-7 w-7 place-items-center rounded-md bg-cam text-[13px] font-bold text-black">{i + 1}</span>
                   <p className="mt-2 font-semibold">{a}</p>
                   <p className="text-[14px] text-chu-phu">{b}</p>
@@ -114,7 +114,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
           <Muc ten="Hợp với">
             <ul className="flex flex-wrap gap-2">
               {s.hopVoi.map((h) => (
-                <li key={h} className="rounded-md bg-nen-phu px-3 py-1 text-[14px]">
+                <li key={h} className="rounded-md bg-the px-3 py-1 text-[14px]">
                   {h}
                 </li>
               ))}
@@ -138,12 +138,12 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
 
           <Muc ten="Ví dụ">
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-xl bg-nen-phu p-4">
-                <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Bạn gõ cho AI</p>
+              <div className="rounded-xl bg-the p-4">
+                <p className="text-[12px] font-semibold text-chu-phu">Bạn gõ cho AI</p>
                 <p className="mt-2">{s.viDu.go}</p>
               </div>
               <div className="rounded-xl bg-nhan-nhat p-4">
-                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bạn nhận về</p>
+                <p className="text-[12px] font-semibold text-cam-dam">Bạn nhận về</p>
                 <p className="mt-2 font-semibold">{s.viDu.nhan}</p>
                 <ul className="mt-2 space-y-1 text-[14px]">
                   {s.viDu.ketQua.map((k) => (
@@ -153,7 +153,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
               </div>
             </div>
             <p className="mt-3 text-[14px]">
-              <span className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Có thể thử thêm · </span>
+              <span className="text-[12px] font-semibold text-chu-phu">Có thể thử thêm · </span>
               {s.viDu.thuThem}
             </p>
             <p className="mt-2 text-[12px] text-chu-phu">Ví dụ minh họa, kết quả thật tùy dữ liệu bạn đưa vào.</p>
@@ -226,7 +226,7 @@ export default async function TrangSkillMienPhi({ params }: PageProps<"/kho-skil
 
       {khac.length > 0 && (
         <section className="mt-14">
-          <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Mục miễn phí khác</p>
+          <p className="text-[12px] font-semibold text-cam-dam">Mục miễn phí khác</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {khac.map((x) => (
               <TheSkill

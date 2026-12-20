@@ -24,7 +24,7 @@ function Buoc({ so, tieuDe, children }: { so: number | string; tieuDe: string; c
 
 const Phan = ({ chu, tieuDe, moTa }: { chu: string; tieuDe: string; moTa?: string }) => (
   <div className="mt-10 mb-5">
-    <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">{chu}</p>
+    <p className="text-[12px] font-semibold text-cam-dam">{chu}</p>
     <h2 className="mt-1 text-2xl font-bold">{tieuDe}</h2>
     {moTa && <p className="mt-2 text-[14px] text-chu-phu">{moTa}</p>}
   </div>
@@ -72,8 +72,8 @@ async function QuyTrinhDangCo() {
 export default function VanHanhAgent() {
   return (
     <div className="max-w-3xl">
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">
           <Link href="/huong-dan" className="hover:underline">
             Hướng dẫn
           </Link>{" "}

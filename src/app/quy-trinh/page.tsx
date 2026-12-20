@@ -33,7 +33,7 @@ async function DanhSach() {
         const agentDung = [...new Set(q.buoc.map((b) => b.agent).filter(Boolean))];
         return (
           <Link key={q.id} href={`/quy-trinh/${q.id}`} className="group rounded-xl border border-vien p-5 hover:border-nhan">
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold tracking-wider text-cam-dam uppercase">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-cam-dam">
               {q.buoc.length} bước · {agentDung.length} agent
               <span className={`rounded px-1.5 py-0.5 text-[11px] tracking-normal normal-case ${q.chayNen ? "bg-[#e8f5ee] text-[#1b9e57]" : "bg-nen-noi text-chu-phu"}`}>
                 {q.chayNen ? "Bộ chạy nền tự làm" : "Làm trong chat"}
@@ -185,8 +185,8 @@ function DanhSachGon<T>({ ds, hien, the }: { ds: T[]; hien: number; the: (x: T) 
 export default function TrangQuyTrinh() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">MAPS Harness</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">MAPS Harness</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Quy trình</h1>
         <p className="mt-3 max-w-3xl text-chu-phu">
           Mỗi dự án một quy trình: các bước nối nhau, mỗi bước giao cho một agent trong Sổ agent. Agent đọc quy trình ở đây rồi làm đúng thứ tự, báo cáo từng bước; bạn xem các agent trao đổi với nhau trong từng lần chạy và kéo thả để đổi thứ tự bất cứ lúc nào.

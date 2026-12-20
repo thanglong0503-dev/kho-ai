@@ -294,7 +294,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
           {chon ? (
             duocSua ? (
               <div className="space-y-3">
-                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bước {thuTu.get(chon.id)}</p>
+                <p className="text-[12px] font-semibold text-cam-dam">Bước {thuTu.get(chon.id)}</p>
                 <label className="block">
                   <span className={nhan}>Tên bước</span>
                   <input value={chon.data.b.ten} onChange={(e) => suaBuoc(chon.id, { ten: e.target.value })} className={o} />
@@ -338,7 +338,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
               </div>
             ) : (
               <div>
-                <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Bước {thuTu.get(chon.id)}</p>
+                <p className="text-[12px] font-semibold text-cam-dam">Bước {thuTu.get(chon.id)}</p>
                 <p className="mt-1 font-semibold">{chon.data.b.ten}</p>
                 <p className="mt-1 text-[14px] text-chu-phu">{chon.data.b.agent ? tenAgent.get(chon.data.b.agent) : "Chưa giao agent"}</p>
                 {chon.data.b.huongDan && <p className="mt-3 text-[14px] whitespace-pre-wrap">{chon.data.b.huongDan}</p>}

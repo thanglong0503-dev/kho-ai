@@ -93,7 +93,7 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
           </button>
           {nhom.map((n) => (
             <div key={n} className="mt-4">
-              <p className="px-3 text-[11px] font-semibold tracking-wider text-chu-phu uppercase">{n}</p>
+              <p className="px-3 text-[11px] font-semibold text-chu-phu">{n}</p>
               {CHU_DE.filter((c) => c.nhom === n).map((c) => (
                 <button
                   key={c.ma}

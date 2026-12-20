@@ -47,7 +47,7 @@ export function TinNhanhAI({ ngay }: { ngay: NgayTin[] }) {
       {loc.length === 0 && <p className="mt-8 text-chu-phu">Chưa đọc được tin nào lúc này, quay lại sau ít phút.</p>}
       {loc.slice(0, soNgay).map((d) => (
         <div key={d.nhan} className="mt-6">
-          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">
+          <p className="text-[12px] font-semibold text-chu-phu">
             {d.nhan} · <span className="so">{d.tin.length}</span> tin
           </p>
           <ul className="mt-3 divide-y divide-vien rounded-lg border border-vien">
@@ -104,7 +104,7 @@ export function LuoiToolAI({ ds, nhom }: { ds: ToolGon[]; nhom: string[] }) {
             href={t.link}
             target="_blank"
             rel="noopener"
-            className="flex min-w-0 flex-col rounded-xl border border-vien p-5 transition hover:-translate-y-0.5 hover:border-nhan"
+            className="flex min-w-0 flex-col rounded-xl border border-vien p-5 transition hover:border-nhan"
           >
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}

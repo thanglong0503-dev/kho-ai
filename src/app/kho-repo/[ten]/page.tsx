@@ -44,8 +44,8 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
         <span className="truncate text-chu">{tenRepo}</span>
       </nav>
 
-      <section className="mt-4 rounded-xl bg-nen-phu p-6 sm:p-8">
-        <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Chủ đề · {tenChuDe(r.chuDe)}</p>
+      <section className="mt-4 rounded-xl bg-the p-6 sm:p-8">
+        <p className="text-[12px] font-semibold text-cam-dam">Chủ đề · {tenChuDe(r.chuDe)}</p>
         <p className="mt-3 text-chu-phu">{chu} /</p>
         <h1 className="text-3xl leading-[1.2] font-bold break-all sm:text-4xl">{tenRepo}</h1>
         <p className="mt-3 max-w-3xl text-[17px]">{r.moTa}</p>
@@ -85,13 +85,13 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
 
           {r.moTaGoc && (
             <section className="rounded-lg border border-vien p-5">
-              <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Mô tả gốc trên GitHub</p>
+              <p className="text-[12px] font-semibold text-chu-phu">Mô tả gốc trên GitHub</p>
               <p className="mt-2">{r.moTaGoc}</p>
             </section>
           )}
 
           <section className="rounded-lg border border-vien p-5">
-            <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Tải về máy</p>
+            <p className="text-[12px] font-semibold text-chu-phu">Tải về máy</p>
             <p className="mt-2 text-[14px] text-chu-phu">Chép lệnh dưới đây vào cửa sổ dòng lệnh (cần cài Git) để tải mã nguồn về máy:</p>
             <div className="mt-3">
               <DongLenh lenh={`git clone https://github.com/${r.ten}.git`} />
@@ -104,7 +104,7 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
 
         <aside className="space-y-6">
           <section className="rounded-lg border border-vien p-5">
-            <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Thông tin repo</p>
+            <p className="text-[12px] font-semibold text-chu-phu">Thông tin repo</p>
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-[14px]">
               {thongTin.map(([k, v]) => (
                 <div key={k} className="min-w-0">
@@ -119,7 +119,7 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
           </section>
           {r.chuDeGH.length > 0 && (
             <section className="rounded-lg border border-vien p-5">
-              <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Từ khóa trên GitHub</p>
+              <p className="text-[12px] font-semibold text-chu-phu">Từ khóa trên GitHub</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {r.chuDeGH.map((t) => (
                   <span key={t} className="rounded-md bg-nen-noi px-2.5 py-0.5 text-[12px]">
@@ -136,7 +136,7 @@ export default async function TrangRepo({ params }: PageProps<"/kho-repo/[ten]">
         <section className="mt-12">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Cùng chủ đề</p>
+              <p className="text-[12px] font-semibold text-cam-dam">Cùng chủ đề</p>
               <h2 className="mt-1 text-xl font-bold">{tenChuDe(r.chuDe)}</h2>
             </div>
             <Link href={`/kho-repo?chu-de=${r.chuDe}`} className="text-[14px] font-semibold text-nhan">

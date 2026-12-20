@@ -25,7 +25,7 @@ export function TheRepo({ r }: { r: Repo }) {
     <Link
       href={`/kho-repo/${r.duong}`}
       prefetch={false}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-vien bg-nen transition hover:-translate-y-0.5 hover:border-nhan"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-vien bg-nen transition hover:border-nhan"
     >
       <AnhRepo ten={r.ten} className="border-b border-vien" />
       <div className="flex flex-1 flex-col p-4">

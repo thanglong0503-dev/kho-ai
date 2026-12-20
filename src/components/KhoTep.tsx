@@ -105,7 +105,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
       <aside className="hidden lg:block">
         <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-2 text-[14px]">
           {nutCot(TAT_CA, "Tất cả", ds.length)}
-          <p className="mt-4 px-3 text-[11px] font-semibold tracking-wider text-chu-phu uppercase">Thư mục</p>
+          <p className="mt-4 px-3 text-[11px] font-semibold text-chu-phu">Thư mục</p>
           {thuMuc.map((x) => nutCot(x, x, dem.get(x) ?? 0))}
           {!thuMuc.length && <p className="px-3 py-1.5 text-[13px] text-chu-phu">Chưa có thư mục.</p>}
           {soChuaPhanLoai > 0 && nutCot(CHUA_PHAN_LOAI, CHUA_PHAN_LOAI, soChuaPhanLoai)}
@@ -195,7 +195,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
                   const moiNhat = ds.filter((t) => t.thuMuc === x).sort((a, b) => b.ngay - a.ngay)[0];
                   return (
                     <li key={x}>
-                      <button type="button" onClick={() => chonThuMuc(x)} className="flex w-full items-center gap-3 rounded-xl bg-nen-phu p-4 text-left hover:bg-nhan-nhat">
+                      <button type="button" onClick={() => chonThuMuc(x)} className="flex w-full items-center gap-3 rounded-xl bg-the p-4 text-left hover:bg-nhan-nhat">
                         <IconThuMuc />
                         <span className="min-w-0 flex-1">
                           <span className="block font-semibold break-words">{x}</span>
@@ -285,7 +285,7 @@ function TheTep({ t, muc, thuMuc, sua, quanLy, hienThuMuc }: { t: TepRieng; muc:
   const baoCao = muc === "bao-cao";
   const soan = laTepSoan(t.loai);
   return (
-    <li className="flex min-w-0 flex-col rounded-xl bg-nen-phu p-5">
+    <li className="flex min-w-0 flex-col rounded-xl bg-the p-5">
       <div className="flex items-start gap-3">
         <span className={`grid h-10 w-12 shrink-0 place-items-center rounded-xl text-[11px] font-bold uppercase ${baoCao ? "bg-nhan text-white" : "bg-nhan-nhat text-nhan"}`}>
           {baoCao ? "BI" : (nhanSoan(t.loai) ?? (t.loai || "tệp"))}

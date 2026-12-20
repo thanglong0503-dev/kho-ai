@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col overflow-x-clip font-sans text-[15px]">
         <DauTrang />
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16">{children}</main>
-        <footer className="border-t border-vien py-6 text-center text-[12px] tracking-wide text-xam-chu">
+        <footer className="px-4 py-6 text-center max-md:pb-28 text-[12px] tracking-wide text-xam-chu">
           Digital Business Hub · Dùng nội bộ, không chia sẻ ra ngoài · Skill, repo và tin bên ngoài thuộc về tác giả gốc
         </footer>
       </body>

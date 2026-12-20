@@ -46,7 +46,7 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
 
   return (
     <div className="space-y-8">
-      <section className="rounded-xl bg-nen-phu p-5">
+      <section className="rounded-xl bg-the p-5">
         <h2 className="text-lg font-bold">Tạo mã mới</h2>
         <p className="mt-1 text-[14px] text-chu-phu">Mỗi người hoặc mỗi máy chạy agent một mã riêng, để biết báo cáo đến từ đâu và thu hồi riêng khi cần.</p>
         <form

@@ -27,7 +27,7 @@ async function NoiDung() {
             ten: "Bảng KPI",
             so: kpi ? 1 : 0,
             noiDung: kpi ? (
-              <div className="flex max-w-xl items-center gap-3 rounded-xl bg-nen-phu p-5">
+              <div className="flex max-w-xl items-center gap-3 rounded-xl bg-the p-5">
                 <span className="grid h-10 w-12 shrink-0 place-items-center rounded-xl bg-nhan-nhat text-[11px] font-bold text-nhan uppercase">{kpi.loai}</span>
                 <div className="min-w-0 flex-1">
                   <a href={`/tep/${kpi.id}`} target="_blank" rel="noopener" className="block truncate font-semibold hover:text-nhan">
@@ -56,8 +56,8 @@ async function NoiDung() {
 export default function QuanLy() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">Quản lý dữ liệu</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">Quản lý dữ liệu</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Kho dữ liệu của team</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
           Tải bảng KPI, báo cáo HTML, tài liệu và tệp số liệu lên đây, xếp vào thư mục để dễ tra cứu. Tệp lưu trên máy chủ Vibe Host của team, không nằm trên GitHub, và chỉ người đăng nhập mới mở được.

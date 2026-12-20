@@ -1,6 +1,7 @@
 // Tin nhanh về AI: đọc RSS của báo trong nước và trang công nghệ quốc tế, lưu đệm phía máy chủ, làm mới mỗi giờ.
 // Chỉ lấy tiêu đề, vài dòng tóm tắt và đường dẫn về bài gốc.
 import { cacheLife } from "next/cache";
+import { boThe, giaiMa, layThe } from "@/lib/doc-html";
 
 export type TinAI = { tieuDe: string; link: string; nguon: string; ngay: string; tomTat: string; tiengViet: boolean };
 
@@ -22,20 +23,6 @@ const NGUON: NguonTin[] = [
 const TU_KHOA_AI =
   /(\bAI\b|trí tuệ nhân tạo|ChatGPT|OpenAI|Gemini|Claude|Anthropic|Copilot|Grok|DeepSeek|Nvidia|chatbot|\bLLM\b|mô hình ngôn ngữ|học máy|robot|deepfake|Sora|Midjourney|Perplexity|Qwen|Llama)/i;
 
-const THUC_THE: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
-// Một số báo mã hóa chữ có dấu thành &agrave; &acirc;... : ghép chữ cái với dấu tương ứng
-const DAU: Record<string, string> = { grave: "̀", acute: "́", circ: "̂", tilde: "̃", uml: "̈" };
-for (const c of "aeiouyAEIOUY") for (const [ten, dau] of Object.entries(DAU)) THUC_THE[c + ten] = (c + dau).normalize("NFC");
-function giaiMa(s: string) {
-  return s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-z]+);/gi, (m, n) => THUC_THE[n] ?? THUC_THE[n.toLowerCase()] ?? m);
-}
-const boThe = (s: string) => giaiMa(giaiMa(s).replace(/<[^>]+>/g, " ")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-const lay = (khoi: string, the: string) => khoi.match(new RegExp(`<${the}(?:\\s[^>]*)?>([\\s\\S]*?)</${the}>`, "i"))?.[1] ?? "";
-
 function catNgan(s: string, toiDa = 220) {
   if (s.length <= toiDa) return s;
   const c = s.slice(0, toiDa);
@@ -52,11 +39,11 @@ async function docNguon(n: NguonTin): Promise<TinAI[]> {
     const xml = await r.text();
     const khoi = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) ?? [];
     return khoi.slice(0, 40).flatMap((k) => {
-      const tieuDe = boThe(lay(k, "title"));
-      const link = giaiMa(lay(k, "link")).trim() || (k.match(/<link[^>]*href="([^"]+)"/i)?.[1] ?? "");
-      const ngayTho = lay(k, "pubDate") || lay(k, "published") || lay(k, "updated") || lay(k, "dc:date");
+      const tieuDe = boThe(layThe(k, "title"));
+      const link = giaiMa(layThe(k, "link")).trim() || (k.match(/<link[^>]*href="([^"]+)"/i)?.[1] ?? "");
+      const ngayTho = layThe(k, "pubDate") || layThe(k, "published") || layThe(k, "updated") || layThe(k, "dc:date");
       const ngay = new Date(giaiMa(ngayTho).trim());
-      const tomTat = catNgan(boThe(lay(k, "description") || lay(k, "summary") || lay(k, "content")));
+      const tomTat = catNgan(boThe(layThe(k, "description") || layThe(k, "summary") || layThe(k, "content")));
       if (!tieuDe || !link.startsWith("http") || isNaN(+ngay)) return [];
       if (n.locAI && !TU_KHOA_AI.test(`${tieuDe} ${tomTat}`)) return [];
       return [{ tieuDe, link, nguon: n.ten, ngay: ngay.toISOString(), tomTat, tiengViet: n.tiengViet }];

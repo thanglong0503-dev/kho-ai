@@ -61,7 +61,7 @@ async function XemBaoCao({ params }: { params: Promise<{ id: string }> }) {
         <div className="flex gap-1.5 overflow-x-auto pb-3 text-[13px] whitespace-nowrap [scrollbar-width:none]">
           <span className="py-1.5 text-chu-phu">Cùng thư mục:</span>
           {cung.map((x) => (
-            <Link key={x.id} href={`/bao-cao/${x.id}`} className="rounded-md bg-nen-phu px-3 py-1.5 font-semibold text-chu-phu hover:bg-nhan-nhat hover:text-nhan">
+            <Link key={x.id} href={`/bao-cao/${x.id}`} className="rounded-md bg-the px-3 py-1.5 font-semibold text-chu-phu hover:bg-nhan-nhat hover:text-nhan">
               {tenGon(x.ten)}
             </Link>
           ))}

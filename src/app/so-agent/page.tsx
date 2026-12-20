@@ -13,8 +13,8 @@ export const metadata: Metadata = { title: "Sổ agent" };
 
 function O({ nhan, so, phu }: { nhan: string; so: React.ReactNode; phu: React.ReactNode }) {
   return (
-    <div className="rounded-xl bg-nen-phu p-5">
-      <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{nhan}</p>
+    <div className="rounded-xl bg-the p-5">
+      <p className="text-[12px] font-semibold text-chu-phu">{nhan}</p>
       <p className="so mt-1 text-3xl font-bold">{so}</p>
       <div className="mt-1 text-[13px] text-chu-phu">{phu}</div>
     </div>
@@ -101,8 +101,8 @@ async function NoiDung() {
 export default function SoAgent() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-[13px] font-semibold tracking-wider text-cam-dam uppercase">MAPS Harness</p>
+      <section className="pt-8 pb-6">
+        <p className="text-[13px] font-semibold text-cam-dam">MAPS Harness</p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Sổ agent</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
           Danh bạ các agent của dây chuyền: mỗi agent làm việc gì, nhận gì và giao gì, ai phụ trách, ai dự phòng, có điểm duyệt của người không, và runbook khi gặp lỗi. Dữ liệu lưu trên máy chủ của team, không nằm trên GitHub.

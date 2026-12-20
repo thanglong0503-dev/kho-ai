@@ -22,7 +22,7 @@ export default async function TrangSkill({ params }: PageProps<"/kho-skill/[ten]
   const html = await marked.parse(s.noiDung);
   return (
     <>
-      <section className="py-10">
+      <section className="pt-8 pb-6">
         <Link href="/kho-skill" className="text-[14px] text-chu-phu hover:text-chu">
           ← Kho skill
         </Link>
@@ -38,11 +38,11 @@ export default async function TrangSkill({ params }: PageProps<"/kho-skill/[ten]
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_280px]">
         <article className="bai-viet min-w-0 rounded-xl border border-vien p-6 sm:p-8">
-          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Nội dung SKILL.md</p>
+          <p className="text-[12px] font-semibold text-chu-phu">Nội dung SKILL.md</p>
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>
         <aside>
-          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Các tệp trong skill</p>
+          <p className="text-[12px] font-semibold text-chu-phu">Các tệp trong skill</p>
           <ul className="mt-3 space-y-1 text-[13px]">
             {s.tep.map((t) => (
               <li key={t.duong} className="flex justify-between gap-3">

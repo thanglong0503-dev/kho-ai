@@ -250,7 +250,7 @@ function ThanhCongCu({ editor, chonAnh, dangTai }: { editor: Editor; chonAnh: ()
   const loaiMuc = s.viec ? "taskItem" : "listItem";
 
   return (
-    <div className="sticky top-[60px] z-10 rounded-t-xl border-b border-vien bg-[#f9fbfd] px-2 py-1">
+    <div className="sticky top-14 z-10 rounded-t-xl border-b border-vien bg-[#f9fbfd] px-2 py-1">
       <div className="flex flex-wrap items-center gap-0.5">
         <button type="button" title="Hoàn tác (Ctrl+Z)" className={nut(false)} disabled={!s.hoanTac} onClick={() => c().undo().run()}>
           <Bieu d={HINH.hoanTac} />

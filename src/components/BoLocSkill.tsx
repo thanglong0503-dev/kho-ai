@@ -1,5 +1,6 @@
 "use client";
 
+import { ThanhChon } from "@/components/ThanhChon";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DongLenh } from "@/components/NutChep";
@@ -84,18 +85,7 @@ export function BoLocKhoSkill({ ds, ghiChuTeam }: { ds: MucSkill[]; ghiChuTeam?:
   return (
     <div>
       {/* Chọn nguồn: tách rõ của Team với skill trên mạng */}
-      <div className="flex gap-1 overflow-x-auto border-b border-vien [scrollbar-width:none]">
-        {NGUON.map((n) => (
-          <button
-            key={n.ma}
-            type="button"
-            onClick={() => chonNguon(n.ma)}
-            className={`-mb-px border-b-[3px] px-4 py-3 text-[15px] font-semibold whitespace-nowrap ${nguon === n.ma ? "border-cam text-nhan" : "border-transparent text-chu-phu hover:text-nhan"}`}
-          >
-            {n.ten} <span className="font-normal text-xam-chu so">{demNguon.get(n.ma) ?? 0}</span>
-          </button>
-        ))}
-      </div>
+      <ThanhChon nhan="Nguồn skill" ds={NGUON.map((n) => ({ ma: n.ma, ten: n.ten, so: demNguon.get(n.ma) ?? 0 }))} chon={nguon} doi={chonNguon} />
       <p className="mt-3 max-w-3xl text-[14px] text-chu-phu">{thongTin.moTa}</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[250px_1fr]">
@@ -108,7 +98,7 @@ export function BoLocKhoSkill({ ds, ghiChuTeam }: { ds: MucSkill[]; ghiChuTeam?:
             >
               Tất cả chủ đề <span className="so">{trongNguon.length}</span>
             </button>
-            <p className="mt-4 px-3 text-[11px] font-semibold tracking-wider text-cam-dam uppercase">Chủ đề</p>
+            <p className="mt-4 px-3 text-[11px] font-semibold text-cam-dam">Chủ đề</p>
             {cacChuDe.map(([c, so]) => (
               <button
                 key={c}
@@ -190,7 +180,7 @@ function TheCaNhan({ s }: { s: MucSkill }) {
     <article className="flex min-w-0 flex-col rounded-xl border border-vien p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{s.chuDe}</p>
+          <p className="text-[12px] font-semibold text-chu-phu">{s.chuDe}</p>
           <p className="mt-1 font-semibold">{s.tieuDe}</p>
         </div>
         <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap ${MAU_TRANG_THAI[c.trangThai] ?? "bg-nen-noi text-chu-phu"}`}>{c.trangThai}</span>
@@ -248,7 +238,7 @@ function TheTronGoi({ s }: { s: MucSkill }) {
     <article className="flex min-w-0 flex-col rounded-xl border border-vien p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">{s.chuDe}</p>
+          <p className="text-[12px] font-semibold text-chu-phu">{s.chuDe}</p>
           <p className="mt-1 font-semibold">{s.tieuDe}</p>
         </div>
         {t.sao > 0 && <span className="text-[13px] font-semibold whitespace-nowrap text-sao so">★ {saoGon(t.sao)}</span>}

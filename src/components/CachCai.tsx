@@ -5,7 +5,7 @@ import { REPO_KHO, TEN_MARKETPLACE } from "@/lib/du-lieu";
 export function CachCai({ ten, dungLuong }: { ten: string; dungLuong: string }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className="min-w-0 rounded-xl bg-nen-phu p-6">
+      <div className="min-w-0 rounded-xl bg-the p-6">
         <p className="text-[13px] font-semibold text-chu-phu uppercase">Ứng dụng Claude · claude.ai</p>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[14px]">
           <li>Tải file zip bên dưới, giữ nguyên, không cần giải nén.</li>
@@ -21,7 +21,7 @@ export function CachCai({ ten, dungLuong }: { ten: string; dungLuong: string }) 
           Tải {ten}.zip · {dungLuong}
         </a>
       </div>
-      <div className="min-w-0 rounded-xl bg-nen-phu p-6">
+      <div className="min-w-0 rounded-xl bg-the p-6">
         <p className="text-[13px] font-semibold text-chu-phu uppercase">Claude Code</p>
         <p className="mt-3 text-[14px]">Thêm kho một lần (gõ trong khung chat của Claude Code):</p>
         <div className="mt-2">

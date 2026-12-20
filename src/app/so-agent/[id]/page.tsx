@@ -162,7 +162,7 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
         <aside>
           <KhungChatLuong nay={clNay} truoc={clTruoc} />
           <div className="rounded-xl border border-vien p-5">
-            <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Nhật ký chạy</p>
+            <p className="text-[12px] font-semibold text-cam-dam">Nhật ký chạy</p>
             {!a.phutLamTay && <p className="mt-1 text-[12px] text-chu-phu">Khai &ldquo;Làm tay mất bao nhiêu phút&rdquo; trong Sửa thông tin để tính giờ tiết kiệm.</p>}
             {nk.length ? (
               <>
@@ -172,7 +172,7 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
                     ["Lỗi", tuan.loi.toLocaleString("vi-VN")],
                     ["Giờ tiết kiệm 30 ngày", a.phutLamTay ? tietKiem.toLocaleString("vi-VN", { maximumFractionDigits: 1 }) : "–"],
                   ].map(([n, v]) => (
-                    <div key={n} className="rounded-md bg-nen-phu px-2 py-2.5">
+                    <div key={n} className="rounded-md bg-the px-2 py-2.5">
                       <p className="so text-xl font-bold">{v}</p>
                       <p className="text-[11px] text-chu-phu">{n}</p>
                     </div>
@@ -238,8 +238,8 @@ async function ChiTiet({ params }: { params: Promise<{ id: string }> }) {
             </p>
           </div>
           {cungNhom.length > 0 && (
-            <div className="mt-4 rounded-xl bg-nen-phu p-5">
-              <p className="text-[12px] font-semibold tracking-wider text-chu-phu uppercase">Cùng nhóm {a.nhom}</p>
+            <div className="mt-4 rounded-xl bg-the p-5">
+              <p className="text-[12px] font-semibold text-chu-phu">Cùng nhóm {a.nhom}</p>
               <ul className="mt-2 space-y-1.5 text-[14px]">
                 {cungNhom.map((x) => (
                   <li key={x.id}>
@@ -278,7 +278,7 @@ function KhungChatLuong({ nay, truoc }: { nay: ChatLuong | null; truoc: ChatLuon
   ];
   return (
     <div className="mb-4 rounded-xl border border-vien p-5">
-      <p className="text-[12px] font-semibold tracking-wider text-cam-dam uppercase">Chất lượng</p>
+      <p className="text-[12px] font-semibold text-cam-dam">Chất lượng</p>
       {nay || truoc ? (
         <table className="mt-3 w-full text-[13px]">
           <thead>
