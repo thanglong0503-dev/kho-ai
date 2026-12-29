@@ -28,11 +28,11 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
   const o = useRef<HTMLInputElement>(null);
   const dau = useRef<HTMLDivElement>(null);
 
-  // Ctrl K hoặc / để nhảy vào ô tìm
+  // Phím / để nhảy vào ô tìm của trang (Ctrl K là ô tìm chung của Hub)
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const dangGo = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "");
-      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !dangGo)) {
+      if (e.key === "/" && !dangGo) {
         e.preventDefault();
         o.current?.focus();
       }
@@ -124,7 +124,7 @@ export function BoLocRepo({ ds }: { ds: Repo[] }) {
               placeholder="Tìm repo, ví dụ: agent, pdf, video…"
               className="h-10 w-full rounded-md border border-vien bg-nen px-4 pr-16 outline-none focus:border-nhan"
             />
-            <kbd className="absolute top-2.5 right-3 rounded border border-vien px-1.5 text-[11px] text-chu-phu">Ctrl K</kbd>
+            <kbd className="absolute top-2.5 right-3 rounded border border-vien px-1.5 text-[11px] text-chu-phu">/</kbd>
           </div>
           <select value={chuDe} onChange={(e) => chon(e.target.value)} className="h-10 max-w-full rounded-md border border-vien bg-nen px-3 lg:hidden">
             <option value="">Tất cả chủ đề</option>

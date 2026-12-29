@@ -20,6 +20,13 @@ export type MucLuc = { capNhat: number; kpi: TepRieng | null; "bao-cao": TepRien
 const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu");
 const TEP_MUC_LUC = path.join(THU_MUC, "muc-luc.json");
 const duongTep = (id: string) => path.join(THU_MUC, "tep", id);
+// Chữ đọc sẵn từ tệp để tìm kiếm (src/lib/tim-kiem.ts)
+export const THU_MUC_CHI_MUC = path.join(THU_MUC, "chi-muc");
+export const duongChiMuc = (id: string) => path.join(THU_MUC_CHI_MUC, `${id}.json`);
+const xoaKhoiDia = async (id: string) => {
+  await rm(duongTep(id), { force: true });
+  await rm(duongChiMuc(id), { force: true });
+};
 const rong = (): MucLuc => ({ capNhat: 0, kpi: null, "bao-cao": [], "tai-lieu": [], data: [], anh: [], cayThuMuc: { "bao-cao": [], "tai-lieu": [], data: [] } });
 
 export async function docMucLuc(): Promise<MucLuc> {
@@ -124,7 +131,7 @@ export function luuTep(muc: Muc | "kpi", ten: string, nguon: Buffer | { tam: str
       ml[muc].unshift(tep);
     }
     await ghiMucLuc(ml);
-    if (cu) await rm(duongTep(cu.id), { force: true });
+    if (cu) await xoaKhoiDia(cu.id);
     return tep;
   });
 }
@@ -153,7 +160,7 @@ export function xoaTep(id: string) {
     const anhKem = ml.anh.filter((t) => t.cua === id);
     ml.anh = ml.anh.filter((t) => t.cua !== id);
     await ghiMucLuc(ml);
-    for (const t of [{ id }, ...anhKem]) await rm(duongTep(t.id), { force: true });
+    for (const t of [{ id }, ...anhKem]) await xoaKhoiDia(t.id);
     return true;
   });
 }

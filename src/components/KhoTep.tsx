@@ -7,6 +7,8 @@ import type { Muc, TepRieng } from "@/lib/kho-rieng";
 import { CHUA_PHAN_LOAI, kichThuoc, khongDau, kieuXem, laTepSoan, MO_TRONG_TRINH_DUYET, nhanSoan, ngayVN, tenGon } from "@/lib/hien-tep";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { taiLen } from "@/lib/tai-len";
+import { CAC_LOAI, CO, hopLoc, KHONG_LOC, loaiCua, LUC, NGUON, SAP, type KieuSap, type Loc } from "@/lib/loc-tep";
+import { ThanhChon } from "@/components/ThanhChon";
 import { NutChiaSe } from "@/components/NutChiaSe";
 import { NutXoa } from "@/app/quan-ly/NutXoa";
 
@@ -34,7 +36,10 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
     return c === CHUA_PHAN_LOAI || thuMuc.includes(c) ? c : TAT_CA;
   });
   const [tim, setTim] = useState("");
-  const [sapXep, setSapXep] = useState<"moi" | "ten">("moi");
+  const [sapXep, setSapXep] = useState<KieuSap>("moi");
+  // Bộ lọc giữ nguyên khi chuyển thư mục
+  const [boLoc, setBoLoc] = useState<Loc>(KHONG_LOC);
+  const dangLoc = !!(boLoc.loai || boLoc.co || boLoc.luc || boLoc.nguon);
 
   const thuMucCua = (t: TepRieng) => t.thuMuc || CHUA_PHAN_LOAI;
   const dem = useMemo(() => {
@@ -42,6 +47,13 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
     for (const t of ds) d.set(thuMucCua(t), (d.get(thuMucCua(t)) ?? 0) + 1);
     return d;
   }, [ds]);
+  // Đang lọc thì số cạnh mỗi thư mục là số tệp khớp bộ lọc, để biết nên mở thư mục nào
+  const demLoc = useMemo(() => {
+    const d = new Map<string, number>();
+    for (const t of ds) if (hopLoc(t, boLoc)) d.set(thuMucCua(t), (d.get(thuMucCua(t)) ?? 0) + 1);
+    return d;
+  }, [ds, boLoc]);
+  const tongLoc = [...demLoc.values()].reduce((a, b) => a + b, 0);
   const soChuaPhanLoai = dem.get(CHUA_PHAN_LOAI) ?? 0;
 
   const chonThuMuc = (ten: string) => {
@@ -52,13 +64,24 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
   };
 
   const dangTim = !!tim.trim();
-  const loc = useMemo(() => {
+  // Trước khi lọc theo loại, để đếm số tệp cho từng loại trên thanh chọn
+  const truocLoai = useMemo(() => {
     const k = khongDau(tim.trim());
     return ds
       .filter((t) => chon === TAT_CA || thuMucCua(t) === chon)
       .filter((t) => !k || khongDau(`${t.ten} ${t.moTa ?? ""} ${t.thuMuc ?? ""} ${t.loai} ${t.loai === "hdoc" ? "van ban word" : t.loai === "hsheet" ? "bang tinh excel" : ""}`).includes(k))
-      .sort((a, b) => (sapXep === "moi" ? b.ngay - a.ngay : a.ten.localeCompare(b.ten, "vi")));
-  }, [ds, chon, tim, sapXep]);
+      .filter((t) => hopLoc(t, boLoc, true));
+  }, [ds, chon, tim, boLoc]);
+  const loc = useMemo(() => truocLoai.filter((t) => hopLoc(t, boLoc)).sort(SAP[sapXep].so), [truocLoai, boLoc, sapXep]);
+  // Chỉ hiện những loại đang có trong kho; loại đang chọn luôn hiện để còn bỏ chọn
+  const cacLoai = CAC_LOAI.filter((l) => l.ma === boLoc.loai || ds.some((t) => loaiCua(t) === l.ma)).map((l) => ({ ...l, so: truocLoai.filter((t) => loaiCua(t) === l.ma).length }));
+  // Trang đầu xếp theo thư mục; đang tìm, đang lọc hoặc đổi cách sắp xếp thì trải mọi tệp ra một danh sách
+  const xemThuMuc = !chon && !dangTim && !dangLoc && sapXep === "moi";
+  const boHet = () => {
+    setBoLoc(KHONG_LOC);
+    setTim("");
+    setSapXep("moi");
+  };
 
   const sua = duocSua || quanLy;
   const rongHet = !ds.length && !thuMuc.length;
@@ -105,11 +128,11 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
     <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
       <aside className="hidden lg:block">
         <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-2 text-[14px]">
-          {nutCot(TAT_CA, "Tất cả", ds.length)}
+          {nutCot(TAT_CA, "Tất cả", tongLoc)}
           <p className="mt-4 px-3 text-[11px] font-semibold text-chu-phu">Thư mục</p>
-          {thuMuc.map((x) => nutCot(x, x, dem.get(x) ?? 0))}
+          {thuMuc.map((x) => nutCot(x, x, demLoc.get(x) ?? 0))}
           {!thuMuc.length && <p className="px-3 py-1.5 text-[13px] text-chu-phu">Chưa có thư mục.</p>}
-          {soChuaPhanLoai > 0 && nutCot(CHUA_PHAN_LOAI, CHUA_PHAN_LOAI, soChuaPhanLoai)}
+          {soChuaPhanLoai > 0 && nutCot(CHUA_PHAN_LOAI, CHUA_PHAN_LOAI, demLoc.get(CHUA_PHAN_LOAI) ?? 0)}
           {sua && (
             <button type="button" onClick={taoMoi} className="mt-3 w-full rounded-md border border-dashed border-vien px-3 py-2 font-semibold text-chu-phu hover:border-nhan hover:text-nhan">
               + Thư mục mới
@@ -137,14 +160,17 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
             <option value={TAT_CA}>Tất cả thư mục</option>
             {thuMuc.map((x) => (
               <option key={x} value={x}>
-                {x} ({dem.get(x) ?? 0})
+                {x} ({demLoc.get(x) ?? 0})
               </option>
             ))}
             {soChuaPhanLoai > 0 && <option value={CHUA_PHAN_LOAI}>{CHUA_PHAN_LOAI}</option>}
           </select>
-          <select value={sapXep} onChange={(e) => setSapXep(e.target.value as "moi" | "ten")} className="h-10 rounded-md border border-vien bg-nen px-3" aria-label="Sắp xếp">
-            <option value="moi">Mới cập nhật</option>
-            <option value="ten">Tên A–Z</option>
+          <select value={sapXep} onChange={(e) => setSapXep(e.target.value as KieuSap)} className={`${KIEU_CHON} ${sapXep !== "moi" ? DANG_CHON : "border-vien bg-nen"}`} aria-label="Sắp xếp">
+            {Object.entries(SAP).map(([ma, x]) => (
+              <option key={ma} value={ma}>
+                {x.ten}
+              </option>
+            ))}
           </select>
           {sua && (
             <button type="button" onClick={taoMoi} className="h-10 rounded-md bg-nen-noi px-4 text-[14px] font-semibold hover:bg-nhan-nhat hover:text-nhan lg:hidden">
@@ -152,6 +178,29 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
             </button>
           )}
         </div>
+
+        {/* Bộ lọc: loại tệp, dung lượng, thời gian, nguồn. Áp dụng cho thư mục đang mở, hoặc cả kho khi ở "Tất cả" */}
+        {!rongHet && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            {cacLoai.length > 1 && <ThanhChon ds={[{ ma: "", ten: "Mọi loại", so: truocLoai.length }, ...cacLoai]} chon={boLoc.loai} doi={(loai) => setBoLoc({ ...boLoc, loai })} nhan="Lọc theo loại tệp" />}
+            <ChonLoc nhan="Lọc theo dung lượng" ds={CO} chon={boLoc.co} doi={(co) => setBoLoc({ ...boLoc, co })} />
+            <ChonLoc
+              nhan="Lọc theo thời gian cập nhật"
+              ds={LUC}
+              chon={boLoc.luc}
+              doi={(luc) => {
+                const ngay = LUC.find((x) => x.ma === luc)?.ngay ?? 0;
+                setBoLoc({ ...boLoc, luc, tuLuc: ngay ? Math.floor(Date.now() / 1000) - ngay * 86400 : 0 });
+              }}
+            />
+            <ChonLoc nhan="Lọc theo nguồn và chia sẻ" ds={muc === "tai-lieu" ? NGUON : NGUON.slice(0, 3)} chon={boLoc.nguon} doi={(nguon) => setBoLoc({ ...boLoc, nguon })} />
+            {(dangLoc || sapXep !== "moi") && (
+              <button type="button" onClick={boHet} className="h-9 rounded-md px-3 text-[14px] font-semibold text-nhan hover:bg-nhan-nhat">
+                Bỏ lọc
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Đường dẫn và thao tác với thư mục đang mở */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -165,7 +214,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
                 <span className="font-bold">{chon}</span>
               </>
             )}
-            <span className="ml-2 text-[13px] text-chu-phu">{dangTim || chon ? `${loc.length} tệp` : `${thuMuc.length} thư mục · ${ds.length} tệp`}</span>
+            <span className="ml-2 text-[13px] text-chu-phu">{xemThuMuc ? `${thuMuc.length} thư mục · ${ds.length} tệp` : `${loc.length} tệp${loc.length ? ` · ${kichThuoc(loc.reduce((s, t) => s + t.kichThuoc, 0))}` : ""}`}</span>
           </p>
           {sua && chon !== CHUA_PHAN_LOAI && (
             <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold">
@@ -187,7 +236,7 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
 
         {rongHet ? (
           <div className="mt-4 rounded-xl border border-dashed border-vien p-8 text-chu-phu">{trong ?? "Chưa có tệp."}</div>
-        ) : !chon && !dangTim ? (
+        ) : xemThuMuc ? (
           <>
             {/* Trang đầu: các thư mục như ổ đĩa, bấm để vào; tệp chưa phân loại để bên dưới */}
             {thuMuc.length > 0 && (
@@ -221,15 +270,29 @@ export function KhoTep({ ds, muc, thuMuc, quanLy = false, trong }: Props) {
           </>
         ) : loc.length ? (
           <div className="mt-4">
-            <LuoiTep ds={loc} muc={muc} thuMuc={thuMuc} sua={sua} quanLy={quanLy} hienThuMuc={dangTim && !chon} />
+            <LuoiTep ds={loc} muc={muc} thuMuc={thuMuc} sua={sua} quanLy={quanLy} hienThuMuc={!chon} />
           </div>
         ) : (
           <div className="mt-4 rounded-xl border border-dashed border-vien p-8 text-chu-phu">
-            {dangTim ? "Không có tệp nào khớp. Thử từ khác hoặc chọn “Tất cả”." : sua ? "Thư mục đang trống. Bấm “Tải tệp vào đây” để thêm." : "Thư mục đang trống."}
+            {dangTim || dangLoc ? "Không có tệp nào khớp. Thử bỏ bớt bộ lọc, đổi từ khoá hoặc chọn “Tất cả”." : sua ? "Thư mục đang trống. Bấm “Tải tệp vào đây” để thêm." : "Thư mục đang trống."}
           </div>
         )}
       </div>
     </div>
+  );
+}
+
+const KIEU_CHON = "h-10 max-w-full rounded-md border px-3";
+const DANG_CHON = "border-nhan bg-nhan-nhat font-semibold text-nhan";
+function ChonLoc({ nhan, ds, chon, doi }: { nhan: string; ds: readonly { ma: string; ten: string }[]; chon: string; doi: (ma: string) => void }) {
+  return (
+    <select value={chon} onChange={(e) => doi(e.target.value)} aria-label={nhan} title={nhan} className={`h-9 max-w-full rounded-md border px-2.5 text-[14px] ${chon ? DANG_CHON : "border-vien bg-nen"}`}>
+      {ds.map((x) => (
+        <option key={x.ma} value={x.ma}>
+          {x.ten}
+        </option>
+      ))}
+    </select>
   );
 }
 

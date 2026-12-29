@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { dangXuat } from "@/app/dang-nhap/actions";
 import { BieuTuong, OBieuTuong } from "@/components/BieuTuong";
 import { useDuocSua } from "@/components/ChiNguoiSua";
+import { TimChung } from "@/components/TimChung";
 import { NHOM_MENU, dangO, nhomCua, type NhomMenu } from "@/lib/menu";
 
 // Một dòng trong bảng xổ xuống (máy tính) hoặc tấm trượt lên (điện thoại)
@@ -118,17 +119,20 @@ export function DauTrang() {
             ))}
           </nav>
 
-          <div className="relative flex justify-end lg:w-56" onPointerEnter={vao("tai-khoan")} onPointerLeave={roi}>
-            <button type="button" aria-label="Tài khoản" aria-expanded={mo === "tai-khoan"} onClick={bam("tai-khoan")} className="grid h-9 w-9 place-items-center rounded-full bg-lop text-nhan hover:bg-lop-dam">
-              <BieuTuong ten="tai-khoan" co={19} />
-            </button>
-            {mo === "tai-khoan" && (
-              <div className="absolute top-full right-0 z-40 w-60 pt-3">
-                <div className="bang-noi hien-ra p-2">
-                  <TaiKhoan duocSua={duocSua} dong={dong} />
+          <div className="flex items-center justify-end gap-2 lg:w-56">
+            <TimChung />
+            <div className="relative" onPointerEnter={vao("tai-khoan")} onPointerLeave={roi}>
+              <button type="button" aria-label="Tài khoản" aria-expanded={mo === "tai-khoan"} onClick={bam("tai-khoan")} className="grid h-9 w-9 place-items-center rounded-full bg-lop text-nhan hover:bg-lop-dam">
+                <BieuTuong ten="tai-khoan" co={19} />
+              </button>
+              {mo === "tai-khoan" && (
+                <div className="absolute top-full right-0 z-40 w-60 pt-3">
+                  <div className="bang-noi hien-ra p-2">
+                    <TaiKhoan duocSua={duocSua} dong={dong} />
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+          </div>
           </div>
         </div>
       </header>
