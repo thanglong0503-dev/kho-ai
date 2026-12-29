@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import type { Muc, TepRieng } from "@/lib/kho-rieng";
-import { CHUA_PHAN_LOAI, kichThuoc, khongDau, laTepSoan, nhanSoan, ngayVN, tenGon } from "@/lib/hien-tep";
+import { CHUA_PHAN_LOAI, kichThuoc, khongDau, kieuXem, laTepSoan, MO_TRONG_TRINH_DUYET, nhanSoan, ngayVN, tenGon } from "@/lib/hien-tep";
 import { useDuocSua } from "@/components/ChiNguoiSua";
+import { taiLen } from "@/lib/tai-len";
 import { NutChiaSe } from "@/components/NutChiaSe";
 import { NutXoa } from "@/app/quan-ly/NutXoa";
 
@@ -244,27 +245,25 @@ function IconThuMuc() {
 function NutTaiVao({ muc, thuMuc }: { muc: Muc; thuMuc: string | null }) {
   const router = useRouter();
   const o = useRef<HTMLInputElement>(null);
-  const [dang, setDang] = useState(false);
+  // Phần trăm đang tải lên; null là không tải gì
+  const [dang, setDang] = useState<number | null>(null);
   async function gui(tep: File[]) {
     if (!tep.length) return;
-    setDang(true);
-    const f = new FormData();
-    f.set("muc", muc);
-    f.set("thu-muc", thuMuc ?? "");
-    f.set("mo-ta", "");
-    tep.forEach((t) => f.append("tep", t));
-    const r = await fetch("/quan-ly/tai-len", { method: "POST", body: f });
-    const kq = (await r.json().catch(() => ({}))) as { loi?: string };
-    setDang(false);
-    if (o.current) o.current.value = "";
-    if (!r.ok) return alert(kq.loi ?? "Tải lên chưa được, thử lại sau.");
-    router.refresh();
+    try {
+      await taiLen(tep, { muc, moTa: "", thuMuc: thuMuc ?? "" }, setDang);
+    } catch (e) {
+      alert(e instanceof Error ? e.message : "Tải lên chưa được, thử lại sau.");
+    } finally {
+      setDang(null);
+      if (o.current) o.current.value = "";
+      router.refresh();
+    }
   }
   return (
     <>
       <input ref={o} type="file" multiple accept={muc === "bao-cao" ? ".html,.htm" : undefined} className="hidden" onChange={(e) => gui(Array.from(e.target.files ?? []))} />
-      <button type="button" disabled={dang} onClick={() => o.current?.click()} className="rounded-md bg-nhan px-3.5 py-1.5 text-white hover:bg-nhan-dam disabled:opacity-50">
-        {dang ? "Đang tải lên…" : thuMuc ? "Tải tệp vào đây" : "Tải tệp lên"}
+      <button type="button" disabled={dang !== null} onClick={() => o.current?.click()} className="rounded-md bg-nhan px-3.5 py-1.5 text-white hover:bg-nhan-dam disabled:opacity-50">
+        {dang !== null ? `Đang tải lên ${dang}%` : thuMuc ? "Tải tệp vào đây" : "Tải tệp lên"}
       </button>
     </>
   );
@@ -323,9 +322,17 @@ function TheTep({ t, muc, thuMuc, sua, quanLy, hienThuMuc }: { t: TepRieng; muc:
           </>
         ) : (
           <>
-            <a href={`/tep/${t.id}`} target="_blank" rel="noopener" className="rounded-md bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
-              Mở
-            </a>
+            {kieuXem(t.loai) ? (
+              <Link href={`/tai-lieu/xem/${t.id}`} className="rounded-md bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
+                Xem
+              </Link>
+            ) : (
+              MO_TRONG_TRINH_DUYET.has(t.loai) && (
+                <a href={`/tep/${t.id}`} target="_blank" rel="noopener" className="rounded-md bg-nhan px-4 py-2 text-white hover:bg-nhan-dam">
+                  Mở
+                </a>
+              )
+            )}
             <a href={`/tep/${t.id}?tai`} className="rounded-md bg-nen-noi px-4 py-2">
               Tải về
             </a>

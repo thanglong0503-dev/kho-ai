@@ -1,6 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { TOI_DA_MB } from "@/lib/hien-tep";
+import { taiLen } from "@/lib/tai-len";
 
 const MUC = [
   { ma: "kpi", ten: "Bảng KPI", goiY: "Một tệp .html, thay bảng đang dùng" },
@@ -15,6 +17,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
   const [tep, setTep] = useState<File[]>([]);
   const [keo, setKeo] = useState(false);
   const [dangGui, setDangGui] = useState(false);
+  const [phanTram, setPhanTram] = useState(0);
   const [thongBao, setThongBao] = useState<{ ok: boolean; chu: string } | null>(null);
   const oChon = useRef<HTMLInputElement>(null);
   const moTa = useRef<HTMLInputElement>(null);
@@ -24,16 +27,10 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
     if (!tep.length) return;
     setDangGui(true);
     setThongBao(null);
-    const f = new FormData();
-    f.set("muc", muc);
-    f.set("mo-ta", moTa.current?.value ?? "");
-    f.set("thu-muc", thuMuc);
-    tep.forEach((t) => f.append("tep", t));
     try {
-      const r = await fetch("/quan-ly/tai-len", { method: "POST", body: f });
-      const kq = (await r.json()) as { daLuu?: number; loi?: string };
-      if (!r.ok) throw new Error(kq.loi ?? "Tải lên chưa được, thử lại sau.");
-      setThongBao({ ok: true, chu: muc === "kpi" ? "Đã cập nhật bảng KPI." : `Đã lưu ${kq.daLuu} tệp.` });
+      if (muc === "kpi" && tep.length > 1) throw new Error("Bảng KPI cần đúng một tệp .html.");
+      const daLuu = await taiLen(tep, { muc, moTa: moTa.current?.value ?? "", thuMuc }, setPhanTram);
+      setThongBao({ ok: true, chu: muc === "kpi" ? "Đã cập nhật bảng KPI." : `Đã lưu ${daLuu} tệp.` });
       setTep([]);
       if (oChon.current) oChon.current.value = "";
       if (moTa.current) moTa.current.value = "";
@@ -94,7 +91,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
             Kéo thả tệp vào đây hoặc <span className="font-semibold text-nhan">chọn tệp</span>
           </p>
         )}
-        <p className="mt-1 text-[12px] text-chu-phu">Tối đa 50 MB mỗi tệp. Trùng tên với tệp đã có trong mục thì thay bằng bản mới, link chia sẻ giữ nguyên.</p>
+        <p className="mt-1 text-[12px] text-chu-phu">Tối đa {TOI_DA_MB} MB mỗi tệp. Trùng tên với tệp đã có trong mục thì thay bằng bản mới, link chia sẻ giữ nguyên.</p>
       </div>
       {muc !== "kpi" && (
         <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -130,7 +127,7 @@ export function FormTaiLen({ dsThuMuc }: { dsThuMuc: string[] }) {
           disabled={!tep.length || dangGui}
           className="rounded-md bg-nhan px-6 py-2.5 font-semibold text-white hover:bg-nhan-dam disabled:opacity-50"
         >
-          {dangGui ? "Đang tải lên…" : "Lưu vào kho"}
+          {dangGui ? `Đang tải lên ${phanTram}%` : "Lưu vào kho"}
         </button>
         {thongBao && <p className={`text-[14px] font-medium ${thongBao.ok ? "text-emerald-700" : "text-nhan"}`}>{thongBao.chu}</p>}
       </div>

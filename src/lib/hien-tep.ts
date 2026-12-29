@@ -6,6 +6,15 @@ export const khongDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, ""
 export const tenGon = (ten: string) => ten.replace(/\.[^.]+$/, "");
 export const CHUA_PHAN_LOAI = "Chưa phân loại";
 
+// Dung lượng tối đa của một tệp tải lên
+export const TOI_DA_MB = 100;
+
+// Tệp Office tải lên xem được ngay trong Hub (trang /tai-lieu/xem/<id>). Định dạng cũ .ppt, .doc, .xls không đọc được trên trình duyệt.
+export const kieuXem = (loai: string): "ppt" | "word" | "excel" | null =>
+  ["pptx", "pptm", "ppsx"].includes(loai) ? "ppt" : ["docx", "docm"].includes(loai) ? "word" : ["xlsx", "xlsm"].includes(loai) ? "excel" : null;
+// Tệp trình duyệt tự mở được; loại khác bấm vào là tải về
+export const MO_TRONG_TRINH_DUYET = new Set(["html", "htm", "pdf", "txt", "png", "jpg", "jpeg", "webp", "gif", "md", "csv", "json"]);
+
 // Tài liệu soạn ngay trên web: .hdoc là văn bản kiểu Word, .hsheet là bảng tính kiểu Excel
 export type KieuSoan = "hdoc" | "hsheet";
 export const laTepSoan = (loai: string): loai is KieuSoan => loai === "hdoc" || loai === "hsheet";

@@ -57,7 +57,7 @@ export default function SoanBangTinh({ id, ban, sua, doi }: Props) {
       locale: LocaleType.VI_VN,
       locales: { [LocaleType.VI_VN]: mergeLocales(viCore, viSort, viFilter, viCf, viDv, viFind, viLink, viDrawing, viNote) },
       presets: [
-        UniverSheetsCorePreset({ container: noi, header: sua, toolbar: sua, ribbonType: "simple" }),
+        UniverSheetsCorePreset({ container: noi, header: sua, toolbar: sua, ribbonType: "simple", contextMenu: sua }),
         UniverSheetsSortPreset(),
         UniverSheetsFilterPreset(),
         UniverSheetsConditionalFormattingPreset(),
@@ -70,7 +70,15 @@ export default function SoanBangTinh({ id, ban, sua, doi }: Props) {
     });
     const api = univerAPI as FUniver;
     const wb = api.createWorkbook(sangUniver(ban, id) as never);
-    if (!sua) wb.setEditable(false);
+    if (!sua) {
+      // Chỉ xem: không cho mở ô để gõ, và khoá quyền sau khi Univer dựng xong (khoá sớm hơn sẽ bị nó đặt lại)
+      api.addEvent(api.Event.BeforeSheetEditStart, (e) => {
+        e.cancel = true;
+      });
+      api.addEvent(api.Event.LifeCycleChanged, ({ stage }) => {
+        if (stage === api.Enum.LifecycleStages.Steady) void wb.getWorkbookPermission().setReadOnly();
+      });
+    }
 
     let hen: ReturnType<typeof setTimeout> | null = null;
     const chup = () => {

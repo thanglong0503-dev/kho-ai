@@ -2,9 +2,9 @@
 // tệp được tải lên qua trang /quan-ly và ghi vào "thư mục lưu trữ riêng" của Vibe Host (còn nguyên sau mỗi lần triển khai).
 // Thư mục mặc định ./du-lieu-luu (trên Vibe Host là /app/du-lieu-luu), đổi được bằng biến HUB_THU_MUC_LUU.
 import { randomBytes } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { laTepSoan } from "@/lib/hien-tep";
+import { laTepSoan, TOI_DA_MB } from "@/lib/hien-tep";
 
 // bao-cao: trang HTML (dashboard, biểu đồ, bảng tính phí…) xem ngay trong Hub như Power BI
 export type Muc = "bao-cao" | "tai-lieu" | "data";
@@ -58,13 +58,52 @@ const tatCaTep = (ml: MucLuc) => [...ml["bao-cao"], ...ml["tai-lieu"], ...ml.dat
 const timMuc = (ml: MucLuc, id: string): Muc | "kpi" | "anh" | null =>
   ml.kpi?.id === id ? "kpi" : ml.anh.some((t) => t.id === id) ? "anh" : (CAC_MUC.find((m) => ml[m].some((t) => t.id === id)) ?? null);
 
-export function luuTep(muc: Muc | "kpi", ten: string, noiDung: Buffer, moTa: string | null, thuMuc: string | null = null) {
+// ---- Tệp đang tải lên ----
+// Trình duyệt gửi tệp thành từng phần nhỏ, ghi nối vào tệp tạm; đủ phần rồi mới đưa vào kho (đổi chỗ, không đọc lại vào bộ nhớ)
+export const KICH_THUOC_TOI_DA = TOI_DA_MB * 1024 * 1024;
+const THU_MUC_TAM = path.join(THU_MUC, "dang-tai");
+const duongTam = (ma: string) => path.join(THU_MUC_TAM, ma);
+
+export async function ghiPhanTam(ma: string, tu: number, phan: Buffer) {
+  await mkdir(THU_MUC_TAM, { recursive: true });
+  if (tu === 0) {
+    // Dọn các lượt tải lên bỏ dở từ hôm trước
+    for (const x of await readdir(THU_MUC_TAM)) {
+      const s = await stat(duongTam(x)).catch(() => null);
+      if (s && Date.now() - s.mtimeMs > 86400000) await rm(duongTam(x), { force: true });
+    }
+    await writeFile(duongTam(ma), phan);
+    return true;
+  }
+  const f = await open(duongTam(ma), "r+").catch(() => null);
+  if (!f) return false;
+  try {
+    // Gửi lại một phần đã nhận thì ghi đè đúng chỗ; thiếu phần ở giữa thì từ chối
+    if ((await f.stat()).size < tu) return false;
+    await f.write(phan, 0, phan.length, tu);
+    return true;
+  } finally {
+    await f.close();
+  }
+}
+
+export const xoaTepTam = (ma: string) => rm(duongTam(ma), { force: true });
+
+export async function luuTepTam(muc: Muc | "kpi", ten: string, ma: string, kichThuoc: number, moTa: string | null, thuMuc: string | null) {
+  const s = await stat(duongTam(ma)).catch(() => null);
+  if (!s || !s.size || s.size !== kichThuoc) return null;
+  return luuTep(muc, ten, { tam: duongTam(ma), kichThuoc: s.size }, moTa, thuMuc);
+}
+
+// nguon: nội dung có sẵn trong bộ nhớ, hoặc tệp tạm vừa tải lên xong
+export function luuTep(muc: Muc | "kpi", ten: string, nguon: Buffer | { tam: string; kichThuoc: number }, moTa: string | null, thuMuc: string | null = null) {
   return lanLuot(async () => {
     const ml = await docMucLuc();
     const id = randomBytes(8).toString("hex");
     await mkdir(path.join(THU_MUC, "tep"), { recursive: true });
-    await writeFile(duongTep(id), noiDung);
-    const tep: TepRieng = { id, ten, loai: loaiTep(ten), kichThuoc: noiDung.length, moTa, ngay: Math.floor(Date.now() / 1000), thuMuc };
+    if (Buffer.isBuffer(nguon)) await writeFile(duongTep(id), nguon);
+    else await rename(nguon.tam, duongTep(id));
+    const tep: TepRieng = { id, ten, loai: loaiTep(ten), kichThuoc: Buffer.isBuffer(nguon) ? nguon.length : nguon.kichThuoc, moTa, ngay: Math.floor(Date.now() / 1000), thuMuc };
     let cu: TepRieng | null = null;
     if (muc === "kpi") {
       cu = ml.kpi;

@@ -1,4 +1,5 @@
 import type { TepRieng } from "@/lib/kho-rieng";
+import { MO_TRONG_TRINH_DUYET } from "@/lib/hien-tep";
 
 // Dựng phản hồi trả một tệp trong kho (dùng chung cho /tep/<id> sau đăng nhập và /chia-se/<mã> công khai)
 const KIEU: Record<string, string> = {
@@ -19,7 +20,6 @@ const KIEU: Record<string, string> = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
-const MO_TRONG_TRINH_DUYET = new Set(["html", "htm", "pdf", "txt", "png", "jpg", "jpeg", "webp", "gif", "md", "csv", "json"]);
 
 // hopCat: chạy trang HTML/SVG trong hộp cát (nguồn riêng, không đọc được cookie hay gọi API của Hub)
 export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, hopCat = false) {
@@ -35,5 +35,5 @@ export function traTep(req: Request, tep: TepRieng, noiDung: Buffer, hopCat = fa
   // nhưng không đụng được phiên đăng nhập của Hub
   if (hopCat && ["html", "htm", "svg"].includes(tep.loai))
     headers["Content-Security-Policy"] = "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms allow-modals";
-  return new Response(new Uint8Array(noiDung), { headers });
+  return new Response(noiDung as Uint8Array<ArrayBuffer>, { headers });
 }
