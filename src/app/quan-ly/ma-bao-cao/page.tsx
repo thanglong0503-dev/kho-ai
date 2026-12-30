@@ -16,7 +16,7 @@ async function NoiDung() {
   const ds = ma.map((m) => {
     const cua = nk.filter((l) => l.nguon === m.ten);
     const cuoi = cua.reduce((x, l) => Math.max(x, l.t), 0);
-    return { id: m.id, ten: m.ten, ngay: ngayGioVN(m.ngay), luot: cua.length, lanCuoi: cuoi ? ngayGioVN(cuoi) : null };
+    return { id: m.id, ten: m.ten, dieuKhien: m.dieuKhien === true, ngay: ngayGioVN(m.ngay), luot: cua.length, lanCuoi: cuoi ? ngayGioVN(cuoi) : null };
   });
   const h = await headers();
   const goc = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
@@ -35,7 +35,7 @@ export default function TrangMa() {
         </p>
         <h1 className="mt-2 text-3xl leading-[1.25] font-bold">Mã báo cáo agent</h1>
         <p className="mt-3 max-w-2xl text-chu-phu">
-          Agent gửi nhật ký chạy về Sổ agent bằng mã báo cáo, không cần đăng nhập. Mã chỉ ghi được nhật ký, không đọc hay sửa được gì khác trên Hub. Chỉ tài khoản quyền sửa mới vào trang này.
+          Agent gửi nhật ký chạy về Sổ agent bằng mã báo cáo, không cần đăng nhập. Mã ghi nhật ký, nhận việc và gửi video chờ duyệt. Muốn Claude soạn bài và xếp lịch trong mục Đăng bài thì bật thêm quyền ở bảng bên dưới; không mã nào duyệt bài được. Chỉ tài khoản quyền sửa mới vào trang này.
         </p>
       </section>
       <Suspense fallback={<div className="h-60 animate-pulse rounded-xl bg-nen-phu" />}>

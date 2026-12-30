@@ -108,10 +108,13 @@ const danhDau = (b: Bai) => {
   b.v++;
   b.sua = bay();
 };
+// Claude thao tác qua cổng MCP: tên ghi bằng khóa Symbol nên JSON gửi từ ngoài không giả được
+export const TAC_NHAN = Symbol("tac-nhan");
+const tenAi = (k: KhoDang, v: Vao) => (v as { [TAC_NHAN]?: string })[TAC_NHAN] ?? nguoi(k, v)?.ten ?? "Chưa chọn tên";
 // Tên người đang thao tác (tự chọn trên trang, Hub không xác minh được vì đăng nhập chung)
 const nguoi = (k: KhoDang, v: Vao) => k.thanhVien.find((x) => x.id === v.toi);
 const ghiNhatKy = (k: KhoDang, b: Bai, v: Vao, viec: string) => {
-  b.nhatKy = [...b.nhatKy, { luc: bay(), ai: nguoi(k, v)?.ten ?? "Chưa chọn tên", viec }].slice(-100);
+  b.nhatKy = [...b.nhatKy, { luc: bay(), ai: tenAi(k, v), viec }].slice(-100);
 };
 const coKenh = (k: KhoDang, id: unknown) => (k.kenh.some((x) => x.id === id) ? String(id) : null);
 const coNguoi = (k: KhoDang, id: unknown) => (k.thanhVien.some((x) => x.id === id) ? String(id) : null);
@@ -329,7 +332,7 @@ export const nhapLoat = (v: Vao) =>
 export const datDung = (v: Vao) =>
   sua((k) => {
     const dang = lanDung(k);
-    const ai = nguoi(k, v)?.ten ?? "Chưa chọn tên";
+    const ai = tenAi(k, v);
     if (v.dung === true) {
       if (dang) throw new LoiDang("Đang dừng rồi.", 409);
       k.dungKhan = [{ luc: bay(), ai, lyDo: chu(v.lyDo, 300).trim(), moLai: null }, ...k.dungKhan].slice(0, 50);

@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-type Ma = { id: string; ten: string; ngay: string; lanCuoi: string | null; luot: number };
+type Ma = { id: string; ten: string; ngay: string; lanCuoi: string | null; luot: number; dieuKhien: boolean };
 
 // Tạo mã cho từng người hoặc từng máy chạy agent; mã gốc chỉ hiện một lần lúc tạo
 export function QuanLyMa({ ds, viDuAgent, goc }: { ds: Ma[]; viDuAgent: string; goc: string }) {
@@ -98,6 +98,7 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
                   <th className="px-3 py-2.5 font-semibold">Tạo lúc</th>
                   <th className="px-3 py-2.5 font-semibold">Báo cáo 7 ngày</th>
                   <th className="px-3 py-2.5 font-semibold">Lần cuối</th>
+                  <th className="px-3 py-2.5 font-semibold">Điều khiển Đăng bài</th>
                   <th className="px-3 py-2.5" />
                 </tr>
               </thead>
@@ -108,6 +109,19 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
                     <td className="px-3 py-3 text-chu-phu">{m.ngay}</td>
                     <td className="so px-3 py-3">{m.luot}</td>
                     <td className="px-3 py-3 text-chu-phu">{m.lanCuoi ?? "Chưa có"}</td>
+                    <td className="px-3 py-2.5">
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={m.dieuKhien}
+                        aria-label={`Cho ${m.ten} điều khiển Đăng bài`}
+                        disabled={dang}
+                        onClick={() => (m.dieuKhien || confirm(`Cho Claude dùng mã "${m.ten}" soạn, sửa bài, xếp lịch và gửi duyệt trong mục Đăng bài? Mã này vẫn không duyệt, không xoá bài được.`)) && void gui({ dieuKhien: m.id, bat: !m.dieuKhien })}
+                        className={`rounded-full px-3 py-1 text-[13px] font-semibold ${m.dieuKhien ? "bg-[#e8f5ee] text-[#137a42]" : "bg-nen-noi text-chu-phu"}`}
+                      >
+                        {m.dieuKhien ? "Đang bật" : "Đang tắt"}
+                      </button>
+                    </td>
                     <td className="px-3 py-3 text-right">
                       <button
                         type="button"

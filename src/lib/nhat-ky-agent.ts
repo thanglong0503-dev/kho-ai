@@ -11,7 +11,7 @@ const THU_MUC = process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu
 const TEP_MA = path.join(THU_MUC, "ma-bao-cao.json");
 const TEP_NK = path.join(THU_MUC, "nhat-ky-agent.jsonl");
 
-export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number };
+export type MaBaoCao = { id: string; ten: string; bam: string; ngay: number; dieuKhien?: boolean };
 // Các trường thêm sau (không bắt buộc):
 //   link: đường dẫn kết quả (http/https thì bấm được, đường dẫn tệp thì hiện chữ)
 //   lanChay: mã một lần chạy trọn quy trình (ví dụ id video), để gom các bước của cùng một việc
@@ -84,6 +84,18 @@ export function thuHoiMa(id: string) {
     const con = ds.filter((m) => m.id !== id);
     if (con.length === ds.length) return false;
     await ghiMa(con);
+    return true;
+  });
+}
+
+// Cho mã này điều khiển mục Đăng bài (soạn, sửa, xếp lịch, gửi duyệt). Mặc định tắt.
+export function datDieuKhien(id: string, bat: boolean) {
+  return lanLuot(async () => {
+    const ds = await dsMa();
+    const m = ds.find((x) => x.id === id);
+    if (!m) return false;
+    m.dieuKhien = bat;
+    await ghiMa(ds);
     return true;
   });
 }
