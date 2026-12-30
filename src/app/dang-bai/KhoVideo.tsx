@@ -14,6 +14,7 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
   const [loai, setLoai] = useState<Loai>("");
   const [dung, setDung] = useState<Dung>("");
   const [sua, setSua] = useState<TepDang | null>(null);
+  const [hien, setHien] = useState(24);
   const baiCua = (t: TepDang) => kho.bai.filter((b) => b.video === t.id || b.bia === t.id);
   const ttDung = (t: TepDang): Dung => {
     const b = baiCua(t);
@@ -62,7 +63,7 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
       </div>
       {ds.length ? (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-          {ds.map((t) => {
+          {ds.slice(0, hien).map((t) => {
             const url = `/dang-bai/tep/${t.id}`;
             const bai = baiCua(t);
             const y = kho.yTuong.filter((x) => x.tep === t.id).length;
@@ -110,6 +111,31 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
         </ul>
       ) : (
         <p className={TRONG}>{cuaKenh.length ? "Không có tệp nào khớp bộ lọc." : `Chưa có tệp nào${locKenh ? " của kênh này" : ""}.`}</p>
+      )}
+      {ds.length > hien && (
+        <button type="button" onClick={() => setHien(hien + 48)} className={`${NUT_PHU} mx-auto mt-4 flex`}>
+          Xem thêm {ds.length - hien} tệp
+        </button>
+      )}
+      {duocSua && (
+        <label className="mt-6 flex flex-wrap items-center gap-2 text-[14px] text-chu-phu">
+          Tự xoá video và ảnh bìa của bài đã đăng xong
+          <select
+            value={kho.tuDon ?? ""}
+            onChange={(e) => {
+              const n = e.target.value ? Number(e.target.value) : null;
+              if (n == null || window.confirm(`Từ giờ Hub sẽ tự xoá tệp của các bài đã đăng xong quá ${n} ngày, kể cả tệp đang có. Tệp đã xoá không lấy lại được. Bật?`)) void lam("tu-don", { ngay: n }, n ? `Đã bật tự dọn sau ${n} ngày.` : "Đã tắt tự dọn.");
+            }}
+            className="h-9 rounded-full bg-lop px-3 font-semibold"
+          >
+            <option value="">Không tự xoá</option>
+            {[7, 14, 30, 60].map((n) => (
+              <option key={n} value={n}>
+                sau {n} ngày
+              </option>
+            ))}
+          </select>
+        </label>
       )}
       {sua && (
         <FormSua

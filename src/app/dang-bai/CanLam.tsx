@@ -3,11 +3,16 @@ import { useState } from "react";
 import { NEN, chuDich, denGio, gioDich, ngayGioGon, type Bai, type Dich, type KhoDang } from "@/lib/dang-bai-chung";
 import { DauNen, NUT_CHINH, NUT_PHU, NutChep, O_NHAP, type LamViec } from "./chung";
 
-type Props = { kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec };
+type Props = { kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec; loat: (viec: "duyet", ds: Bai[]) => Promise<void> };
 
-export function CanLam({ kho, bai, bay, duocSua, mo, lam }: Props) {
+export function CanLam({ kho, bai, bay, duocSua, mo, lam, loat }: Props) {
+  const [chon, setChon] = useState<Set<string>>(new Set());
+  const [ban, setBan] = useState(false);
   const den = bai.flatMap((b) => b.dich.filter((d) => denGio(b, d, bay)).map((d) => ({ b, d }))).sort((x, y) => gioDich(x.b, x.d)! - gioDich(y.b, y.d)!);
   const cho = bai.filter((b) => b.trangThai === "cho-duyet").sort((a, b) => (a.lich ?? 0) - (b.lich ?? 0));
+  // Khoá theo cả phiên bản: bài bị sửa sau khi tích thì tự bỏ tích, phải xem lại
+  const khoa = (b: Bai) => `${b.id}/${b.v}`;
+  const daChon = cho.filter((b) => chon.has(khoa(b)));
   const tenKenh = (b: Bai) => kho.kenh.find((k) => k.id === b.kenh)?.ten;
   const trong = "rounded-xl border border-dashed border-vien-ro p-6 text-center text-[14px] text-chu-phu";
   return (
@@ -25,11 +30,50 @@ export function CanLam({ kho, bai, bay, duocSua, mo, lam }: Props) {
         )}
       </section>
       <section>
-        <h2 className="mb-3 text-lg font-bold">Chờ duyệt ({cho.length})</h2>
+        <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">Chờ duyệt ({cho.length})</h2>
+          {duocSua && cho.length > 1 && (
+            <span className="flex items-center gap-3">
+              <button type="button" onClick={() => setChon(new Set(daChon.length === cho.length ? [] : cho.map(khoa)))} className="text-[14px] font-semibold text-nhan hover:underline">
+                {daChon.length === cho.length ? "Bỏ chọn" : "Chọn hết"}
+              </button>
+              {daChon.length > 0 && (
+                <button
+                  type="button"
+                  disabled={ban}
+                  onClick={async () => {
+                    if (!window.confirm(`Duyệt ${daChon.length} bài đã chọn? Chỉ duyệt khi bạn đã xem từng bài.`)) return;
+                    setBan(true);
+                    await loat("duyet", daChon);
+                    setBan(false);
+                  }}
+                  className={NUT_CHINH}
+                >
+                  Duyệt {daChon.length} bài
+                </button>
+              )}
+            </span>
+          )}
+        </div>
         {cho.length ? (
           <ul className="ds-ios rounded-xl bg-the">
             {cho.map((b) => (
-              <li key={b.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <li key={b.id} className="px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3">
+                {duocSua && cho.length > 1 && (
+                  <input
+                    type="checkbox"
+                    aria-label={`Chọn ${b.tieuDe}`}
+                    checked={chon.has(khoa(b))}
+                    onChange={(e) => {
+                      const s = new Set(chon);
+                      if (e.target.checked) s.add(khoa(b));
+                      else s.delete(khoa(b));
+                      setChon(s);
+                    }}
+                    className="h-5 w-5 shrink-0"
+                  />
+                )}
                 <div className="min-w-0 flex-1 basis-48">
                   <p className="font-semibold">{b.tieuDe}</p>
                   <p className="text-[13px] text-chu-phu">
@@ -46,6 +90,21 @@ export function CanLam({ kho, bai, bay, duocSua, mo, lam }: Props) {
                 <button type="button" onClick={() => mo(b)} className={NUT_CHINH}>
                   Xem và duyệt
                 </button>
+                </div>
+                <details className="mt-2 text-[13px]">
+                  <summary className="cursor-pointer font-semibold text-chu-phu">Xem nhanh</summary>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                    {b.video && <video controls preload="none" src={`/dang-bai/tep/${b.video}`} className="aspect-[9/16] w-32 rounded-lg bg-black" />}
+                    <div className="max-h-56 space-y-2 overflow-y-auto">
+                      <p className="whitespace-pre-wrap">{b.noiDung}</p>
+                      {b.dich.map((x) => x.noiDung != null && (
+                        <p key={x.nen} className="whitespace-pre-wrap">
+                          <strong>{NEN[x.nen].ten}:</strong> {x.noiDung}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>

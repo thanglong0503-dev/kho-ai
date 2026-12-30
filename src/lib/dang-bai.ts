@@ -9,8 +9,8 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chuyenTepTam, loaiTep } from "@/lib/kho-rieng";
 import {
-  CHU_DOC_TOI_DA, DS_COT, DS_NEN, DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, MODEL, NEN, QUYEN_GIONG, THONG_SO, daDangHet, doiPhatAm, laAnh, laVideo, loiBai, maKenhYoutube, maVideoYoutube,
-  type Bai, type Cot, type Dich, type GiongDoc, type Kenh, type KhoDang, type Nen, type QuyenGiong, type SoLieu, type TaiKhoan, type TepDang, type ThongSo,
+  CHU_DOC_TOI_DA, DS_COT, DS_NEN, DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, MODEL, NEN, QUYEN_GIONG, THONG_SO, boDau, congNgay, dangDauTien, daDangHet, dichMoi, doiPhatAm, gioDaCo, khungKe, laAnh, laVideo, loiBai, lichKhung, maKenhYoutube, maVideoYoutube, ngayCua, nenCua, tuNgayGio,
+  type Bai, type Cot, type Dich, type GiongDoc, type Kenh, type KhoDang, type Nen, type QuyenGiong, type SoLieu, type TaiKhoan, type TepDang, type ThongSo, type TomTat,
 } from "@/lib/dang-bai-chung";
 import { LoiNgoai, docTiengEleven, soKenhYoutube, soVideoYoutube } from "@/lib/dang-bai-ngoai";
 
@@ -25,7 +25,7 @@ const KENH_DAU: Kenh[] = [
   { id: "tui-tien", ten: "Kinh tế Túi Tiền", mau: "#1b7f5a", moTa: "Kinh tế gần với chi tiêu hằng ngày", ...KENH_TRONG, khungGio: [] },
 ];
 
-const TRONG = (): KhoDang => ({ kenh: structuredClone(KENH_DAU), bai: [], tep: [], taiKhoan: [], thanhVien: [], yTuong: [], giong: [], phatAm: [] });
+const TRONG = (): KhoDang => ({ kenh: structuredClone(KENH_DAU), bai: [], tep: [], taiKhoan: [], thanhVien: [], yTuong: [], giong: [], phatAm: [], kpi: { tuNgay: "2027-01-01", mucTieu: 2000, kenh: {} }, tuDon: null });
 
 export async function docKho(): Promise<KhoDang> {
   let chu: string;
@@ -60,12 +60,29 @@ function sua<T>(viec: (k: KhoDang) => T | Promise<T>): Promise<T> {
   const chay = async () => {
     const k = await docKho();
     const kq = await viec(k);
+    const don = tuDon(k);
     await ghi(k);
+    for (const id of don) await rm(duongVideo(id), { force: true });
     return kq;
   };
   const kq = hangDoi.then(chay, chay);
   hangDoi = kq.catch(() => {});
   return kq;
+}
+
+// Tự dọn: khi người quản lý đã bật, bỏ tệp của bài đăng xong hết quá số ngày đã đặt (chạy kèm mỗi lần ghi kho)
+function tuDon(k: KhoDang): string[] {
+  if (!k.tuDon) return [];
+  const han = Math.floor(Date.now() / 1000) - k.tuDon * 86400;
+  const giu = new Set(k.yTuong.filter((y) => y.cot !== "xong").map((y) => y.tep));
+  const cu = new Set<string>();
+  for (const b of k.bai) {
+    const xong = daDangHet(b) && b.dich.every((d) => d.dangLuc! < han);
+    for (const id of [b.video, b.bia]) if (id) (xong ? cu : giu).add(id);
+  }
+  const bo = k.tep.filter((t) => cu.has(t.id) && !giu.has(t.id)).map((t) => t.id);
+  if (bo.length) k.tep = k.tep.filter((t) => !bo.includes(t.id));
+  return bo;
 }
 
 export const bay = () => Math.floor(Date.now() / 1000);
@@ -175,6 +192,7 @@ export const luuBai = (v: Vao) =>
     // Bài soạn từ một ý tưởng: gắn hai bên với nhau và chuyển ý tưởng sang cột Xong
     const y = !cu && k.yTuong.find((x) => x.id === v.yTuong);
     if (y) Object.assign(y, { bai: moi.id, cot: "xong", v: y.v + 1, sua: bay() });
+    moi.maNgoai = cu?.maNgoai ?? null;
     if (cu) k.bai[k.bai.indexOf(cu)] = moi;
     else k.bai.push(moi);
     return moi;
@@ -202,8 +220,8 @@ export const doiGio = (v: Vao) =>
     ghiNhatKy(k, b, v, "Dời giờ đăng");
   });
 
-export const duyetBai = (v: Vao) =>
-  sua((k) => {
+export const duyetBai = (v: Vao) => sua((k) => duyetMot(k, v));
+function duyetMot(k: KhoDang, v: Vao) {
     const ok = v.ok === true;
     const b = timBai(k, v.id);
     dungBan(b, v.v);
@@ -215,7 +233,203 @@ export const duyetBai = (v: Vao) =>
     b.gopY = ok ? null : loi;
     danhDau(b);
     ghiNhatKy(k, b, v, ok ? "Duyệt" : `Trả về: ${loi}`);
+}
+
+// ---- Làm hàng loạt ----
+// Từng bài vẫn qua đúng luật của bài lẻ; bài nào vướng thì bỏ qua và báo lại, không làm hỏng cả lượt
+type ViecLoat = "duyet" | "gui-duyet" | "xep-lich";
+export const lamLoat = (v: Vao) =>
+  sua((k) => {
+    const ds = (Array.isArray(v.ds) ? v.ds : []).slice(0, 500) as Vao[];
+    const viec = v.lam as ViecLoat;
+    if (!["duyet", "gui-duyet", "xep-lich"].includes(viec)) throw new LoiDang("Yêu cầu không hợp lệ.");
+    const vuong: string[] = [];
+    let xong = 0;
+    const ban = new Map<string, Set<number>>();
+    for (const x of ds) {
+      const b = k.bai.find((y) => y.id === x?.id);
+      try {
+        if (viec === "duyet") duyetMot(k, { id: x?.id, v: x?.v, ok: true, toi: v.toi });
+        else {
+          const c = timBai(k, x?.id);
+          dungBan(c, x.v);
+          if (c.dich.some((d) => d.dangLuc)) throw new LoiDang("đã bắt đầu đăng.");
+          if (viec === "gui-duyet") {
+            if (c.trangThai === "da-duyet" || c.trangThai === "cho-duyet") throw new LoiDang("đã gửi duyệt hoặc đã duyệt.");
+            const l = loiBai(c);
+            if (l.length) throw new LoiDang(l.join(" "));
+            c.trangThai = "cho-duyet";
+            c.gopY = null;
+          } else {
+            if (c.lich != null) throw new LoiDang("đã có giờ đăng.");
+            const kenh = k.kenh.find((y) => y.id === c.kenh)!;
+            if (!ban.has(c.kenh)) ban.set(c.kenh, gioDaCo(c.kenh, k.bai));
+            const t = khungKe(kenh, ban.get(c.kenh)!, bay());
+            if (t == null) throw new LoiDang(kenh.khungGio.length ? "180 ngày tới đã kín khung giờ." : `kênh ${kenh.ten} chưa đặt khung giờ.`);
+            ban.get(c.kenh)!.add(t);
+            c.lich = t;
+          }
+          danhDau(c);
+          ghiNhatKy(k, c, v, viec === "gui-duyet" ? "Gửi duyệt" : "Xếp vào khung giờ trống");
+        }
+        xong++;
+      } catch (e) {
+        if (!(e instanceof LoiDang)) throw e;
+        // Thiếu quyền duyệt thì báo ngay, không lặp lại cho từng bài
+        if (e.ma === 403) throw e;
+        vuong.push(`${b?.tieuDe ?? "Bài đã xoá"}: ${e.message}`);
+      }
+    }
+    return { xong, vuong };
   });
+
+// Nhập từ bảng tính: vao = "bai" (bản nháp) hoặc "y-tuong". Trùng kênh và tiêu đề với cái đã có thì bỏ qua.
+export const nhapLoat = (v: Vao) =>
+  sua((k) => {
+    const ds = (Array.isArray(v.ds) ? v.ds : []) as Vao[];
+    if (!ds.length || ds.length > 500) throw new LoiDang("Mỗi lượt nhập từ 1 tới 500 dòng.");
+    const laY = v.vao === "y-tuong";
+    const khoa = (kenh: string | null, ten: string) => `${kenh}\n${boDau(ten)}`;
+    const co = new Set(laY ? k.yTuong.map((y) => khoa(y.kenh, y.ten)) : k.bai.map((b) => khoa(b.kenh, b.tieuDe)));
+    if (laY && k.yTuong.length + ds.length > 2000) throw new LoiDang("Quá 2.000 ý tưởng, hãy xoá bớt.");
+    let trung = 0;
+    let them = 0;
+    for (const [i, x] of ds.entries()) {
+      const kenh = coKenh(k, x?.kenh);
+      const ten = chu(x?.tieuDe, 200).replace(/\s+/g, " ").trim();
+      if (!ten || !kenh) throw new LoiDang(`Dòng ${i + 1} thiếu kênh hoặc tiêu đề. Chưa nhập dòng nào.`);
+      if (co.has(khoa(kenh, ten))) {
+        trung++;
+        continue;
+      }
+      co.add(khoa(kenh, ten));
+      const noiDung = chu(x.noiDung, 20000);
+      if (laY) k.yTuong.push({ id: maMoi(), v: 1, ten, noiDung, kenh, cot: "moi", tep: null, nguoi: null, bai: null, tao: bay(), sua: bay() });
+      else {
+        const nen = DS_NEN.filter((n) => Array.isArray(x.nen) && x.nen.includes(n));
+        const b: Bai = { id: maMoi(), v: 1, kenh, tieuDe: ten, noiDung, video: k.tep.find((t) => t.id === x.video && laVideo(t))?.id ?? null, bia: null, lich: luc(x.lich), dich: (nen.length ? nen : nenCua(k, kenh)).map(dichMoi), trangThai: "nhap", gopY: null, nhatKy: [], maNgoai: null, tao: bay(), sua: bay() };
+        ghiNhatKy(k, b, v, "Nhập từ bảng tính");
+        k.bai.push(b);
+      }
+      them++;
+    }
+    return { them, trung };
+  });
+
+// ---- KPI và dọn kho ----
+export const luuKpi = (v: Vao) =>
+  sua((k) => {
+    const n = (x: unknown) => (typeof x === "number" && Number.isInteger(x) && x >= 0 && x <= 100000 ? x : null);
+    const mucTieu = n(v.mucTieu);
+    const ngay = chu(v.tuNgay, 10);
+    if (!mucTieu) throw new LoiDang("Nhập số video cần đạt.");
+    if (!/^20\d\d-\d\d-\d\d$/.test(ngay) || Number.isNaN(Date.parse(ngay)) || congNgay(ngay, 0) !== ngay || ngay.endsWith("-02-29")) throw new LoiDang("Ngày bắt đầu không hợp lệ.");
+    const vao = (v.kenh ?? {}) as Vao;
+    const kenh = Object.fromEntries(k.kenh.flatMap((x) => (n(vao[x.id]) != null ? [[x.id, n(vao[x.id])!]] : [])));
+    const tong = Object.values(kenh).reduce((s, x) => s + x, 0);
+    if (tong > mucTieu) throw new LoiDang(`Chỉ tiêu riêng các kênh cộng lại là ${tong}, nhiều hơn mục tiêu ${mucTieu}.`);
+    k.kpi = { tuNgay: ngay, mucTieu, kenh };
+  });
+export const datTuDon = (x: unknown) =>
+  sua((k) => {
+    if (x !== null && ![7, 14, 30, 60].includes(x as number)) throw new LoiDang("Số ngày không hợp lệ.");
+    k.tuDon = x as number | null;
+  });
+
+// Dữ liệu cho trang: bài chưa xong, bài đăng trong 100 ngày qua và bài còn tệp trong kho. Bài cũ hơn chỉ gửi khi được hỏi.
+export async function docTrang(): Promise<{ kho: KhoDang; tom: TomTat }> {
+  const k = await docKho();
+  const nay = bay();
+  const dau = tuNgayGio(k.kpi.tuNgay, "00:00");
+  const cuoi = tuNgayGio(`${Number(k.kpi.tuNgay.slice(0, 4)) + 1}${k.kpi.tuNgay.slice(4)}`, "00:00");
+  const tom: TomTat = { daDang: {}, gan30: {}, anDi: 0 };
+  const tep = new Set(k.tep.map((t) => t.id));
+  k.bai = k.bai.filter((b) => {
+    const t = dangDauTien(b);
+    if (t != null && t >= dau && t < cuoi) tom.daDang[b.kenh] = (tom.daDang[b.kenh] ?? 0) + 1;
+    if (t != null && t >= nay - 30 * 86400) tom.gan30[b.kenh] = (tom.gan30[b.kenh] ?? 0) + 1;
+    const giu = !daDangHet(b) || b.dich.some((d) => d.dangLuc! >= nay - 100 * 86400) || (!!b.video && tep.has(b.video)) || (!!b.bia && tep.has(b.bia));
+    if (!giu) tom.anDi++;
+    return giu;
+  });
+  return { kho: k, tom };
+}
+export const docHetBai = async () => (await docKho()).bai;
+
+// ---- Dây chuyền video gửi thành phẩm lên (mã báo cáo của agent). Chỉ tạo bài nháp hoặc bài chờ duyệt, không bao giờ duyệt. ----
+export async function nhanTuDayChuyen(v: Vao, tenMa: string) {
+  const maNgoai = chu(v.ma, 80).trim();
+  if (!/^[\w.-]{1,80}$/.test(maNgoai)) throw new LoiDang("Thiếu mã video (chữ không dấu, số, gạch ngang).");
+  const truoc = await docKho();
+  const tim = boDau(chu(v.kenh, 60));
+  const kenh = truoc.kenh.find((x) => x.id === tim || boDau(x.ten) === tim);
+  if (!kenh) throw new LoiDang(`Hub không có kênh "${chu(v.kenh, 60)}". Các kênh: ${truoc.kenh.map((x) => x.ten).join(", ")}.`, 404);
+  const kiem = (b?: Bai) => {
+    if (b?.dich.some((d) => d.dangLuc)) throw new LoiDang("Video này đã đăng nên không thay được nữa. Dùng mã khác để tạo bài mới.", 409);
+    if (b && b.kenh !== kenh.id) throw new LoiDang("Mã video này đang thuộc kênh khác.", 409);
+    return b;
+  };
+  kiem(truoc.bai.find((x) => x.maNgoai === maNgoai));
+  const tieuDe = chu(v.tieuDe, 300).replace(/\s+/g, " ").trim();
+  if (!tieuDe) throw new LoiDang("Thiếu tiêu đề.");
+  const nhan = async (x: unknown) => (x && typeof x === "object" ? await nhanTep({ ...(x as Vao), kenh: kenh.id }) : null);
+  const video = await nhan(v.video);
+  const bia = await nhan(v.bia);
+  const bo: string[] = [];
+  const kq = await sua((k) => {
+    const cu = kiem(k.bai.find((x) => x.maNgoai === maNgoai));
+    if (video && !laVideo(video)) throw new LoiDang("Tệp video phải là mp4, mov hoặc webm.");
+    if (bia && !laAnh(bia)) throw new LoiDang("Ảnh bìa phải là jpg, png hoặc webp.");
+    const rieng = (v.noiDungRieng ?? {}) as Vao;
+    const dsNen = Array.isArray(v.nen) ? DS_NEN.filter((n) => (v.nen as unknown[]).includes(n)) : [];
+    const nen = dsNen.length ? dsNen : cu ? cu.dich.map((d) => d.nen) : nenCua(k, kenh.id);
+    const b: Bai = {
+      id: cu?.id ?? maMoi(),
+      v: (cu?.v ?? 0) + 1,
+      kenh: kenh.id,
+      tieuDe,
+      noiDung: chu(v.noiDung, 70000),
+      video: video?.id ?? cu?.video ?? null,
+      bia: bia?.id ?? cu?.bia ?? null,
+      lich: luc(v.lich) ?? cu?.lich ?? null,
+      dich: nen.map((n) => ({ ...dichMoi(n), noiDung: typeof rieng[n] === "string" ? chu(rieng[n], 70000) : null, t: cu?.dich.find((d) => d.nen === n)?.t ?? null })),
+      trangThai: "nhap",
+      gopY: null,
+      nhatKy: cu?.nhatKy ?? [],
+      maNgoai,
+      tao: cu?.tao ?? bay(),
+      sua: bay(),
+    };
+    if (b.lich == null) b.lich = khungKe(k.kenh.find((x) => x.id === kenh.id)!, gioDaCo(kenh.id, k.bai, b.id), bay());
+    const thieu = loiBai(b);
+    b.trangThai = thieu.length ? "nhap" : "cho-duyet";
+    b.nhatKy = [...b.nhatKy, { luc: bay(), ai: `Dây chuyền (${tenMa})`, viec: `${cu ? "Gửi bản mới" : "Gửi video"}${thieu.length ? "" : ", chờ duyệt"}` }].slice(-100);
+    if (cu) k.bai[k.bai.indexOf(cu)] = b;
+    else k.bai.push(b);
+    // Bản video cũ không còn bài nào dùng thì bỏ cho khỏi đầy kho
+    if (cu) for (const id of [cu.video, cu.bia]) if (id && id !== b.video && id !== b.bia && !k.bai.some((x) => x.video === id || x.bia === id) && !k.yTuong.some((y) => y.tep === id)) bo.push(id);
+    k.tep = k.tep.filter((t) => !bo.includes(t.id));
+    return { id: b.id, moi: !cu, trangThai: b.trangThai, lich: b.lich, thieu };
+  }).catch(async (e) => {
+    await xoaTep([video?.id, bia?.id].filter(Boolean)).catch(() => {});
+    throw e;
+  });
+  for (const id of bo) await rm(duongVideo(id), { force: true });
+  return kq;
+}
+
+// Dây chuyền hỏi: kênh nào còn khung giờ trống trong những ngày tới, để biết cần làm video cho kênh nào trước
+export async function choTrong(soNgay: number) {
+  const k = await docKho();
+  const nay = bay();
+  return {
+    kenh: k.kenh.map((x) => {
+      const l = lichKhung(x, k.bai, nay, soNgay).flatMap((n) => n.khung);
+      return { id: x.id, ten: x.ten, coKhungGio: x.khungGio.length > 0, tong: l.length, trong: l.filter((s) => !s.bai).map((s) => s.t), yTuong: k.yTuong.filter((y) => y.kenh === x.id && y.cot === "moi").map((y) => y.ten).slice(0, 20) };
+    }),
+    homNay: ngayCua(nay),
+  };
+}
 
 export const danhDauDang = (v: Vao) =>
   sua((k) => {

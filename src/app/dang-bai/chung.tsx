@@ -51,7 +51,7 @@ export function ChonToi({ kho }: { kho: KhoDang }) {
 }
 
 // Gửi một thao tác lên máy chủ; lỗi thì ném ra lời báo tiếng Việt
-type KetQua = { loi?: string; bai?: Bai; tep?: TepDang; eleven?: TinhHinhEleven; so?: { bai: number; taiKhoan: number; thieu: number } };
+type KetQua = { loi?: string; bai?: Bai; tep?: TepDang; eleven?: TinhHinhEleven; so?: { bai: number; taiKhoan: number; thieu: number }; loat?: { xong: number; vuong: string[] }; nhap?: { them: number; trung: number }; dsBai?: Bai[] };
 export async function goi(viec: string, v: object) {
   const r = await fetch("/dang-bai/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, viec, toi: docToi() }) }).catch(() => null);
   if (!r) throw new Error("Mất kết nối, kiểm tra mạng rồi thử lại.");

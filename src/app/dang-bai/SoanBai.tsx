@@ -2,21 +2,15 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  DS_NEN, NEN, TIEU_DE_TOI_DA, chuDich, daDangHet, gioCua, khungTrong, laAnh, laVideo, loiBai, luuYVideo, ngayCua, ngayGioGon, tinhTrang, tuNgayGio,
+  DS_NEN, NEN, TIEU_DE_TOI_DA, chuDich, daDangHet, gioCua, khungTrong, dichMoi, laAnh, laVideo, loiBai, nenCua, luuYVideo, ngayCua, ngayGioGon, tinhTrang, tuNgayGio,
   type Bai, type Dich, type KhoDang, type Nen,
 } from "@/lib/dang-bai-chung";
 import { CuaSo, NUT_CHINH, NUT_PHU, NUT_XOA, Nhan, O_NHAP, goi } from "./chung";
 import { TaiTep } from "./TaiTep";
 
 export type BaiSoan = Omit<Bai, "id"> & { id?: string; yTuong?: string };
-const dichMoi = (nen: Nen): Dich => ({ nen, noiDung: null, t: null, dangLuc: null, link: null, so: null });
-// Nền tảng chọn sẵn: các tài khoản đang chạy của kênh; kênh chưa gán tài khoản nào thì chọn cả bốn
-const nenCua = (kho: KhoDang, kenh: string) => {
-  const co = DS_NEN.filter((n) => kho.taiKhoan.some((t) => t.kenh === kenh && t.nen === n && !t.tamDung));
-  return (co.length ? co : [...DS_NEN]).map(dichMoi);
-};
 export const baiTrong = (kho: KhoDang, kenh: string, lich: number | null): BaiSoan => ({
-  v: 0, kenh, tieuDe: "", noiDung: "", video: null, bia: null, lich, dich: nenCua(kho, kenh), trangThai: "nhap", gopY: null, nhatKy: [], tao: 0, sua: 0,
+  v: 0, kenh, tieuDe: "", noiDung: "", video: null, bia: null, lich, dich: nenCua(kho, kenh).map(dichMoi), trangThai: "nhap", gopY: null, nhatKy: [], tao: 0, sua: 0,
 });
 // Ô chọn ngày giờ của trình duyệt tính theo giờ máy; ở đây luôn hiểu là giờ Việt Nam
 const raO = (t: number | null) => (t == null ? "" : `${ngayCua(t)}T${gioCua(t)}`);
@@ -101,7 +95,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
           <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
             <label>
               <span className={nhan}>Kênh</span>
-              <select disabled={khoa} value={b.kenh} onChange={(e) => doi({ kenh: e.target.value, ...(!b.id && b.dich.every((d) => d.noiDung == null && d.t == null) ? { dich: nenCua(kho, e.target.value) } : {}) })} className={O_NHAP}>
+              <select disabled={khoa} value={b.kenh} onChange={(e) => doi({ kenh: e.target.value, ...(!b.id && b.dich.every((d) => d.noiDung == null && d.t == null) ? { dich: nenCua(kho, e.target.value).map(dichMoi) } : {}) })} className={O_NHAP}>
                 {kho.kenh.map((k) => (
                   <option key={k.id} value={k.id}>
                     {k.ten}
@@ -304,7 +298,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
               </button>
             )}
             {goc.id && (
-              <button type="button" disabled={ban || daSua} onClick={() => nhanBan({ ...goc, v: 0, trangThai: "nhap", gopY: null, nhatKy: [], lich: null, dich: goc.dich.map((d) => ({ ...dichMoi(d.nen), noiDung: d.noiDung })) })} className={NUT_PHU}>
+              <button type="button" disabled={ban || daSua} onClick={() => nhanBan({ ...goc, v: 0, trangThai: "nhap", gopY: null, nhatKy: [], maNgoai: null, lich: null, dich: goc.dich.map((d) => ({ ...dichMoi(d.nen), noiDung: d.noiDung })) })} className={NUT_PHU}>
                 Nhân bản
               </button>
             )}

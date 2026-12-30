@@ -3,13 +3,15 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { ThanhChon } from "@/components/ThanhChon";
-import { NEN, NHAN, denGio, gioDich, laAnh, laVideo, ngayGioGon, tinhTrang, type Bai, type KhoDang, type TinhTrang } from "@/lib/dang-bai-chung";
+import { NEN, NHAN, denGio, gioDich, laAnh, laVideo, ngayGioGon, tinhTrang, type Bai, type KhoDang, type TinhTrang, type TomTat } from "@/lib/dang-bai-chung";
 import { ChonToi, DauNen, NUT_CHINH, NUT_PHU, Nhan, goi, useToi, type LamViec } from "./chung";
 import { CanLam } from "./CanLam";
 import { GiongDang } from "./GiongDang";
 import { KenhDang } from "./KenhDang";
+import { KpiDang } from "./KpiDang";
 import { KhoVideo } from "./KhoVideo";
 import { LichDang } from "./LichDang";
+import { NhapLoat } from "./NhapLoat";
 import { SoLieuDang } from "./SoLieuDang";
 import { TaiKhoanDang } from "./TaiKhoanDang";
 import { ThanhVienDang } from "./ThanhVienDang";
@@ -19,7 +21,7 @@ import { SoanBai, baiTrong, type BaiSoan } from "./SoanBai";
 const NHOM = [
   { ten: "Nội dung", muc: [["lich", "Lịch"], ["can-lam", "Cần làm"], ["bai", "Tất cả bài"], ["y-tuong", "Ý tưởng"]] },
   { ten: "Kho", muc: [["media", "Media"], ["giong", "Giọng"]] },
-  { ten: "Theo dõi", muc: [["so-lieu", "Số liệu"]] },
+  { ten: "Theo dõi", muc: [["kpi", "KPI"], ["so-lieu", "Số liệu"]] },
   { ten: "Thiết lập", muc: [["kenh", "Kênh"], ["tai-khoan", "Tài khoản"], ["thanh-vien", "Thành viên"]] },
 ] as const;
 type Tab = (typeof NHOM)[number]["muc"][number][0];
@@ -42,12 +44,13 @@ const doiTab = (t: Tab) => {
   window.dispatchEvent(new Event("doi-muc"));
 };
 
-export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
+export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; bayGio: number }) {
   const router = useRouter();
   const duocSua = useDuocSua();
   const tab = useTab();
   const toi = useToi();
   const [locKenh, setLocKenh] = useState("");
+  const [nhap, setNhap] = useState(false);
   const [soan, setSoan] = useState<BaiSoan | null>(null);
   const [bao, setBao] = useState<{ ok: boolean; chu: string } | null>(null);
   // Giờ hiện tại nhích mỗi 20 giây để bài tới giờ tự hiện lên, không cần tải lại
@@ -72,6 +75,18 @@ export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
     } catch (e) {
       setBao({ ok: false, chu: e instanceof Error ? e.message : "Chưa lưu được." });
       return false;
+    } finally {
+      router.refresh();
+    }
+  };
+
+  const lamLoat = async (viec: "duyet" | "gui-duyet" | "xep-lich", ds: Bai[]) => {
+    try {
+      const r = (await goi("lam-loat", { lam: viec, ds: ds.map((b) => ({ id: b.id, v: b.v })) })).loat!;
+      const ten = { duyet: "Đã duyệt", "gui-duyet": "Đã gửi duyệt", "xep-lich": "Đã xếp lịch" }[viec];
+      setBao({ ok: !r.vuong.length, chu: `${ten} ${r.xong} bài.${r.vuong.length ? ` Chưa làm được ${r.vuong.length} bài: ${r.vuong.slice(0, 5).join(" ")}${r.vuong.length > 5 ? " …" : ""}` : ""}` });
+    } catch (e) {
+      setBao({ ok: false, chu: e instanceof Error ? e.message : "Chưa lưu được." });
     } finally {
       router.refresh();
     }
@@ -135,6 +150,11 @@ export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
             </select>
           )}
           <NutNhac />
+          {duocSua && kho.kenh.length > 0 && ["lich", "bai", "y-tuong", "kpi"].includes(tab) && (
+            <button type="button" onClick={() => setNhap(true)} className={NUT_PHU}>
+              Nhập từ Excel
+            </button>
+          )}
           {duocSua && kho.kenh.length > 0 && (
             <button type="button" onClick={() => moMoi()} className={NUT_CHINH}>
               Soạn bài
@@ -162,8 +182,9 @@ export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
       </div>
 
       {tab === "lich" && <LichDang kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} moMoi={moMoi} lam={lam} />}
-      {tab === "can-lam" && <CanLam kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} lam={lam} />}
-      {tab === "bai" && <TatCaBai kho={kho} bai={bai} bay={bay} mo={moBai} />}
+      {tab === "can-lam" && <CanLam kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} lam={lam} loat={lamLoat} />}
+      {tab === "bai" && <TatCaBai kho={kho} bai={bai} bay={bay} anDi={tom.anDi} locKenh={locKenh} duocSua={duocSua} mo={moBai} loat={lamLoat} />}
+      {tab === "kpi" && <KpiDang kho={kho} tom={tom} bay={bay} locKenh={locKenh} duocSua={duocSua} xong={xong} mo={moBai} moMoi={(k, t) => setSoan(baiTrong(kho, k, t))} />}
       {tab === "y-tuong" && (
         <YTuongDang
           kho={kho}
@@ -188,6 +209,19 @@ export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
       {tab === "tai-khoan" && <TaiKhoanDang kho={kho} locKenh={locKenh} duocSua={duocSua} xong={xong} />}
       {tab === "thanh-vien" && <ThanhVienDang kho={kho} duocSua={duocSua} xong={xong} />}
 
+      {nhap && (
+        <NhapLoat
+          kho={kho}
+          bay={bay}
+          locKenh={locKenh}
+          dong={() => setNhap(false)}
+          xong={(chu) => {
+            setNhap(false);
+            setBao({ ok: true, chu });
+            router.refresh();
+          }}
+        />
+      )}
       {soan && (
         <SoanBai
           key={soan.id ?? "moi"}
@@ -238,15 +272,50 @@ function NutNhac() {
   );
 }
 
-function TatCaBai({ kho, bai, bay, mo }: { kho: KhoDang; bai: Bai[]; bay: number; mo: (b: Bai) => void }) {
+type TatCa = { kho: KhoDang; bai: Bai[]; bay: number; anDi: number; locKenh: string; duocSua: boolean; mo: (b: Bai) => void; loat: (viec: "gui-duyet" | "xep-lich", ds: Bai[]) => Promise<void> };
+function TatCaBai({ kho, bai: baiGan, bay, anDi, locKenh, duocSua, mo, loat }: TatCa) {
+  const [cu, setCu] = useState<Bai[] | null>(null);
+  const [hien, setHien] = useState(100);
+  const [chon, setChon] = useState<Set<string>>(new Set());
+  const [ban, setBan] = useState(false);
+  const coRoi = new Set(baiGan.map((b) => b.id));
+  const bai = cu ? [...baiGan, ...cu.filter((b) => !coRoi.has(b.id) && !kho.bai.some((x) => x.id === b.id) && (!locKenh || b.kenh === locKenh))] : baiGan;
   const [loc, setLoc] = useState<TinhTrang | "">("");
   const [tim, setTim] = useState("");
   const tenKenh = new Map(kho.kenh.map((k) => [k.id, k]));
   const ds = bai
     .filter((b) => (!loc || tinhTrang(b, bay) === loc) && `${b.tieuDe} ${b.noiDung}`.toLocaleLowerCase("vi").includes(tim.trim().toLocaleLowerCase("vi")))
     .sort((a, b) => (b.lich ?? Infinity) - (a.lich ?? Infinity) || b.sua - a.sua);
+  const chonDuoc = (b: Bai) => duocSua && !b.dich.some((d) => d.dangLuc) && (b.trangThai === "nhap" || b.trangThai === "can-sua" || b.lich == null);
+  const daChon = ds.filter((b) => chon.has(b.id) && chonDuoc(b));
+  const coTheChon = ds.filter(chonDuoc);
+  const chay = async (viec: "gui-duyet" | "xep-lich", l: Bai[]) => {
+    setBan(true);
+    await loat(viec, l);
+    setChon(new Set());
+    setBan(false);
+  };
+  const chuaXep = daChon.filter((b) => b.lich == null);
+  const chuaGui = daChon.filter((b) => b.trangThai === "nhap" || b.trangThai === "can-sua");
   return (
     <>
+      {coTheChon.length > 0 && (
+        <div className="mb-3 flex min-h-10 flex-wrap items-center gap-3">
+          <button type="button" onClick={() => setChon(new Set(daChon.length === coTheChon.length ? [] : coTheChon.map((b) => b.id)))} className="text-[14px] font-semibold text-nhan hover:underline">
+            {daChon.length === coTheChon.length ? "Bỏ chọn" : `Chọn ${coTheChon.length} bài chưa xong`}
+          </button>
+          {chuaXep.length > 0 && (
+            <button type="button" disabled={ban} onClick={() => void chay("xep-lich", chuaXep)} className={NUT_PHU}>
+              Xếp {chuaXep.length} bài vào khung trống
+            </button>
+          )}
+          {chuaGui.length > 0 && (
+            <button type="button" disabled={ban} onClick={() => void chay("gui-duyet", chuaGui)} className={NUT_PHU}>
+              Gửi duyệt {chuaGui.length} bài
+            </button>
+          )}
+        </div>
+      )}
       <div className="mb-3 flex flex-wrap gap-2">
         <input type="search" aria-label="Tìm bài" value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm theo tiêu đề, nội dung…" className="h-10 min-w-0 flex-1 rounded-full bg-lop px-4 outline-none focus:bg-white" />
         <select aria-label="Lọc theo trạng thái" value={loc} onChange={(e) => setLoc(e.target.value as TinhTrang | "")} className="h-10 rounded-full bg-lop px-4 text-[14px] font-semibold text-chu-phu">
@@ -260,9 +329,23 @@ function TatCaBai({ kho, bai, bay, mo }: { kho: KhoDang; bai: Bai[]; bay: number
       </div>
       {ds.length ? (
         <ul className="ds-ios rounded-xl bg-the">
-          {ds.map((b) => (
-            <li key={b.id}>
-              <button type="button" onClick={() => mo(b)} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-nen-phu">
+          {ds.slice(0, hien).map((b) => (
+            <li key={b.id} className="flex items-center">
+              {chonDuoc(b) && (
+                <input
+                  type="checkbox"
+                  aria-label={`Chọn ${b.tieuDe}`}
+                  checked={chon.has(b.id)}
+                  onChange={(e) => {
+                    const s = new Set(chon);
+                    if (e.target.checked) s.add(b.id);
+                    else s.delete(b.id);
+                    setChon(s);
+                  }}
+                  className="ml-4 h-5 w-5 shrink-0"
+                />
+              )}
+              <button type="button" onClick={() => mo(b)} className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-nen-phu">
                 <span className="h-9 w-1 shrink-0 rounded-full" style={{ background: tenKenh.get(b.kenh)?.mau }} />
                 <span className="min-w-0 flex-1 basis-52">
                   <span className="block truncate font-semibold">{b.tieuDe}</span>
@@ -283,6 +366,18 @@ function TatCaBai({ kho, bai, bay, mo }: { kho: KhoDang; bai: Bai[]; bay: number
       ) : (
         <p className="rounded-xl border border-dashed border-vien-ro p-8 text-center text-chu-phu">{bai.length ? "Không có bài nào khớp bộ lọc." : "Chưa có bài nào. Bấm Soạn bài để bắt đầu."}</p>
       )}
+      <div className="mt-4 flex flex-wrap justify-center gap-3">
+        {ds.length > hien && (
+          <button type="button" onClick={() => setHien(hien + 200)} className={NUT_PHU}>
+            Xem thêm {ds.length - hien} bài
+          </button>
+        )}
+        {anDi > 0 && !cu && (
+          <button type="button" disabled={ban} onClick={() => goi("het-bai", {}).then((r) => setCu(r.dsBai ?? []), () => setCu(null))} className={NUT_PHU}>
+            Xem cả {anDi} bài đăng xong từ lâu
+          </button>
+        )}
+      </div>
     </>
   );
 }

@@ -74,10 +74,15 @@ export type Bai = {
   trangThai: TrangThai;
   gopY: string | null;
   nhatKy: DongNhatKy[];
+  maNgoai?: string | null; // mã video bên dây chuyền: gửi lại cùng mã thì thay bản cũ, không tạo bài mới
   tao: number;
   sua: number;
 };
-export type KhoDang = { kenh: Kenh[]; bai: Bai[]; tep: TepDang[]; taiKhoan: TaiKhoan[]; thanhVien: ThanhVien[]; yTuong: YTuong[]; giong: GiongDoc[]; phatAm: PhatAm[] };
+export type KhoDang = { kenh: Kenh[]; bai: Bai[]; tep: TepDang[]; taiKhoan: TaiKhoan[]; thanhVien: ThanhVien[]; yTuong: YTuong[]; giong: GiongDoc[]; phatAm: PhatAm[]; kpi: Kpi; tuDon: number | null };
+// KPI tính theo số video: một video đăng lên nhiều nền tảng vẫn là một. kenh: chỉ tiêu riêng; kênh không ghi thì chia đều phần còn lại.
+export type Kpi = { tuNgay: string; mucTieu: number; kenh: Record<string, number> };
+// Phần tính sẵn trên máy chủ từ toàn bộ bài (trang chỉ nhận bài gần đây cho nhẹ)
+export type TomTat = { daDang: Record<string, number>; gan30: Record<string, number>; anDi: number };
 
 export const DUOI_VIDEO = ["mp4", "mov", "webm"];
 export const DUOI_ANH = ["jpg", "jpeg", "png", "webp"];
@@ -131,6 +136,15 @@ export function luuYVideo(t: TepDang | undefined, nen: Nen[]): string[] {
   return l;
 }
 
+// Nền tảng chọn sẵn: các tài khoản đang chạy của kênh; kênh chưa gán tài khoản nào thì chọn cả bốn
+export const nenCua = (kho: Pick<KhoDang, "taiKhoan">, kenh: string): Nen[] => {
+  const co = DS_NEN.filter((n) => kho.taiKhoan.some((t) => t.kenh === kenh && t.nen === n && !t.tamDung));
+  return co.length ? co : [...DS_NEN];
+};
+export const dichMoi = (nen: Nen): Dich => ({ nen, noiDung: null, t: null, dangLuc: null, link: null, so: null });
+export const boDau = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/\s+/g, " ").trim();
+export const dangDauTien = (b: Bai) => b.dich.reduce<number | null>((m, d) => (d.dangLuc && (m == null || d.dangLuc < m) ? d.dangLuc : m), null);
+
 // ---- Giờ Việt Nam (UTC+7, không đổi giờ mùa) ----
 const VN = 7 * 3600;
 const hai = (n: number) => String(n).padStart(2, "0");
@@ -148,15 +162,57 @@ export const ngayGioGon = (t: number) => {
   return `${hai(d.getUTCHours())}:${hai(d.getUTCMinutes())} · ${TEN_THU[d.getUTCDay()]} ${gonNgay(ngayCua(t))}`;
 };
 
-// Khung giờ trống gần nhất của kênh; null khi kênh chưa đặt khung giờ hoặc 60 ngày tới đã kín
-export function khungTrong(k: Kenh, bai: Bai[], bay: number, tru?: string): number | null {
-  const ban = new Set(bai.filter((b) => b.kenh === k.id && b.id !== tru).map((b) => b.lich));
-  for (let i = 0, ngay = ngayCua(bay); i < 60; i++, ngay = congNgay(ngay, 1)) {
-    const gio = k.khungGio.filter((x) => x.thu.includes(thuCua(ngay))).map((x) => x.gio).sort();
-    for (const g of gio) {
+export const gioTrongNgay = (k: Kenh, ngay: string) => [...new Set(k.khungGio.filter((x) => x.thu.includes(thuCua(ngay))).map((x) => x.gio))].sort();
+export const gioDaCo = (kenh: string, bai: Bai[], tru?: string) => new Set(bai.filter((b) => b.kenh === kenh && b.id !== tru && b.lich != null).map((b) => b.lich!));
+
+// Khung giờ trống gần nhất của kênh; null khi kênh chưa đặt khung giờ hoặc 180 ngày tới đã kín.
+// Xếp nhiều bài liền nhau thì truyền cùng một tập ban và thêm giờ vừa lấy vào đó.
+export function khungKe(k: Kenh, ban: Set<number>, bay: number): number | null {
+  if (!k.khungGio.length) return null;
+  for (let i = 0, ngay = ngayCua(bay); i < 180; i++, ngay = congNgay(ngay, 1))
+    for (const g of gioTrongNgay(k, ngay)) {
       const t = tuNgayGio(ngay, g);
       if (t > bay && !ban.has(t)) return t;
     }
-  }
   return null;
+}
+export const khungTrong = (k: Kenh, bai: Bai[], bay: number, tru?: string) => khungKe(k, gioDaCo(k.id, bai, tru), bay);
+
+// Lịch khung giờ của kênh trong soNgay ngày tới, kèm bài đang nằm ở từng khung (null là còn trống)
+export const lichKhung = (k: Kenh, bai: Bai[], bay: number, soNgay: number) => {
+  const theoGio = new Map(bai.filter((b) => b.kenh === k.id && b.lich != null).map((b) => [b.lich!, b]));
+  return Array.from({ length: soNgay }, (_, i) => congNgay(ngayCua(bay), i)).map((ngay) => ({
+    ngay,
+    khung: gioTrongNgay(k, ngay).map((g) => tuNgayGio(ngay, g)).filter((t) => t > bay || theoGio.has(t)).map((t) => ({ t, bai: theoGio.get(t) ?? null })),
+  }));
+};
+
+// ---- KPI ----
+export function tinhKpi(kpi: Kpi, dsKenh: Kenh[], tom: TomTat, bay: number) {
+  const nay = ngayCua(bay);
+  const den = `${Number(kpi.tuNgay.slice(0, 4)) + 1}${kpi.tuNgay.slice(4)}`;
+  const cach = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+  const tong = cach(kpi.tuNgay, den);
+  const qua = Math.min(tong, Math.max(0, cach(kpi.tuNgay, nay)));
+  const con = tong - qua;
+  const rieng = dsKenh.filter((k) => kpi.kenh[k.id] != null);
+  const chung = dsKenh.length - rieng.length;
+  const conLai = Math.max(0, kpi.mucTieu - rieng.reduce((s, k) => s + kpi.kenh[k.id], 0));
+  let le = chung ? conLai % chung : 0;
+  const dong = dsKenh.map((k) => {
+    const mucTieu = kpi.kenh[k.id] ?? Math.floor(conLai / chung) + (le-- > 0 ? 1 : 0);
+    const daDang = tom.daDang[k.id] ?? 0;
+    return {
+      k,
+      mucTieu,
+      daDang,
+      canToiNay: Math.floor((mucTieu * qua) / tong),
+      canMoiTuan: con ? (Math.max(0, mucTieu - daDang) * 7) / con : 0,
+      khungMoiTuan: k.khungGio.reduce((s, x) => s + x.thu.length, 0),
+    };
+  });
+  const cong = (f: (d: (typeof dong)[number]) => number) => dong.reduce((s, d) => s + f(d), 0);
+  const nhip30 = Object.values(tom.gan30).reduce((s, n) => s + n, 0) / 30;
+  const daDang = cong((d) => d.daDang);
+  return { dong, den: congNgay(den, -1), con, qua, daDang, chiTieu: cong((d) => d.mucTieu), canToiNay: Math.floor((kpi.mucTieu * qua) / tong), canMoiTuan: con ? (Math.max(0, kpi.mucTieu - daDang) * 7) / con : 0, khungMoiTuan: cong((d) => d.khungMoiTuan), nhipMoiTuan: nhip30 * 7, duBao: Math.round(daDang + nhip30 * con) };
 }

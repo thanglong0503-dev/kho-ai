@@ -1,5 +1,5 @@
 import {
-  LoiDang, capNhatYoutube, danhDauDang, doiCot, doiGio, duyetBai, luuBai, luuGiong, luuKenh, luuPhatAm, luuSo, luuTaiKhoan, luuThanhVien, luuYTuong,
+  LoiDang, capNhatYoutube, datTuDon, docHetBai, lamLoat, luuKpi, nhapLoat, danhDauDang, doiCot, doiGio, duyetBai, luuBai, luuGiong, luuKenh, luuPhatAm, luuSo, luuTaiKhoan, luuThanhVien, luuYTuong,
   suaTep, taoTieng, xoaBai, xoaGiong, xoaKenh, xoaTaiKhoan, xoaTep, xoaThanhVien, xoaYTuong,
 } from "@/lib/dang-bai";
 import { LoiNgoai, tinhHinhEleven } from "@/lib/dang-bai-ngoai";
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const tra = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
   if (!tuCungTrang(req)) return tra({ loi: "Yêu cầu không hợp lệ." }, 403);
   if ((await docPhien(cookieTuHeader(req))) !== "sua") return tra({ loi: "Tài khoản này chỉ được xem." }, 403);
-  if (Number(req.headers.get("content-length") ?? 0) > 1024 * 1024) return tra({ loi: "Nội dung quá dài." }, 413);
+  if (Number(req.headers.get("content-length") ?? 0) > 3 * 1024 * 1024) return tra({ loi: "Nội dung quá dài." }, 413);
   const v = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!v) return tra({ loi: "Yêu cầu không hợp lệ." }, 400);
   try {
@@ -39,6 +39,11 @@ export async function POST(req: Request) {
       case "tao-tieng": return tra({ tep: await taoTieng(v) });
       case "luu-so": await luuSo(v); break;
       case "cap-nhat-youtube": return tra({ so: await capNhatYoutube() });
+      case "lam-loat": return tra({ loat: await lamLoat(v) });
+      case "nhap-loat": return tra({ nhap: await nhapLoat(v) });
+      case "luu-kpi": await luuKpi(v); break;
+      case "tu-don": await datTuDon(v.ngay); break;
+      case "het-bai": return tra({ dsBai: await docHetBai() });
       default: return tra({ loi: "Yêu cầu không hợp lệ." }, 400);
     }
     return tra({ ok: true });

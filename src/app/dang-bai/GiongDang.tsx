@@ -57,7 +57,7 @@ export function GiongDang({ kho, duocSua, xong }: { kho: KhoDang; duocSua: boole
               const mau = el?.ds.find((x) => x.voiceId === g.voiceId)?.ngheMau;
               const kenh = kho.kenh.filter((k) => k.giong === g.id);
               return (
-                <li key={g.id} className="flex flex-col rounded-xl bg-the p-4">
+                <li key={g.id} className="flex min-w-0 flex-col rounded-xl bg-the p-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="min-w-0 text-[17px] font-bold">{g.ten}</p>
                     <span className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${g.quyen === "chua-ro" ? "bg-[#fbeaea] text-[#c02f2f]" : "bg-[#e8f5ee] text-[#137a42]"}`}>{QUYEN_GIONG[g.quyen]}</span>

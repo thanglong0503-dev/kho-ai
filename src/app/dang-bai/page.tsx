@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { bay, docKho } from "@/lib/dang-bai";
+import { bay, docTrang } from "@/lib/dang-bai";
 import { BangDangBai } from "./BangDangBai";
 
 export const metadata: Metadata = { title: "Đăng bài" };
 
 async function NoiDung() {
   await connection();
-  return <BangDangBai kho={await docKho()} bayGio={bay()} />;
+  const { kho, tom } = await docTrang();
+  return <BangDangBai kho={kho} tom={tom} bayGio={bay()} />;
 }
 
 export default function TrangDangBai() {

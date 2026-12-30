@@ -37,9 +37,14 @@ export function KenhDang({ kho, duocSua, lam, xong }: { kho: KhoDang; duocSua: b
             <div className="mt-auto flex items-center justify-between pt-4 text-[13px] text-chu-phu">
               {kho.bai.filter((b) => b.kenh === k.id).length} bài
               {duocSua && (
+                <span className="flex gap-4">
+                  <button type="button" onClick={() => setSua({ ...k, id: undefined, ten: "", mau: MAU[kho.kenh.length % MAU.length] })} className="font-semibold text-nhan hover:underline">
+                    Nhân bản
+                  </button>
                 <button type="button" onClick={() => setSua(k)} className="font-semibold text-nhan hover:underline">
                   Sửa kênh
                 </button>
+                </span>
               )}
             </div>
           </li>
