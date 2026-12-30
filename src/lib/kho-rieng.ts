@@ -96,6 +96,14 @@ export async function ghiPhanTam(ma: string, tu: number, phan: Buffer) {
 
 export const xoaTepTam = (ma: string) => rm(duongTam(ma), { force: true });
 
+// Chuyển tệp vừa tải lên xong sang chỗ khác trong thư mục lưu trữ (mục Đăng bài giữ video riêng). Trả dung lượng, hoặc null nếu tệp thiếu phần
+export async function chuyenTepTam(ma: string, kichThuoc: number, den: string) {
+  const s = await stat(duongTam(ma)).catch(() => null);
+  if (!s || !s.size || s.size !== kichThuoc) return null;
+  await rename(duongTam(ma), den);
+  return s.size;
+}
+
 export async function luuTepTam(muc: Muc | "kpi", ten: string, ma: string, kichThuoc: number, moTa: string | null, thuMuc: string | null) {
   const s = await stat(duongTam(ma)).catch(() => null);
   if (!s || !s.size || s.size !== kichThuoc) return null;

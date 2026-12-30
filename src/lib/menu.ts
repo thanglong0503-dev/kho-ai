@@ -15,6 +15,7 @@ export const NHOM_MENU: NhomMenu[] = [
       { href: "/kpi-digital", ten: "KPI Digital", moTa: "AUM, NAV, khách hàng, tăng trưởng", bieuTuong: "dong-ho" },
       { href: "/radar", ten: "Radar đối thủ", moTa: "12 công ty chứng khoán đang làm gì", bieuTuong: "radar" },
       { href: "/bao-cao", ten: "Báo cáo", moTa: "Biểu đồ, bảng phí, dashboard HTML", bieuTuong: "bieu-do" },
+      { href: "/dang-bai", ten: "Đăng bài", moTa: "Lịch đăng, duyệt bài, video đa kênh", bieuTuong: "lich" },
       { href: "/digital-lab", ten: "Digital Lab", moTa: "Backtest chiến lược, rổ VN30", bieuTuong: "binh" },
     ],
   },

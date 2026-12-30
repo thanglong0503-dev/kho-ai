@@ -3,7 +3,7 @@ import { TOI_DA_MB } from "@/lib/hien-tep";
 
 const PHAN = 4 * 1024 * 1024;
 const THU_LAI = 3;
-type NoiLuu = { muc: string; moTa: string; thuMuc: string };
+type NoiLuu = Record<string, string | number | null>;
 
 class LoiMayChu extends Error {}
 
@@ -25,7 +25,7 @@ async function gui(url: string, init: RequestInit) {
 }
 
 // Trả về số tệp đã lưu; tienDo nhận phần trăm của cả lượt. Lỗi thì ném ra lời báo tiếng Việt.
-export async function taiLen(ds: File[], noi: NoiLuu, tienDo: (phanTram: number) => void) {
+export async function taiLen(ds: File[], noi: NoiLuu, tienDo: (phanTram: number) => void, noiNhan = "/quan-ly/tai-len") {
   const rong = ds.find((t) => !t.size);
   if (rong) throw new Error(`Tệp "${rong.name}" đang trống.`);
   const qua = ds.find((t) => t.size > TOI_DA_MB * 1024 * 1024);
@@ -42,7 +42,7 @@ export async function taiLen(ds: File[], noi: NoiLuu, tienDo: (phanTram: number)
         xong += phan.size;
         tienDo(Math.min(99, Math.round((xong / tong) * 100)));
       }
-      await gui("/quan-ly/tai-len", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ma, ten: t.name, kichThuoc: t.size, ...noi }) });
+      await gui(noiNhan, { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ma, ten: t.name, kichThuoc: t.size, ...noi }) });
     } catch (e) {
       const chu = e instanceof Error ? e.message : "Tải lên chưa được, thử lại sau.";
       throw new Error(i ? `${chu} (Đã lưu ${i}/${ds.length} tệp trước đó.)` : chu);

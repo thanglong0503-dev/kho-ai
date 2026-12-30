@@ -1,0 +1,112 @@
+"use client";
+import { useState } from "react";
+import { NEN, chuDich, denGio, gioDich, ngayGioGon, type Bai, type Dich, type KhoDang } from "@/lib/dang-bai-chung";
+import { DauNen, NUT_CHINH, NUT_PHU, NutChep, O_NHAP, type LamViec } from "./chung";
+
+type Props = { kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec };
+
+export function CanLam({ kho, bai, bay, duocSua, mo, lam }: Props) {
+  const den = bai.flatMap((b) => b.dich.filter((d) => denGio(b, d, bay)).map((d) => ({ b, d }))).sort((x, y) => gioDich(x.b, x.d)! - gioDich(y.b, y.d)!);
+  const cho = bai.filter((b) => b.trangThai === "cho-duyet").sort((a, b) => (a.lich ?? 0) - (b.lich ?? 0));
+  const tenKenh = (b: Bai) => kho.kenh.find((k) => k.id === b.kenh)?.ten;
+  const trong = "rounded-xl border border-dashed border-vien-ro p-6 text-center text-[14px] text-chu-phu";
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-2">
+      <section>
+        <h2 className="mb-3 text-lg font-bold">Tới giờ đăng ({den.length})</h2>
+        {den.length ? (
+          <ul className="space-y-3">
+            {den.map(({ b, d }) => (
+              <TheDang key={`${b.id}/${d.nen}`} b={b} d={d} kho={kho} kenh={tenKenh(b)} duocSua={duocSua} lam={lam} />
+            ))}
+          </ul>
+        ) : (
+          <p className={trong}>Chưa có bài nào tới giờ.</p>
+        )}
+      </section>
+      <section>
+        <h2 className="mb-3 text-lg font-bold">Chờ duyệt ({cho.length})</h2>
+        {cho.length ? (
+          <ul className="ds-ios rounded-xl bg-the">
+            {cho.map((b) => (
+              <li key={b.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                <div className="min-w-0 flex-1 basis-48">
+                  <p className="font-semibold">{b.tieuDe}</p>
+                  <p className="text-[13px] text-chu-phu">
+                    {tenKenh(b)}
+                    {b.lich != null && ` · ${ngayGioGon(b.lich)}`}
+                    {b.lich != null && b.lich <= bay && <strong className="text-cam-dam"> · đã quá giờ</strong>}
+                  </p>
+                  <span className="mt-1.5 flex gap-1">
+                    {b.dich.map((x) => (
+                      <DauNen key={x.nen} nen={x.nen} />
+                    ))}
+                  </span>
+                </div>
+                <button type="button" onClick={() => mo(b)} className={NUT_CHINH}>
+                  Xem và duyệt
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={trong}>Không có bài nào chờ duyệt.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function TheDang({ b, d, kho, kenh, duocSua, lam }: { b: Bai; d: Dich; kho: KhoDang; kenh?: string; duocSua: boolean; lam: LamViec }) {
+  const [link, setLink] = useState("");
+  const [ban, setBan] = useState(false);
+  const n = NEN[d.nen];
+  const tk = kho.taiKhoan.find((t) => t.kenh === b.kenh && t.nen === d.nen);
+  const lo = kho.thanhVien.find((x) => x.id === tk?.phuTrach);
+  const video = kho.tep.find((t) => t.id === b.video);
+  const bia = kho.tep.find((t) => t.id === b.bia);
+  return (
+    <li className="rounded-xl bg-the p-4">
+      <p className="text-[13px] font-semibold text-cam-dam">
+        {n.ten} · {ngayGioGon(gioDich(b, d)!)}
+      </p>
+      <p className="mt-0.5 font-bold">{b.tieuDe}</p>
+      <p className="text-[13px] text-chu-phu">{[kenh, tk && `đăng vào ${tk.ten}`, lo && `${lo.ten} phụ trách`].filter(Boolean).join(" · ")}</p>
+      {tk?.tamDung && <p className="mt-1 text-[13px] font-semibold text-[#a52727]">Tài khoản này đang tạm dừng, kiểm tra trước khi đăng.</p>}
+      <p className="mt-2 max-h-28 overflow-y-auto rounded-lg bg-nen-phu p-3 text-[13px] whitespace-pre-wrap">{chuDich(b, d)}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {video && (
+          <a href={`/dang-bai/tep/${video.id}?tai`} className={NUT_PHU}>
+            Tải video
+          </a>
+        )}
+        {bia && (
+          <a href={`/dang-bai/tep/${bia.id}?tai`} className={NUT_PHU}>
+            Tải ảnh bìa
+          </a>
+        )}
+        {d.nen === "youtube" && <NutChep chu={b.tieuDe} nhan="Chép tiêu đề" />}
+        <NutChep chu={chuDich(b, d)} nhan="Chép nội dung" />
+        <a href={(d.nen === "instagram" && tk?.link) || n.mo} target="_blank" rel="noopener noreferrer" className={NUT_PHU}>
+          Mở {n.ten.split(" ")[0]}
+        </a>
+      </div>
+      {duocSua && (
+        <form
+          className="mt-3 flex flex-wrap gap-2 border-t border-vien pt-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBan(true);
+            await lam("da-dang", { id: b.id, v: b.v, nen: d.nen, xong: true, link }, `Đã ghi nhận "${b.tieuDe}" đăng trên ${n.ten}.`);
+            setBan(false);
+          }}
+        >
+          <input type="url" aria-label="Link bài đã đăng" value={link} onChange={(e) => setLink(e.target.value)} placeholder="Dán link bài đã đăng (nếu có)" className={`${O_NHAP} min-w-0 flex-1 basis-52`} />
+          <button type="submit" disabled={ban} className={NUT_CHINH}>
+            Đã đăng xong
+          </button>
+        </form>
+      )}
+    </li>
+  );
+}

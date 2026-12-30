@@ -1,0 +1,288 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useDuocSua } from "@/components/ChiNguoiSua";
+import { ThanhChon } from "@/components/ThanhChon";
+import { NEN, NHAN, denGio, gioDich, laAnh, laVideo, ngayGioGon, tinhTrang, type Bai, type KhoDang, type TinhTrang } from "@/lib/dang-bai-chung";
+import { ChonToi, DauNen, NUT_CHINH, NUT_PHU, Nhan, goi, useToi, type LamViec } from "./chung";
+import { CanLam } from "./CanLam";
+import { GiongDang } from "./GiongDang";
+import { KenhDang } from "./KenhDang";
+import { KhoVideo } from "./KhoVideo";
+import { LichDang } from "./LichDang";
+import { SoLieuDang } from "./SoLieuDang";
+import { TaiKhoanDang } from "./TaiKhoanDang";
+import { ThanhVienDang } from "./ThanhVienDang";
+import { YTuongDang } from "./YTuongDang";
+import { SoanBai, baiTrong, type BaiSoan } from "./SoanBai";
+
+const NHOM = [
+  { ten: "Nội dung", muc: [["lich", "Lịch"], ["can-lam", "Cần làm"], ["bai", "Tất cả bài"], ["y-tuong", "Ý tưởng"]] },
+  { ten: "Kho", muc: [["media", "Media"], ["giong", "Giọng"]] },
+  { ten: "Theo dõi", muc: [["so-lieu", "Số liệu"]] },
+  { ten: "Thiết lập", muc: [["kenh", "Kênh"], ["tai-khoan", "Tài khoản"], ["thanh-vien", "Thành viên"]] },
+] as const;
+type Tab = (typeof NHOM)[number]["muc"][number][0];
+const DS_TAB = NHOM.flatMap((n) => n.muc.map(([ma, ten]) => ({ ma: ma as Tab, ten })));
+// Phần đang xem nằm trên địa chỉ (#media): tải lại trang hay bấm Quay lại vẫn đúng chỗ, gửi link cho đồng nghiệp được
+const ngheDiaChi = (f: () => void) => {
+  const ten = ["hashchange", "popstate", "doi-muc"];
+  for (const t of ten) window.addEventListener(t, f);
+  return () => {
+    for (const t of ten) window.removeEventListener(t, f);
+  };
+};
+const useTab = () => {
+  const h = useSyncExternalStore(ngheDiaChi, () => location.hash.slice(1), () => "");
+  return DS_TAB.find((x) => x.ma === h)?.ma ?? "lich";
+};
+const doiTab = (t: Tab) => {
+  // Phải qua history.pushState để Next biết địa chỉ mới; gán location.hash thì router.refresh() sẽ kéo về mục cũ
+  if (location.hash !== `#${t}`) window.history.pushState(null, "", `#${t}`);
+  window.dispatchEvent(new Event("doi-muc"));
+};
+
+export function BangDangBai({ kho, bayGio }: { kho: KhoDang; bayGio: number }) {
+  const router = useRouter();
+  const duocSua = useDuocSua();
+  const tab = useTab();
+  const toi = useToi();
+  const [locKenh, setLocKenh] = useState("");
+  const [soan, setSoan] = useState<BaiSoan | null>(null);
+  const [bao, setBao] = useState<{ ok: boolean; chu: string } | null>(null);
+  // Giờ hiện tại nhích mỗi 20 giây để bài tới giờ tự hiện lên, không cần tải lại
+  const [bay, setBay] = useState(bayGio);
+  useEffect(() => {
+    const h = setInterval(() => setBay(Math.floor(Date.now() / 1000)), 20_000);
+    // Mỗi phút lấy lại dữ liệu để thấy bài đồng nghiệp vừa sửa hoặc duyệt
+    const l = setInterval(() => document.visibilityState === "visible" && router.refresh(), 60_000);
+    return () => {
+      clearInterval(h);
+      clearInterval(l);
+    };
+  }, [router]);
+
+  useNhacGio(kho, bay);
+
+  const lam: LamViec = async (viec, v, xong) => {
+    try {
+      await goi(viec, v);
+      setBao(xong ? { ok: true, chu: xong } : null);
+      return true;
+    } catch (e) {
+      setBao({ ok: false, chu: e instanceof Error ? e.message : "Chưa lưu được." });
+      return false;
+    } finally {
+      router.refresh();
+    }
+  };
+
+  const bai = locKenh ? kho.bai.filter((b) => b.kenh === locKenh) : kho.bai;
+  const soCanLam = bai.reduce((s, b) => s + (b.trangThai === "cho-duyet" ? 1 : b.dich.filter((d) => denGio(b, d, bay)).length), 0);
+  const moBai = (b: Bai) => setSoan(b);
+  const moMoi = (lich: number | null = null) => setSoan(baiTrong(kho, locKenh || kho.kenh[0]?.id || "", lich));
+  const xong = () => router.refresh();
+  const soTab: Partial<Record<Tab, number>> = {
+    "can-lam": soCanLam,
+    bai: bai.length,
+    "y-tuong": kho.yTuong.filter((y) => y.cot !== "xong" && (!locKenh || y.kenh === locKenh)).length,
+    media: kho.tep.length,
+    giong: kho.giong.length,
+    kenh: kho.kenh.length,
+    "tai-khoan": kho.taiKhoan.length,
+    "thanh-vien": kho.thanhVien.length,
+  };
+
+  return (
+    <div className="lg:grid lg:grid-cols-[176px_minmax(0,1fr)] lg:gap-7">
+      <nav aria-label="Phần của mục Đăng bài" className="sticky top-24 hidden self-start lg:block">
+        {NHOM.map((n) => (
+          <div key={n.ten} className="mb-4">
+            <p className="mb-1 px-3 text-[12px] font-semibold text-chu-phu">{n.ten}</p>
+            {n.muc.map(([ma, ten]) => (
+              <a
+                key={ma}
+                href={`#${ma}`}
+                onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                  e.preventDefault();
+                  doiTab(ma);
+                }}
+                aria-current={tab === ma ? "page" : undefined} className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] font-semibold ${tab === ma ? "bg-nhan-nhat text-nhan" : "hover:bg-lop"}`}>
+                {ten}
+                {soTab[ma] != null && <span className={`so text-[13px] ${ma === "can-lam" && soCanLam ? "rounded-full bg-cam-dam px-1.5 text-white" : "font-medium text-chu-phu"}`}>{soTab[ma]}</span>}
+              </a>
+            ))}
+          </div>
+        ))}
+        {duocSua && kho.thanhVien.length > 0 && <ChonToi kho={kho} />}
+      </nav>
+      <div className="min-w-0">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="max-w-full lg:hidden">
+          <ThanhChon<Tab> nhan="Phần của mục Đăng bài" chon={tab} doi={doiTab} ds={DS_TAB.map((x) => ({ ...x, so: soTab[x.ma] }))} />
+        </div>
+        <h2 className="hidden text-xl font-bold lg:block">{DS_TAB.find((x) => x.ma === tab)?.ten}</h2>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {!["kenh", "thanh-vien", "giong"].includes(tab) && (
+            <select aria-label="Lọc theo kênh" value={locKenh} onChange={(e) => setLocKenh(e.target.value)} className="h-10 max-w-52 rounded-full bg-lop px-4 text-[14px] font-semibold text-chu-phu">
+              <option value="">Tất cả kênh</option>
+              {kho.kenh.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.ten}
+                </option>
+              ))}
+            </select>
+          )}
+          <NutNhac />
+          {duocSua && kho.kenh.length > 0 && (
+            <button type="button" onClick={() => moMoi()} className={NUT_CHINH}>
+              Soạn bài
+            </button>
+          )}
+        </div>
+      </div>
+
+      {duocSua && kho.thanhVien.length > 0 && (
+        <div className="mb-4 max-w-60 lg:hidden">
+          <ChonToi kho={kho} />
+        </div>
+      )}
+      {duocSua && kho.thanhVien.length > 0 && !kho.thanhVien.some((x) => x.id === toi) && <p className="mb-4 rounded-lg bg-cam-nen px-4 py-3 text-[14px] text-cam-dam">Chọn tên của bạn ở ô Bạn là để nhật ký ghi đúng người soạn, người duyệt.</p>}
+
+      <div role="status" aria-live="polite">
+        {bao && (
+          <p className={`mb-4 flex items-start justify-between gap-3 rounded-lg px-4 py-3 text-[14px] ${bao.ok ? "bg-[#e8f5ee] text-[#137a42]" : "bg-[#fbeaea] text-[#a52727]"}`}>
+            {bao.chu}
+            <button type="button" onClick={() => setBao(null)} className="shrink-0 font-semibold underline">
+              Ẩn
+            </button>
+          </p>
+        )}
+      </div>
+
+      {tab === "lich" && <LichDang kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} moMoi={moMoi} lam={lam} />}
+      {tab === "can-lam" && <CanLam kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} lam={lam} />}
+      {tab === "bai" && <TatCaBai kho={kho} bai={bai} bay={bay} mo={moBai} />}
+      {tab === "y-tuong" && (
+        <YTuongDang
+          kho={kho}
+          locKenh={locKenh}
+          duocSua={duocSua}
+          lam={lam}
+          xong={xong}
+          moBai={(id) => {
+            const b = kho.bai.find((x) => x.id === id);
+            if (b) moBai(b);
+          }}
+          soanTu={(y) => {
+            const tep = kho.tep.find((t) => t.id === y.tep);
+            setSoan({ ...baiTrong(kho, y.kenh || locKenh || kho.kenh[0]?.id || "", null), yTuong: y.id, tieuDe: y.ten, noiDung: y.noiDung, video: tep && laVideo(tep) ? tep.id : null, bia: tep && laAnh(tep) ? tep.id : null });
+          }}
+        />
+      )}
+      {tab === "media" && <KhoVideo kho={kho} locKenh={locKenh} duocSua={duocSua} lam={lam} xong={xong} />}
+      {tab === "giong" && <GiongDang kho={kho} duocSua={duocSua} xong={xong} />}
+      {tab === "so-lieu" && <SoLieuDang kho={kho} bai={bai} bay={bay} duocSua={duocSua} xong={xong} />}
+      {tab === "kenh" && <KenhDang kho={kho} duocSua={duocSua} lam={lam} xong={xong} />}
+      {tab === "tai-khoan" && <TaiKhoanDang kho={kho} locKenh={locKenh} duocSua={duocSua} xong={xong} />}
+      {tab === "thanh-vien" && <ThanhVienDang kho={kho} duocSua={duocSua} xong={xong} />}
+
+      {soan && (
+        <SoanBai
+          key={soan.id ?? "moi"}
+          goc={soan}
+          kho={kho}
+          bay={bay}
+          duocSua={duocSua}
+          dong={() => setSoan(null)}
+          nhanBan={(b) => setSoan({ ...b, id: undefined })}
+          xong={(chu) => {
+            setSoan(null);
+            setBao({ ok: true, chu });
+            router.refresh();
+          }}
+        />
+      )}
+      </div>
+    </div>
+  );
+}
+
+// Báo của trình duyệt khi có bài tới giờ (chỉ khi trang Đăng bài đang mở)
+function useNhacGio(kho: KhoDang, bay: number) {
+  const daBao = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const den = kho.bai.flatMap((b) => b.dich.filter((d) => denGio(b, d, bay)).map((d) => ({ khoa: `${b.id}/${d.nen}/${gioDich(b, d)}`, b, d })));
+    const cu = daBao.current;
+    daBao.current = new Set(den.map((x) => x.khoa));
+    // Lần đầu mở trang thì chỉ ghi nhớ, không báo dồn các bài đã trễ
+    if (!cu || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    for (const x of den) {
+      if (cu.has(x.khoa)) continue;
+      try {
+        new Notification(`Tới giờ đăng ${NEN[x.d.nen].ten}`, { body: x.b.tieuDe, tag: x.khoa });
+      } catch {
+        // Điện thoại Android không cho tạo thông báo kiểu này; danh sách Cần làm vẫn hiện
+      }
+    }
+  }, [kho, bay]);
+}
+function NutNhac() {
+  const [quyen, setQuyen] = useState(() => (typeof Notification === "undefined" ? "khong" : Notification.permission));
+  if (quyen !== "default") return null;
+  return (
+    <button type="button" onClick={async () => setQuyen(await Notification.requestPermission())} className={NUT_PHU} title="Trình duyệt báo khi có bài tới giờ, trong lúc trang này đang mở">
+      Bật nhắc giờ
+    </button>
+  );
+}
+
+function TatCaBai({ kho, bai, bay, mo }: { kho: KhoDang; bai: Bai[]; bay: number; mo: (b: Bai) => void }) {
+  const [loc, setLoc] = useState<TinhTrang | "">("");
+  const [tim, setTim] = useState("");
+  const tenKenh = new Map(kho.kenh.map((k) => [k.id, k]));
+  const ds = bai
+    .filter((b) => (!loc || tinhTrang(b, bay) === loc) && `${b.tieuDe} ${b.noiDung}`.toLocaleLowerCase("vi").includes(tim.trim().toLocaleLowerCase("vi")))
+    .sort((a, b) => (b.lich ?? Infinity) - (a.lich ?? Infinity) || b.sua - a.sua);
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap gap-2">
+        <input type="search" aria-label="Tìm bài" value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm theo tiêu đề, nội dung…" className="h-10 min-w-0 flex-1 rounded-full bg-lop px-4 outline-none focus:bg-white" />
+        <select aria-label="Lọc theo trạng thái" value={loc} onChange={(e) => setLoc(e.target.value as TinhTrang | "")} className="h-10 rounded-full bg-lop px-4 text-[14px] font-semibold text-chu-phu">
+          <option value="">Mọi trạng thái</option>
+          {Object.entries(NHAN).map(([m, n]) => (
+            <option key={m} value={m}>
+              {n.ten}
+            </option>
+          ))}
+        </select>
+      </div>
+      {ds.length ? (
+        <ul className="ds-ios rounded-xl bg-the">
+          {ds.map((b) => (
+            <li key={b.id}>
+              <button type="button" onClick={() => mo(b)} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-nen-phu">
+                <span className="h-9 w-1 shrink-0 rounded-full" style={{ background: tenKenh.get(b.kenh)?.mau }} />
+                <span className="min-w-0 flex-1 basis-52">
+                  <span className="block truncate font-semibold">{b.tieuDe}</span>
+                  <span className="block truncate text-[13px] text-chu-phu">
+                    {tenKenh.get(b.kenh)?.ten} · {b.lich == null ? "Chưa xếp lịch" : ngayGioGon(b.lich)}
+                  </span>
+                </span>
+                <span className="flex gap-1">
+                  {b.dich.map((d) => (
+                    <DauNen key={d.nen} nen={d.nen} xong={!!d.dangLuc} />
+                  ))}
+                </span>
+                <Nhan bai={b} bay={bay} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-xl border border-dashed border-vien-ro p-8 text-center text-chu-phu">{bai.length ? "Không có bài nào khớp bộ lọc." : "Chưa có bài nào. Bấm Soạn bài để bắt đầu."}</p>
+      )}
+    </>
+  );
+}
