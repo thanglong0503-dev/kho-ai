@@ -3,6 +3,8 @@
 // - chỉ bài đang "chờ duyệt" mới duyệt được, và phải đúng phiên bản người duyệt đang xem;
 // - sửa nội dung sau khi duyệt thì bài quay về bản nháp; chỉ đổi giờ thì giữ nguyên trạng thái;
 // - chỉ bài đã duyệt mới đánh dấu đã đăng được;
+// - bài có câu kêu gọi mua bán hay hứa hẹn kết quả thì người duyệt phải xác nhận đã đọc, và không duyệt hàng loạt được;
+// - đang dừng khẩn cấp thì không ghi nhận đăng bài nào;
 // - danh sách thành viên có người duyệt thì phải chọn đúng một người trong số đó mới duyệt được.
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -12,6 +14,7 @@ import {
   CHU_DOC_TOI_DA, DS_COT, DS_NEN, DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, MODEL, NEN, QUYEN_GIONG, THONG_SO, boDau, congNgay, dangDauTien, daDangHet, dichMoi, doiPhatAm, gioDaCo, khungKe, laAnh, laLoaiMau, laVideo, loiBai, lichKhung, maKenhYoutube, maVideoYoutube, ngayCua, nenCua, tuNgayGio,
   type Bai, type Cot, type Dich, type GiongDoc, type Kenh, type KhoDang, type Nen, type QuyenGiong, type SoLieu, type TaiKhoan, type TepDang, type ThongSo, type TomTat,
 } from "@/lib/dang-bai-chung";
+import { canhBao, cauNang, lanDung, soatRuiRo, timTrung } from "@/lib/dang-bai-soat";
 import { LoiNgoai, docTiengEleven, soKenhYoutube, soVideoYoutube } from "@/lib/dang-bai-ngoai";
 
 const GOC = path.join(process.env.HUB_THU_MUC_LUU || path.join(process.cwd(), "du-lieu-luu"), "dang-bai");
@@ -25,7 +28,7 @@ const KENH_DAU: Kenh[] = [
   { id: "tui-tien", ten: "Kinh tế Túi Tiền", mau: "#1b7f5a", moTa: "Kinh tế gần với chi tiêu hằng ngày", ...KENH_TRONG, khungGio: [] },
 ];
 
-const TRONG = (): KhoDang => ({ kenh: structuredClone(KENH_DAU), bai: [], tep: [], taiKhoan: [], thanhVien: [], yTuong: [], giong: [], phatAm: [], kpi: { tuNgay: "2027-01-01", mucTieu: 2000, kenh: {} }, tuDon: null });
+const TRONG = (): KhoDang => ({ kenh: structuredClone(KENH_DAU), bai: [], tep: [], taiKhoan: [], thanhVien: [], yTuong: [], giong: [], phatAm: [], kpi: { tuNgay: "2027-01-01", mucTieu: 2000, kenh: {} }, tuDon: null, dungKhan: [] });
 
 export async function docKho(): Promise<KhoDang> {
   let chu: string;
@@ -220,19 +223,25 @@ export const doiGio = (v: Vao) =>
     ghiNhatKy(k, b, v, "Dời giờ đăng");
   });
 
+// Có người giữ quyền duyệt thì chỉ người đó duyệt bài và mở lại sau khi dừng khẩn cấp
+const canQuyenDuyet = (k: KhoDang, v: Vao, viec: string) => {
+  if (k.thanhVien.some((x) => x.duyet) && !nguoi(k, v)?.duyet) throw new LoiDang(`Chọn tên một người có quyền duyệt ở ô Bạn là, rồi ${viec}.`, 403);
+};
 export const duyetBai = (v: Vao) => sua((k) => duyetMot(k, v));
 function duyetMot(k: KhoDang, v: Vao) {
     const ok = v.ok === true;
     const b = timBai(k, v.id);
     dungBan(b, v.v);
-    if (k.thanhVien.some((x) => x.duyet) && !nguoi(k, v)?.duyet) throw new LoiDang("Chọn tên một người có quyền duyệt ở ô Bạn là, rồi duyệt lại.", 403);
+    canQuyenDuyet(k, v, "duyệt lại");
     if (b.trangThai !== "cho-duyet") throw new LoiDang("Bài này không ở trạng thái chờ duyệt.");
     const loi = chu(v.gopY, 1000).trim();
     if (!ok && !loi) throw new LoiDang("Trả về thì ghi góp ý để người soạn biết sửa gì.");
+    const nang = ok ? cauNang(b) : [];
+    if (nang.length && v.daSoat !== true) throw new LoiDang(`Bài có câu cần đọc kỹ: ${nang.map((x) => `"${x.trich}"`).join(", ")}. Mở bài, xem rồi xác nhận mới duyệt được.`);
     b.trangThai = ok ? "da-duyet" : "can-sua";
     b.gopY = ok ? null : loi;
     danhDau(b);
-    ghiNhatKy(k, b, v, ok ? "Duyệt" : `Trả về: ${loi}`);
+    ghiNhatKy(k, b, v, ok ? (nang.length ? `Duyệt, đã xem câu: ${nang.map((x) => x.trich).join(", ")}` : "Duyệt") : `Trả về: ${loi}`);
 }
 
 // ---- Làm hàng loạt ----
@@ -314,6 +323,21 @@ export const nhapLoat = (v: Vao) =>
       them++;
     }
     return { them, trung };
+  });
+
+// ---- Dừng khẩn cấp ----
+export const datDung = (v: Vao) =>
+  sua((k) => {
+    const dang = lanDung(k);
+    const ai = nguoi(k, v)?.ten ?? "Chưa chọn tên";
+    if (v.dung === true) {
+      if (dang) throw new LoiDang("Đang dừng rồi.", 409);
+      k.dungKhan = [{ luc: bay(), ai, lyDo: chu(v.lyDo, 300).trim(), moLai: null }, ...k.dungKhan].slice(0, 50);
+    } else {
+      if (!dang) throw new LoiDang("Hub không ở trạng thái dừng.", 409);
+      canQuyenDuyet(k, v, "mở lại");
+      dang.moLai = { luc: bay(), ai };
+    }
   });
 
 // ---- KPI và dọn kho ----
@@ -409,7 +433,7 @@ export async function nhanTuDayChuyen(v: Vao, tenMa: string) {
     // Bản video cũ không còn bài nào dùng thì bỏ cho khỏi đầy kho
     if (cu) for (const id of [cu.video, cu.bia]) if (id && id !== b.video && id !== b.bia && !k.bai.some((x) => x.video === id || x.bia === id) && !k.yTuong.some((y) => y.tep === id)) bo.push(id);
     k.tep = k.tep.filter((t) => !bo.includes(t.id));
-    return { id: b.id, moi: !cu, trangThai: b.trangThai, lich: b.lich, thieu };
+    return { id: b.id, moi: !cu, trangThai: b.trangThai, lich: b.lich, thieu, ruiRo: soatRuiRo(b), trung: timTrung(b.tieuDe, k, bay(), { bai: b.id }) };
   }).catch(async (e) => {
     await xoaTep([video?.id, bia?.id].filter(Boolean)).catch(() => {});
     throw e;
@@ -442,12 +466,15 @@ export async function choTrong(soNgay: number) {
       return { id: x.id, ten: x.ten, coKhungGio: x.khungGio.length > 0, tong: l.length, trong: l.filter((s) => !s.bai).map((s) => s.t), yTuong: k.yTuong.filter((y) => y.kenh === x.id && y.cot === "moi").map((y) => y.ten).slice(0, 20) };
     }),
     homNay: ngayCua(nay),
+    dung: lanDung(k),
+    canhBao: canhBao(k, nay).map(({ gap, chu }) => ({ gap, chu })),
   };
 }
 
 export const danhDauDang = (v: Vao) =>
   sua((k) => {
     const xong = v.xong === true;
+    if (xong && lanDung(k)) throw new LoiDang("Đang dừng khẩn cấp nên chưa đăng bài nào. Bài lỡ đăng rồi thì ghi nhận sau khi mở lại.", 409);
     const b = timBai(k, v.id);
     dungBan(b, v.v);
     if (b.trangThai !== "da-duyet") throw new LoiDang("Bài chưa được duyệt nên chưa đánh dấu đã đăng được.");

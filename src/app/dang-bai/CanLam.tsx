@@ -1,25 +1,31 @@
 "use client";
 import { useState } from "react";
 import { NEN, chuDich, denGio, gioDich, ngayGioGon, type Bai, type Dich, type KhoDang } from "@/lib/dang-bai-chung";
+import { cauNang } from "@/lib/dang-bai-soat";
 import { DauNen, NUT_CHINH, NUT_PHU, NutChep, O_NHAP, type LamViec } from "./chung";
 
-type Props = { kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec; loat: (viec: "duyet", ds: Bai[]) => Promise<void> };
+type Props = { dung: boolean; kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec; loat: (viec: "duyet", ds: Bai[]) => Promise<void> };
 
-export function CanLam({ kho, bai, bay, duocSua, mo, lam, loat }: Props) {
+export function CanLam({ dung, kho, bai, bay, duocSua, mo, lam, loat }: Props) {
   const [chon, setChon] = useState<Set<string>>(new Set());
   const [ban, setBan] = useState(false);
   const den = bai.flatMap((b) => b.dich.filter((d) => denGio(b, d, bay)).map((d) => ({ b, d }))).sort((x, y) => gioDich(x.b, x.d)! - gioDich(y.b, y.d)!);
   const cho = bai.filter((b) => b.trangThai === "cho-duyet").sort((a, b) => (a.lich ?? 0) - (b.lich ?? 0));
   // Khoá theo cả phiên bản: bài bị sửa sau khi tích thì tự bỏ tích, phải xem lại
   const khoa = (b: Bai) => `${b.id}/${b.v}`;
+  // Bài có câu cần đọc kỹ thì phải mở ra duyệt từng bài
+  const nang = new Map(cho.map((b) => [b.id, cauNang(b).length]));
+  const chonDuoc = cho.filter((b) => !nang.get(b.id));
   const daChon = cho.filter((b) => chon.has(khoa(b)));
   const tenKenh = (b: Bai) => kho.kenh.find((k) => k.id === b.kenh)?.ten;
   const trong = "rounded-xl border border-dashed border-vien-ro p-6 text-center text-[14px] text-chu-phu";
   return (
     <div className="grid items-start gap-6 lg:grid-cols-2">
       <section>
-        <h2 className="mb-3 text-lg font-bold">Tới giờ đăng ({den.length})</h2>
-        {den.length ? (
+        <h2 className="mb-3 text-lg font-bold">Tới giờ đăng ({dung ? 0 : den.length})</h2>
+        {dung ? (
+          <p className={trong}>Đang dừng khẩn cấp. {den.length > 0 && `${den.length} lượt đăng đã qua giờ được giữ lại.`}</p>
+        ) : den.length ? (
           <ul className="space-y-3">
             {den.map(({ b, d }) => (
               <TheDang key={`${b.id}/${d.nen}`} b={b} d={d} kho={kho} kenh={tenKenh(b)} duocSua={duocSua} lam={lam} />
@@ -32,10 +38,10 @@ export function CanLam({ kho, bai, bay, duocSua, mo, lam, loat }: Props) {
       <section>
         <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold">Chờ duyệt ({cho.length})</h2>
-          {duocSua && cho.length > 1 && (
+          {duocSua && cho.length > 1 && chonDuoc.length > 0 && (
             <span className="flex items-center gap-3">
-              <button type="button" onClick={() => setChon(new Set(daChon.length === cho.length ? [] : cho.map(khoa)))} className="text-[14px] font-semibold text-nhan hover:underline">
-                {daChon.length === cho.length ? "Bỏ chọn" : "Chọn hết"}
+              <button type="button" onClick={() => setChon(new Set(daChon.length === chonDuoc.length ? [] : chonDuoc.map(khoa)))} className="text-[14px] font-semibold text-nhan hover:underline">
+                {daChon.length === chonDuoc.length ? "Bỏ chọn" : "Chọn hết"}
               </button>
               {daChon.length > 0 && (
                 <button
@@ -63,6 +69,7 @@ export function CanLam({ kho, bai, bay, duocSua, mo, lam, loat }: Props) {
                 {duocSua && cho.length > 1 && (
                   <input
                     type="checkbox"
+                    disabled={!!nang.get(b.id)}
                     aria-label={`Chọn ${b.tieuDe}`}
                     checked={chon.has(khoa(b))}
                     onChange={(e) => {
@@ -81,6 +88,7 @@ export function CanLam({ kho, bai, bay, duocSua, mo, lam, loat }: Props) {
                     {b.lich != null && ` · ${ngayGioGon(b.lich)}`}
                     {b.lich != null && b.lich <= bay && <strong className="text-cam-dam"> · đã quá giờ</strong>}
                   </p>
+                  {!!nang.get(b.id) && <p className="text-[13px] font-semibold text-[#a52727]">Có {nang.get(b.id)} câu cần đọc kỹ</p>}
                   <span className="mt-1.5 flex gap-1">
                     {b.dich.map((x) => (
                       <DauNen key={x.nen} nen={x.nen} />

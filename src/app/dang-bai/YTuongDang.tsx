@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { DS_COT, TEN_COT, laAnh, laTieng, laVideo, type Cot, type KhoDang, type YTuong } from "@/lib/dang-bai-chung";
+import { timTrung } from "@/lib/dang-bai-soat";
+import { TrungChuDe } from "./Soat";
 import { ChonKenh, ChonNguoi, FormSua, NUT_PHU, O, O_NHAP, goi, type LamViec } from "./chung";
 
 type Soan = Omit<YTuong, "id" | "v" | "bai" | "tao" | "sua"> & Partial<Pick<YTuong, "id" | "v" | "bai">>;
-type Props = { kho: KhoDang; locKenh: string; duocSua: boolean; lam: LamViec; xong: () => void; moBai: (id: string) => void; soanTu: (y: YTuong) => void };
+type Props = { kho: KhoDang; bay: number; locKenh: string; duocSua: boolean; lam: LamViec; xong: () => void; moBai: (id: string) => void; soanTu: (y: YTuong) => void };
 
-export function YTuongDang({ kho, locKenh, duocSua, lam, xong, moBai, soanTu }: Props) {
+export function YTuongDang({ kho, bay, locKenh, duocSua, lam, xong, moBai, soanTu }: Props) {
   const [tim, setTim] = useState("");
   const [nguoi, setNguoi] = useState("");
   const [sua, setSua] = useState<Soan | null>(null);
@@ -139,6 +141,7 @@ export function YTuongDang({ kho, locKenh, duocSua, lam, xong, moBai, soanTu }: 
               : undefined
           }
         >
+          {sua.cot !== "xong" && !sua.bai && <TrungChuDe kho={kho} ds={timTrung(sua.ten, kho, bay, { yTuong: sua.id })} />}
           <fieldset disabled={!duocSua} className="space-y-4">
             <O nhan="Tên ý tưởng">
               <input required maxLength={200} value={sua.ten} onChange={(e) => setSua({ ...sua, ten: e.target.value })} className={O_NHAP} />

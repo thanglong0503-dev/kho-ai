@@ -5,7 +5,9 @@ import {
   DS_NEN, NEN, TIEU_DE_TOI_DA, chuDich, daDangHet, gioCua, khungTrong, dichMoi, laAnh, laVideo, loiBai, nenCua, luuYVideo, ngayCua, ngayGioGon, tinhTrang, tuNgayGio,
   type Bai, type Dich, type KhoDang, type Nen,
 } from "@/lib/dang-bai-chung";
+import { soatRuiRo, timTrung } from "@/lib/dang-bai-soat";
 import { CuaSo, NUT_CHINH, NUT_PHU, NUT_XOA, Nhan, O_NHAP, goi } from "./chung";
+import { KetQuaSoat, TrungChuDe } from "./Soat";
 import { TaiTep } from "./TaiTep";
 
 export type BaiSoan = Omit<Bai, "id"> & { id?: string; yTuong?: string };
@@ -26,6 +28,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
   const [loi, setLoi] = useState("");
   const [traVe, setTraVe] = useState(false);
   const [gopY, setGopY] = useState("");
+  const [daSoat, setDaSoat] = useState(false);
   const doi = (x: Partial<BaiSoan>) => setB((c) => ({ ...c, ...x }));
   const daSua = JSON.stringify(b) !== JSON.stringify(goc);
   const dongHoi = () => (!daSua || window.confirm("Bài có thay đổi chưa lưu. Đóng và bỏ thay đổi?")) && dong();
@@ -38,6 +41,8 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
   const chu = dangXem ? chuDich(b, dangXem) : b.noiDung;
   const toiDa = dangXem ? NEN[dangXem.nen].toiDa : null;
   const thieu = loiBai(b);
+  const ruiRo = soatRuiRo(b);
+  const nang = ruiRo.filter((x) => x.nang);
   const luuY = luuYVideo(video, b.dich.map((d) => d.nen));
   const daQua = b.lich != null && b.lich <= bay && !daDangMotPhan;
 
@@ -139,6 +144,8 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
             <input disabled={khoa} value={b.tieuDe} onChange={(e) => doi({ tieuDe: e.target.value })} placeholder="Dùng làm tiêu đề YouTube và tên bài trên lịch" className={O_NHAP} />
           </label>
 
+          {!khoa && <TrungChuDe kho={kho} ds={timTrung(b.tieuDe, kho, bay, { bai: b.id, yTuong: b.yTuong })} />}
+
           <fieldset>
             <legend className={nhan}>Đăng lên</legend>
             <div className="flex flex-wrap gap-2">
@@ -217,6 +224,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
               </label>
             )}
           </div>
+          {!daDangMotPhan && (b.noiDung.trim() || b.dich.some((d) => d.noiDung)) && <KetQuaSoat ds={ruiRo} />}
         </div>
 
         <div className="space-y-4">
@@ -292,6 +300,12 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
               </button>
             </div>
           )}
+          {goc.trangThai === "cho-duyet" && !daSua && nang.length > 0 && (
+            <label className="mb-3 flex items-start gap-2.5 text-[14px]">
+              <input type="checkbox" checked={daSoat} onChange={(e) => setDaSoat(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
+              Đã đọc {nang.length} câu cần lưu ý và thấy đăng được. Hub ghi việc này vào nhật ký.
+            </label>
+          )}
           <div className="flex flex-wrap items-center gap-2">
             {goc.id && (
               <button type="button" disabled={ban} onClick={() => window.confirm(`Xoá bài "${goc.tieuDe}"? Không lấy lại được.${daDangHet(goc as Bai) ? " Bài trên các nền tảng không bị ảnh hưởng." : ""}`) && void chay("xoa-bai", { id: goc.id, v: goc.v }, "Đã xoá bài.")} className={NUT_XOA}>
@@ -309,7 +323,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
                 <button type="button" disabled={ban} onClick={() => setTraVe((x) => !x)} className={NUT_PHU}>
                   Trả về
                 </button>
-                <button type="button" disabled={ban} onClick={() => chay("duyet", { id: goc.id, v: goc.v, ok: true }, "Đã duyệt bài.")} className={NUT_CHINH}>
+                <button type="button" disabled={ban || (nang.length > 0 && !daSoat)} onClick={() => chay("duyet", { id: goc.id, v: goc.v, ok: true, daSoat }, "Đã duyệt bài.")} className={NUT_CHINH}>
                   Duyệt
                 </button>
               </>

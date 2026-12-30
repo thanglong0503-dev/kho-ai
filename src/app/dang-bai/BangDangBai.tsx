@@ -17,10 +17,13 @@ import { SoLieuDang } from "./SoLieuDang";
 import { TaiKhoanDang } from "./TaiKhoanDang";
 import { ThanhVienDang } from "./ThanhVienDang";
 import { YTuongDang } from "./YTuongDang";
+import { canhBao, lanDung } from "@/lib/dang-bai-soat";
+import { BangDung, NutDung } from "./Soat";
+import { TongQuan } from "./TongQuan";
 import { SoanBai, baiTrong, type BaiSoan } from "./SoanBai";
 
 const NHOM = [
-  { ten: "Nội dung", muc: [["lich", "Lịch"], ["can-lam", "Cần làm"], ["bai", "Tất cả bài"], ["y-tuong", "Ý tưởng"]] },
+  { ten: "Nội dung", muc: [["tong-quan", "Tổng quan"], ["lich", "Lịch"], ["can-lam", "Cần làm"], ["bai", "Tất cả bài"], ["y-tuong", "Ý tưởng"]] },
   { ten: "Kho", muc: [["media", "Media"], ["mau", "Kho mẫu"], ["giong", "Giọng"]] },
   { ten: "Theo dõi", muc: [["kpi", "KPI"], ["so-lieu", "Số liệu"]] },
   { ten: "Thiết lập", muc: [["kenh", "Kênh"], ["tai-khoan", "Tài khoản"], ["thanh-vien", "Thành viên"]] },
@@ -37,7 +40,7 @@ const ngheDiaChi = (f: () => void) => {
 };
 const useTab = () => {
   const h = useSyncExternalStore(ngheDiaChi, () => location.hash.slice(1), () => "");
-  return DS_TAB.find((x) => x.ma === h)?.ma ?? "lich";
+  return DS_TAB.find((x) => x.ma === h)?.ma ?? "tong-quan";
 };
 const doiTab = (t: Tab) => {
   // Phải qua history.pushState để Next biết địa chỉ mới; gán location.hash thì router.refresh() sẽ kéo về mục cũ
@@ -66,7 +69,8 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
     };
   }, [router]);
 
-  useNhacGio(kho, bay);
+  const dung = lanDung(kho);
+  useNhacGio(kho, bay, !!dung);
 
   const lam: LamViec = async (viec, v, xong) => {
     try {
@@ -94,11 +98,13 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
   };
 
   const bai = locKenh ? kho.bai.filter((b) => b.kenh === locKenh) : kho.bai;
-  const soCanLam = bai.reduce((s, b) => s + (b.trangThai === "cho-duyet" ? 1 : b.dich.filter((d) => denGio(b, d, bay)).length), 0);
+  const soGap = canhBao(kho, bay).filter((x) => x.gap && (!locKenh || x.kenh === locKenh)).length;
+  const soCanLam = bai.reduce((s, b) => s + (b.trangThai === "cho-duyet" ? 1 : dung ? 0 : b.dich.filter((d) => denGio(b, d, bay)).length), 0);
   const moBai = (b: Bai) => setSoan(b);
   const moMoi = (lich: number | null = null) => setSoan(baiTrong(kho, locKenh || kho.kenh[0]?.id || "", lich));
   const xong = () => router.refresh();
   const soTab: Partial<Record<Tab, number>> = {
+    "tong-quan": soGap || undefined,
     "can-lam": soCanLam,
     bai: bai.length,
     "y-tuong": kho.yTuong.filter((y) => y.cot !== "xong" && (!locKenh || y.kenh === locKenh)).length,
@@ -127,7 +133,7 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
                 }}
                 aria-current={tab === ma ? "page" : undefined} className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] font-semibold ${tab === ma ? "bg-nhan-nhat text-nhan" : "hover:bg-lop"}`}>
                 {ten}
-                {soTab[ma] != null && <span className={`so text-[13px] ${ma === "can-lam" && soCanLam ? "rounded-full bg-cam-dam px-1.5 text-white" : "font-medium text-chu-phu"}`}>{soTab[ma]}</span>}
+                {soTab[ma] != null && <span className={`so text-[13px] ${(ma === "can-lam" && soCanLam) || ma === "tong-quan" ? "rounded-full bg-cam-dam px-1.5 text-white" : "font-medium text-chu-phu"}`}>{soTab[ma]}</span>}
               </a>
             ))}
           </div>
@@ -151,6 +157,7 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
               ))}
             </select>
           )}
+          {duocSua && !dung && ["tong-quan", "can-lam"].includes(tab) && <NutDung xong={xong} />}
           <NutNhac />
           {duocSua && kho.kenh.length > 0 && ["lich", "bai", "y-tuong", "kpi"].includes(tab) && (
             <button type="button" onClick={() => setNhap(true)} className={NUT_PHU}>
@@ -172,6 +179,8 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
       )}
       {duocSua && kho.thanhVien.length > 0 && !kho.thanhVien.some((x) => x.id === toi) && <p className="mb-4 rounded-lg bg-cam-nen px-4 py-3 text-[14px] text-cam-dam">Chọn tên của bạn ở ô Bạn là để nhật ký ghi đúng người soạn, người duyệt.</p>}
 
+      {dung && <BangDung dung={dung} soCho={kho.bai.reduce((s, b) => s + b.dich.filter((d) => denGio(b, d, bay)).length, 0)} duocSua={duocSua} moLai={() => lam("dung-khan", { dung: false }, "Đã mở lại. Xem các bài đã qua giờ ở Cần làm trước khi đăng.")} />}
+
       <div role="status" aria-live="polite">
         {bao && (
           <p className={`mb-4 flex items-start justify-between gap-3 rounded-lg px-4 py-3 text-[14px] ${bao.ok ? "bg-[#e8f5ee] text-[#137a42]" : "bg-[#fbeaea] text-[#a52727]"}`}>
@@ -183,13 +192,15 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
         )}
       </div>
 
+      {tab === "tong-quan" && <TongQuan kho={kho} tom={tom} bay={bay} locKenh={locKenh} mo={moBai} toi={doiTab} />}
       {tab === "lich" && <LichDang kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} moMoi={moMoi} lam={lam} />}
-      {tab === "can-lam" && <CanLam kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} lam={lam} loat={lamLoat} />}
+      {tab === "can-lam" && <CanLam dung={!!dung} kho={kho} bai={bai} bay={bay} duocSua={duocSua} mo={moBai} lam={lam} loat={lamLoat} />}
       {tab === "bai" && <TatCaBai kho={kho} bai={bai} bay={bay} anDi={tom.anDi} locKenh={locKenh} duocSua={duocSua} mo={moBai} loat={lamLoat} />}
       {tab === "kpi" && <KpiDang kho={kho} tom={tom} bay={bay} locKenh={locKenh} duocSua={duocSua} xong={xong} mo={moBai} moMoi={(k, t) => setSoan(baiTrong(kho, k, t))} />}
       {tab === "y-tuong" && (
         <YTuongDang
           kho={kho}
+          bay={bay}
           locKenh={locKenh}
           duocSua={duocSua}
           lam={lam}
@@ -247,14 +258,14 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
 }
 
 // Báo của trình duyệt khi có bài tới giờ (chỉ khi trang Đăng bài đang mở)
-function useNhacGio(kho: KhoDang, bay: number) {
+function useNhacGio(kho: KhoDang, bay: number, dung: boolean) {
   const daBao = useRef<Set<string> | null>(null);
   useEffect(() => {
     const den = kho.bai.flatMap((b) => b.dich.filter((d) => denGio(b, d, bay)).map((d) => ({ khoa: `${b.id}/${d.nen}/${gioDich(b, d)}`, b, d })));
     const cu = daBao.current;
     daBao.current = new Set(den.map((x) => x.khoa));
     // Lần đầu mở trang thì chỉ ghi nhớ, không báo dồn các bài đã trễ
-    if (!cu || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    if (dung || !cu || typeof Notification === "undefined" || Notification.permission !== "granted") return;
     for (const x of den) {
       if (cu.has(x.khoa)) continue;
       try {
@@ -263,7 +274,7 @@ function useNhacGio(kho: KhoDang, bay: number) {
         // Điện thoại Android không cho tạo thông báo kiểu này; danh sách Cần làm vẫn hiện
       }
     }
-  }, [kho, bay]);
+  }, [kho, bay, dung]);
 }
 function NutNhac() {
   const [quyen, setQuyen] = useState(() => (typeof Notification === "undefined" ? "khong" : Notification.permission));

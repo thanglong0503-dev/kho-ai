@@ -82,7 +82,9 @@ export type Bai = {
   tao: number;
   sua: number;
 };
-export type KhoDang = { kenh: Kenh[]; bai: Bai[]; tep: TepDang[]; taiKhoan: TaiKhoan[]; thanhVien: ThanhVien[]; yTuong: YTuong[]; giong: GiongDoc[]; phatAm: PhatAm[]; kpi: Kpi; tuDon: number | null };
+export type KhoDang = { kenh: Kenh[]; bai: Bai[]; tep: TepDang[]; taiKhoan: TaiKhoan[]; thanhVien: ThanhVien[]; yTuong: YTuong[]; giong: GiongDoc[]; phatAm: PhatAm[]; kpi: Kpi; tuDon: number | null; dungKhan: LanDung[] };
+// Dừng khẩn cấp: mỗi lần dừng một dòng, dòng chưa có moLai là đang dừng
+export type LanDung = { luc: number; ai: string; lyDo: string; moLai: { luc: number; ai: string } | null };
 // KPI tính theo số video: một video đăng lên nhiều nền tảng vẫn là một. kenh: chỉ tiêu riêng; kênh không ghi thì chia đều phần còn lại.
 export type Kpi = { tuNgay: string; mucTieu: number; kenh: Record<string, number> };
 // Phần tính sẵn trên máy chủ từ toàn bộ bài (trang chỉ nhận bài gần đây cho nhẹ)

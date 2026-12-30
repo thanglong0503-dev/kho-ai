@@ -1,5 +1,5 @@
 import {
-  LoiDang, capNhatYoutube, datTuDon, docHetBai, lamLoat, luuKpi, nhapLoat, danhDauDang, doiCot, doiGio, duyetBai, luuBai, luuGiong, luuKenh, luuPhatAm, luuSo, luuTaiKhoan, luuThanhVien, luuYTuong,
+  LoiDang, capNhatYoutube, datDung, datTuDon, docHetBai, lamLoat, luuKpi, nhapLoat, danhDauDang, doiCot, doiGio, duyetBai, luuBai, luuGiong, luuKenh, luuPhatAm, luuSo, luuTaiKhoan, luuThanhVien, luuYTuong,
   suaTep, taoTieng, xoaBai, xoaGiong, xoaKenh, xoaTaiKhoan, xoaTep, xoaThanhVien, xoaYTuong,
 } from "@/lib/dang-bai";
 import { LoiNgoai, tinhHinhEleven } from "@/lib/dang-bai-ngoai";
@@ -42,6 +42,7 @@ export async function POST(req: Request) {
       case "lam-loat": return tra({ loat: await lamLoat(v) });
       case "nhap-loat": return tra({ nhap: await nhapLoat(v) });
       case "luu-kpi": await luuKpi(v); break;
+      case "dung-khan": await datDung(v); break;
       case "tu-don": await datTuDon(v.ngay); break;
       case "het-bai": return tra({ dsBai: await docHetBai() });
       default: return tra({ loi: "Yêu cầu không hợp lệ." }, 400);
