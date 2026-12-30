@@ -56,7 +56,11 @@ export const maKenhYoutube = (link: string | null) => {
   const m = link?.match(/^https:\/\/(?:www\.|m\.)?youtube\.com\/(?:(@[^/?#]+)|channel\/(UC[\w-]{22}))/);
   return m ? (m[1] ? { handle: decodeURIComponent(m[1]) } : { id: m[2] }) : null;
 };
-export type TepDang = { id: string; ten: string; loai: string; kichThuoc: number; ngay: number; kenh: string | null; rong: number | null; cao: number | null; giay: number | null };
+export type TepDang = { id: string; ten: string; loai: string; kichThuoc: number; ngay: number; kenh: string | null; rong: number | null; cao: number | null; giay: number | null; mau?: LoaiMau | null; ghiChu?: string };
+// Kho mẫu: tệp dùng chung nhiều lần (intro, outro, bìa mẫu…). Không vào danh sách video để đăng và không bao giờ bị dọn tự động.
+export const LOAI_MAU = { intro: "Intro", outro: "Outro", bia: "Ảnh bìa", "video-mau": "Video mẫu", nen: "Hình nền, khung", logo: "Logo", nhac: "Nhạc, âm thanh", khac: "Khác" } as const;
+export type LoaiMau = keyof typeof LOAI_MAU;
+export const laLoaiMau = (x: unknown): x is LoaiMau => typeof x === "string" && Object.hasOwn(LOAI_MAU, x);
 // noiDung null: dùng nội dung chung; t null: đăng cùng giờ chung
 export type Dich = { nen: Nen; noiDung: string | null; t: number | null; dangLuc: number | null; link: string | null; so: SoLieu | null };
 export type DongNhatKy = { luc: number; ai: string; viec: string };

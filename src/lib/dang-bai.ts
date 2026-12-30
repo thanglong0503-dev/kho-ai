@@ -9,7 +9,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chuyenTepTam, loaiTep } from "@/lib/kho-rieng";
 import {
-  CHU_DOC_TOI_DA, DS_COT, DS_NEN, DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, MODEL, NEN, QUYEN_GIONG, THONG_SO, boDau, congNgay, dangDauTien, daDangHet, dichMoi, doiPhatAm, gioDaCo, khungKe, laAnh, laVideo, loiBai, lichKhung, maKenhYoutube, maVideoYoutube, ngayCua, nenCua, tuNgayGio,
+  CHU_DOC_TOI_DA, DS_COT, DS_NEN, DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, MODEL, NEN, QUYEN_GIONG, THONG_SO, boDau, congNgay, dangDauTien, daDangHet, dichMoi, doiPhatAm, gioDaCo, khungKe, laAnh, laLoaiMau, laVideo, loiBai, lichKhung, maKenhYoutube, maVideoYoutube, ngayCua, nenCua, tuNgayGio,
   type Bai, type Cot, type Dich, type GiongDoc, type Kenh, type KhoDang, type Nen, type QuyenGiong, type SoLieu, type TaiKhoan, type TepDang, type ThongSo, type TomTat,
 } from "@/lib/dang-bai-chung";
 import { LoiNgoai, docTiengEleven, soKenhYoutube, soVideoYoutube } from "@/lib/dang-bai-ngoai";
@@ -80,7 +80,7 @@ function tuDon(k: KhoDang): string[] {
     const xong = daDangHet(b) && b.dich.every((d) => d.dangLuc! < han);
     for (const id of [b.video, b.bia]) if (id) (xong ? cu : giu).add(id);
   }
-  const bo = k.tep.filter((t) => cu.has(t.id) && !giu.has(t.id)).map((t) => t.id);
+  const bo = k.tep.filter((t) => !t.mau && cu.has(t.id) && !giu.has(t.id)).map((t) => t.id);
   if (bo.length) k.tep = k.tep.filter((t) => !bo.includes(t.id));
   return bo;
 }
@@ -418,6 +418,20 @@ export async function nhanTuDayChuyen(v: Vao, tenMa: string) {
   return kq;
 }
 
+// Máy trạm gửi tệp vào Kho mẫu. Trùng tên và cỡ trong cùng loại, cùng kênh thì coi như đã có.
+export async function nhanMau(v: Vao) {
+  if (!laLoaiMau(v.mau)) throw new LoiDang("Loại mẫu không đúng.");
+  if (!v.tep || typeof v.tep !== "object") throw new LoiDang("Thiếu tệp.");
+  const k = await docKho();
+  const tim = boDau(chu(v.kenh, 60));
+  const kenh = tim ? k.kenh.find((x) => x.id === tim || boDau(x.ten) === tim) : null;
+  if (tim && !kenh) throw new LoiDang(`Hub không có kênh "${chu(v.kenh, 60)}".`, 404);
+  const t = await nhanTep({ ...(v.tep as Vao), kenh: kenh?.id ?? null, mau: v.mau, ghiChu: v.ghiChu });
+  const cu = k.tep.find((x) => x.mau === t.mau && x.ten === t.ten && x.kichThuoc === t.kichThuoc && x.kenh === t.kenh);
+  if (cu) await xoaTep([t.id]);
+  return { mau: cu?.id ?? t.id, moi: !cu };
+}
+
 // Dây chuyền hỏi: kênh nào còn khung giờ trống trong những ngày tới, để biết cần làm video cho kênh nào trước
 export async function choTrong(soNgay: number) {
   const k = await docKho();
@@ -625,7 +639,7 @@ export async function nhanTep(v: Vao) {
   if (!kichThuoc) throw new LoiDang("Tệp gửi lên bị thiếu một phần, hãy tải lại từ đầu.", 409);
   try {
     return await sua((k) => {
-      const t: TepDang = { id, ten, loai, kichThuoc, ngay: bay(), kenh: k.kenh.some((x) => x.id === v.kenh) ? String(v.kenh) : null, rong: soDuong(v.rong), cao: soDuong(v.cao), giay: soDuong(v.giay) };
+      const t: TepDang = { id, ten, loai, kichThuoc, ngay: bay(), kenh: k.kenh.some((x) => x.id === v.kenh) ? String(v.kenh) : null, rong: soDuong(v.rong), cao: soDuong(v.cao), giay: soDuong(v.giay), mau: laLoaiMau(v.mau) ? v.mau : null, ghiChu: chu(v.ghiChu, 1000).trim() };
       k.tep.unshift(t);
       return t;
     });
@@ -642,7 +656,11 @@ export const suaTep = (v: Vao) =>
     const ten = chu(v.ten, 190).trim().replace(/[\\/]/g, "-");
     if (!ten) throw new LoiDang("Tệp cần có tên.");
     t.ten = loaiTep(ten) === t.loai ? ten : `${ten}.${t.loai}`;
+    const mau = laLoaiMau(v.mau) ? v.mau : null;
+    if (mau && !t.mau && (k.bai.some((b) => b.video === t.id || b.bia === t.id) || k.yTuong.some((y) => y.tep === t.id))) throw new LoiDang("Tệp này đang gắn với bài hoặc ý tưởng. Tải thêm một bản riêng vào Kho mẫu.");
     t.kenh = coKenh(k, v.kenh);
+    t.mau = mau;
+    t.ghiChu = chu(v.ghiChu, 1000).trim();
   });
 
 const dangDung = (k: KhoDang, id: string) => k.bai.some((b) => (b.video === id || b.bia === id) && !daDangHet(b));

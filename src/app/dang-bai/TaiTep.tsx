@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { taiLen } from "@/lib/tai-len";
 import { TOI_DA_MB } from "@/lib/hien-tep";
-import { DUOI_ANH, DUOI_TIENG, DUOI_VIDEO } from "@/lib/dang-bai-chung";
+import { DUOI_ANH, DUOI_TIENG, DUOI_VIDEO, type LoaiMau } from "@/lib/dang-bai-chung";
 import { NUT_PHU } from "./chung";
 
 // Đọc khổ hình và thời lượng ngay trên máy trước khi gửi; trình duyệt không đọc được thì để trống
@@ -30,7 +30,7 @@ function docThongSo(t: File): Promise<{ rong: number | null; cao: number | null;
   }).finally(() => URL.revokeObjectURL(url));
 }
 
-export function TaiTep({ kenh, loai, nhan, nhieu, xong }: { kenh: string; loai: "video" | "anh" | "ca-hai" | "tat-ca"; nhan: string; nhieu?: boolean; xong: () => void }) {
+export function TaiTep({ kenh, loai, nhan, nhieu, mau, xong }: { kenh: string; mau?: LoaiMau; loai: "video" | "anh" | "ca-hai" | "tat-ca"; nhan: string; nhieu?: boolean; xong: () => void }) {
   const o = useRef<HTMLInputElement>(null);
   const [tienDo, setTienDo] = useState<string | null>(null);
   const [loi, setLoi] = useState("");
@@ -40,7 +40,7 @@ export function TaiTep({ kenh, loai, nhan, nhieu, xong }: { kenh: string; loai: 
     try {
       for (const [i, t] of ds.entries()) {
         const ts = await docThongSo(t);
-        await taiLen([t], { kenh, ...ts }, (p) => setTienDo(`${ds.length > 1 ? `${i + 1}/${ds.length} · ` : ""}${p}%`), "/dang-bai/tai-len");
+        await taiLen([t], { kenh, ...ts, mau: mau ?? null }, (p) => setTienDo(`${ds.length > 1 ? `${i + 1}/${ds.length} · ` : ""}${p}%`), "/dang-bai/tai-len");
       }
     } catch (e) {
       setLoi(e instanceof Error ? e.message : "Tải lên chưa được.");

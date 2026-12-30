@@ -8,6 +8,7 @@ import { ChonToi, DauNen, NUT_CHINH, NUT_PHU, Nhan, goi, useToi, type LamViec } 
 import { CanLam } from "./CanLam";
 import { GiongDang } from "./GiongDang";
 import { KenhDang } from "./KenhDang";
+import { KhoMau } from "./KhoMau";
 import { KpiDang } from "./KpiDang";
 import { KhoVideo } from "./KhoVideo";
 import { LichDang } from "./LichDang";
@@ -20,7 +21,7 @@ import { SoanBai, baiTrong, type BaiSoan } from "./SoanBai";
 
 const NHOM = [
   { ten: "Nội dung", muc: [["lich", "Lịch"], ["can-lam", "Cần làm"], ["bai", "Tất cả bài"], ["y-tuong", "Ý tưởng"]] },
-  { ten: "Kho", muc: [["media", "Media"], ["giong", "Giọng"]] },
+  { ten: "Kho", muc: [["media", "Media"], ["mau", "Kho mẫu"], ["giong", "Giọng"]] },
   { ten: "Theo dõi", muc: [["kpi", "KPI"], ["so-lieu", "Số liệu"]] },
   { ten: "Thiết lập", muc: [["kenh", "Kênh"], ["tai-khoan", "Tài khoản"], ["thanh-vien", "Thành viên"]] },
 ] as const;
@@ -101,7 +102,8 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
     "can-lam": soCanLam,
     bai: bai.length,
     "y-tuong": kho.yTuong.filter((y) => y.cot !== "xong" && (!locKenh || y.kenh === locKenh)).length,
-    media: kho.tep.length,
+    media: kho.tep.filter((t) => !t.mau).length,
+    mau: kho.tep.filter((t) => t.mau).length,
     giong: kho.giong.length,
     kenh: kho.kenh.length,
     "tai-khoan": kho.taiKhoan.length,
@@ -202,6 +204,7 @@ export function BangDangBai({ kho, tom, bayGio }: { kho: KhoDang; tom: TomTat; b
           }}
         />
       )}
+      {tab === "mau" && <KhoMau kho={kho} locKenh={locKenh} duocSua={duocSua} lam={lam} xong={xong} />}
       {tab === "media" && <KhoVideo kho={kho} locKenh={locKenh} duocSua={duocSua} lam={lam} xong={xong} />}
       {tab === "giong" && <GiongDang kho={kho} duocSua={duocSua} xong={xong} />}
       {tab === "so-lieu" && <SoLieuDang kho={kho} bai={bai} bay={bay} duocSua={duocSua} xong={xong} />}

@@ -65,6 +65,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
       <option value="">{la === "video" ? "Chọn video trong kho" : "Không dùng ảnh bìa"}</option>
       {b[la] && !kho.tep.some((t) => t.id === b[la]) && <option value={b[la]!}>Tệp đã dọn khỏi kho</option>}
       {kho.tep
+        .filter((t) => !t.mau)
         .filter(la === "video" ? laVideo : laAnh)
         .sort((x, y) => Number(y.kenh === b.kenh) - Number(x.kenh === b.kenh) || y.ngay - x.ngay)
         .map((t) => (

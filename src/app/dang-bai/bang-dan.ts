@@ -93,7 +93,7 @@ export function docBangNhap(bang: string[][], kho: KhoDang, bay: number, macDinh
     const nen = tatCa ? (Object.keys(NEN) as Nen[]) : [...new Set(nenDoc.flatMap((x) => TAT_NEN[x] ?? []))];
 
     const tepVao = boDau(o("video"));
-    const tep = tepVao ? kho.tep.find((t) => laVideo(t) && (boDau(t.ten) === tepVao || boDau(t.ten.replace(/\.\w+$/, "")) === tepVao)) : undefined;
+    const tep = tepVao ? kho.tep.find((t) => !t.mau && laVideo(t) && (boDau(t.ten) === tepVao || boDau(t.ten.replace(/\.\w+$/, "")) === tepVao)) : undefined;
     if (tepVao && !tep) luuY.push(`Chưa có video "${o("video")}" trong Media`);
 
     let lich: number | null = null;

@@ -165,7 +165,7 @@ export function YTuongDang({ kho, locKenh, duocSua, lam, xong, moBai, soanTu }: 
               <O nhan="Tệp kèm (lấy từ Media)">
                 <select value={sua.tep ?? ""} onChange={(e) => setSua({ ...sua, tep: e.target.value || null })} className={O_NHAP}>
                   <option value="">Không kèm tệp</option>
-                  {kho.tep.map((t) => (
+                  {kho.tep.filter((t) => !t.mau || t.id === sua.tep).map((t) => (
                     <option key={t.id} value={t.id}>
                       {laTieng(t) ? "Tiếng" : laVideo(t) ? "Video" : "Ảnh"}: {t.ten}
                     </option>

@@ -21,7 +21,12 @@ export function LichDang({ kho, bai, bay, duocSua, mo, moMoi, lam }: Props) {
   const soNgay = kieu === "tuan" ? 7 : (Date.parse(dauTuan(cuoiThang)) - Date.parse(dau)) / 86400000 + 7;
   const ngay = Array.from({ length: soNgay }, (_, i) => congNgay(dau, i));
   const dich = (n: number) => setMoc(kieu === "tuan" ? congNgay(moc, 7 * n) : n > 0 ? congNgay(cuoiThang, 1) : `${congNgay(`${thang}-01`, -1).slice(0, 7)}-01`);
-  const theoNgay = Map.groupBy(bai.filter((b) => b.lich != null).sort((a, b) => a.lich! - b.lich!), (b) => ngayCua(b.lich!));
+  // Không dùng Map.groupBy: máy chủ chạy Node 20 chưa có hàm này
+  const theoNgay = new Map<string, Bai[]>();
+  for (const b of bai.filter((x) => x.lich != null).sort((x, y) => x.lich! - y.lich!)) {
+    const n = ngayCua(b.lich!);
+    theoNgay.set(n, [...(theoNgay.get(n) ?? []), b]);
+  }
   const chuaXep = bai.filter((b) => b.lich == null);
 
   const tha = (n: string) => {

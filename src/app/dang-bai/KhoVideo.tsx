@@ -20,7 +20,7 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
     const b = baiCua(t);
     return !b.length ? "chua" : b.every(daDangHet) ? "xong" : "dang";
   };
-  const cuaKenh = kho.tep.filter((t) => !locKenh || t.kenh === locKenh);
+  const cuaKenh = kho.tep.filter((t) => !t.mau && (!locKenh || t.kenh === locKenh));
   const ds = cuaKenh.filter(
     (t) => t.ten.toLocaleLowerCase("vi").includes(tim.trim().toLocaleLowerCase("vi")) && (!loai || { video: laVideo, anh: laAnh, tieng: laTieng }[loai](t)) && (!dung || ttDung(t) === dung),
   );
