@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { ngayGioGon, type KhoDang } from "@/lib/dang-bai-chung";
 import { COT_MAU, docBangNhap, tachBang } from "./bang-dan";
 import { CuaSo, DauNen, NUT_CHINH, NUT_PHU, NutChep, O, O_NHAP, goi } from "./chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 export function NhapLoat({ kho, bay, locKenh, dong, xong }: { kho: KhoDang; bay: number; locKenh: string; dong: () => void; xong: (chu: string) => void }) {
   const [chu, setChu] = useState("");
@@ -38,7 +39,7 @@ export function NhapLoat({ kho, bay, locKenh, dong, xong }: { kho: KhoDang; bay:
   }
 
   return (
-    <CuaSo ten="Nhập từ Excel" dong={() => (!chu.trim() || window.confirm("Bỏ bảng đang nhập?")) && dong()} rong="max-w-5xl">
+    <CuaSo ten="Nhập từ Excel" dong={async () => (!chu.trim() || (await hoiXacNhan({ tieuDe: "Bỏ bảng đang nhập?", chiTiet: "Phần đã dán vào đây sẽ mất.", nut: "Bỏ bảng", nguyHiem: true }))) && dong()} rong="max-w-5xl">
       <p className="mb-3 text-[14px] text-chu-phu">Chép cả vùng ô trong Excel hoặc Google Sheets, gồm dòng tên cột, rồi dán vào đây. Chỉ bắt buộc cột Tiêu đề; ngày ghi ngày trước, tháng sau, ví dụ 05/01/2027.</p>
       <div className="mb-3 flex flex-wrap gap-2">
         <NutChep chu={COT_MAU.join("\t")} nhan="Chép dòng tên cột mẫu" />

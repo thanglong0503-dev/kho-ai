@@ -4,6 +4,7 @@ import { dungLuong } from "@/lib/dinh-dang";
 import { daDangHet, gonNgay, laAnh, laTieng, laVideo, ngayCua, type KhoDang, type TepDang } from "@/lib/dang-bai-chung";
 import { ChonKenh, FormSua, NUT_PHU, O, O_NHAP, TRONG, goi, type LamViec } from "./chung";
 import { TaiTep } from "./TaiTep";
+import { hoiXacNhan } from "@/lib/bao";
 
 const giay = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 type Loai = "" | "video" | "anh" | "tieng";
@@ -54,7 +55,7 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
         {duocSua && daXong.length > 0 && (
           <button
             type="button"
-            onClick={() => window.confirm(`Xoá ${daXong.length} tệp của các bài đã đăng xong (${tong(daXong)})? Bài vẫn còn trong Hub, chỉ tệp bị xoá và không lấy lại được.`) && void lam("xoa-tep", { ds: daXong.map((t) => t.id) }, `Đã dọn ${daXong.length} tệp.`)}
+            onClick={async () => (await hoiXacNhan({ tieuDe: `Xoá ${daXong.length} tệp của các bài đã đăng xong (${tong(daXong)})?`, chiTiet: "Bài vẫn còn trong Hub, chỉ tệp bị xoá và không lấy lại được.", nut: `Xoá ${daXong.length} tệp`, nguyHiem: true })) && void lam("xoa-tep", { ds: daXong.map((t) => t.id) }, `Đã dọn ${daXong.length} tệp.`)}
             className={`${NUT_PHU} ml-auto`}
           >
             Dọn tệp đã đăng ({tong(daXong)})
@@ -99,7 +100,7 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
                       </button>
                     )}
                     {duocSua && ttDung(t) !== "dang" && (
-                      <button type="button" onClick={() => window.confirm(`Xoá "${t.ten}" khỏi kho? Không lấy lại được.`) && void lam("xoa-tep", { ds: [t.id] }, "Đã xoá tệp.")} className="text-[#c02f2f] hover:underline">
+                      <button type="button" onClick={async () => (await hoiXacNhan({ tieuDe: `Xoá "${t.ten}" khỏi kho?`, chiTiet: "Không lấy lại được.", nut: "Xoá tệp", nguyHiem: true })) && void lam("xoa-tep", { ds: [t.id] }, "Đã xoá tệp.")} className="text-[#c02f2f] hover:underline">
                         Xoá
                       </button>
                     )}
@@ -122,9 +123,9 @@ export function KhoVideo({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; l
           Tự xoá video và ảnh bìa của bài đã đăng xong
           <select
             value={kho.tuDon ?? ""}
-            onChange={(e) => {
+            onChange={async (e) => {
               const n = e.target.value ? Number(e.target.value) : null;
-              if (n == null || window.confirm(`Từ giờ Hub sẽ tự xoá tệp của các bài đã đăng xong quá ${n} ngày, kể cả tệp đang có. Tệp đã xoá không lấy lại được. Bật?`)) void lam("tu-don", { ngay: n }, n ? `Đã bật tự dọn sau ${n} ngày.` : "Đã tắt tự dọn.");
+              if (n == null || (await hoiXacNhan({ tieuDe: `Tự xoá tệp sau ${n} ngày?`, chiTiet: `Từ giờ Hub sẽ tự xoá tệp của các bài đã đăng xong quá ${n} ngày, kể cả tệp đang có. Tệp đã xoá không lấy lại được.`, nut: "Bật tự xoá", nguyHiem: true }))) void lam("tu-don", { ngay: n }, n ? `Đã bật tự dọn sau ${n} ngày.` : "Đã tắt tự dọn.");
             }}
             className="h-9 rounded-full bg-lop px-3 font-semibold"
           >

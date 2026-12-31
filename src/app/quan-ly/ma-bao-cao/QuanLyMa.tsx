@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { baoLoi, hoiChu, hoiXacNhan } from "@/lib/bao";
 
 type Ma = { id: string; ten: string; ngay: string; lanCuoi: string | null; luot: number; dieuKhien: boolean };
 
@@ -18,7 +19,7 @@ export function QuanLyMa({ ds, viDuAgent, goc }: { ds: Ma[]; viDuAgent: string; 
     const kq = (await r.json().catch(() => ({}))) as { ma?: string; loi?: string };
     setDang(false);
     if (!r.ok) {
-      alert(kq.loi ?? "Chưa làm được, thử lại sau.");
+      baoLoi(kq.loi ?? "Chưa làm được, thử lại sau.");
       return null;
     }
     router.refresh();
@@ -74,7 +75,7 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
               <button
                 type="button"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(moi).catch(() => prompt("Chép mã này:", moi));
+                  await navigator.clipboard.writeText(moi).catch(() => hoiChu({ tieuDe: "Chép mã này", chiTiet: "Trình duyệt không cho chép tự động. Bấm Ctrl+C để chép.", nut: "Xong", o: { nhan: "Mã", giaTri: moi } }));
                   setDaChep(true);
                 }}
                 className="rounded-md bg-nhan px-3 py-2 text-[13px] font-semibold text-white"
@@ -116,7 +117,7 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
                         aria-checked={m.dieuKhien}
                         aria-label={`Cho ${m.ten} điều khiển Đăng bài`}
                         disabled={dang}
-                        onClick={() => (m.dieuKhien || confirm(`Cho Claude dùng mã "${m.ten}" soạn, sửa bài, xếp lịch và gửi duyệt trong mục Đăng bài? Mã này vẫn không duyệt, không xoá bài được.`)) && void gui({ dieuKhien: m.id, bat: !m.dieuKhien })}
+                        onClick={async () => (m.dieuKhien || (await hoiXacNhan({ tieuDe: `Cho mã "${m.ten}" điều khiển Đăng bài?`, chiTiet: "Claude dùng mã này sẽ soạn, sửa bài, xếp lịch và gửi duyệt được. Mã vẫn không duyệt, không xoá bài được.", nut: "Cho phép" }))) && void gui({ dieuKhien: m.id, bat: !m.dieuKhien })}
                         className={`rounded-full px-3 py-1 text-[13px] font-semibold ${m.dieuKhien ? "bg-[#e8f5ee] text-[#137a42]" : "bg-nen-noi text-chu-phu"}`}
                       >
                         {m.dieuKhien ? "Đang bật" : "Đang tắt"}
@@ -127,7 +128,7 @@ def bao_cao(agent, ok=True, giay=None, chi_phi=None, loi=None, ghi_chu=None):
                         type="button"
                         disabled={dang}
                         onClick={async () => {
-                          if (confirm(`Thu hồi mã của "${m.ten}"? Agent dùng mã này sẽ không gửi báo cáo được nữa.`)) await gui({ thuHoi: m.id });
+                          if (await hoiXacNhan({ tieuDe: `Thu hồi mã của "${m.ten}"?`, chiTiet: "Agent dùng mã này sẽ không gửi báo cáo được nữa.", nut: "Thu hồi", nguyHiem: true })) await gui({ thuHoi: m.id });
                         }}
                         className="rounded-md px-3 py-1.5 text-[13px] font-semibold text-chu-phu hover:bg-nen-noi hover:text-[#d93a3a]"
                       >

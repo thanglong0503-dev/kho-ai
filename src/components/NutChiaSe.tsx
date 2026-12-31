@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useDuocSua } from "@/components/ChiNguoiSua";
+import { baoLoi, baoXong, hoiChu, hoiXacNhan } from "@/lib/bao";
 
 // Đang chia sẻ: ai đăng nhập cũng sao chép được link; chỉ tài khoản quyền sửa mới bật hoặc tắt chia sẻ.
 // kpi: bảng KPI có số liệu nội bộ nên hỏi lại trước khi mở link công khai
@@ -17,20 +18,21 @@ export function NutChiaSe({ id, ma, nho = false, kpi = false }: { id: string; ma
     try {
       await navigator.clipboard.writeText(link);
       setDaChep(true);
+      baoXong("Đã chép link chia sẻ.");
       setTimeout(() => setDaChep(false), 2000);
     } catch {
-      prompt("Sao chép link này:", link);
+      await hoiChu({ tieuDe: "Sao chép link này", chiTiet: "Trình duyệt không cho chép tự động. Bấm Ctrl+C để chép.", nut: "Xong", o: { nhan: "Link chia sẻ", giaTri: link } });
     }
   }
 
   async function dat(bat: boolean) {
-    if (!bat && !confirm("Tắt chia sẻ? Link đã gửi cho mọi người sẽ không mở được nữa.")) return;
-    if (bat && kpi && !confirm("Mở link công khai cho bảng KPI? Ai có link đều xem được toàn bộ số liệu trong bảng mà không cần đăng nhập. Tắt chia sẻ bất cứ lúc nào để link ngừng hoạt động.")) return;
+    if (!bat && !(await hoiXacNhan({ tieuDe: "Tắt chia sẻ?", chiTiet: "Link đã gửi cho mọi người sẽ không mở được nữa.", nut: "Tắt chia sẻ", nguyHiem: true }))) return;
+    if (bat && kpi && !(await hoiXacNhan({ tieuDe: "Mở link công khai cho bảng KPI?", chiTiet: "Ai có link đều xem được toàn bộ số liệu trong bảng mà không cần đăng nhập. Tắt chia sẻ bất cứ lúc nào để link ngừng hoạt động.", nut: "Mở link công khai", nguyHiem: true }))) return;
     setDang(true);
     const r = await fetch("/quan-ly/chia-se", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, bat }) });
     const kq = (await r.json().catch(() => ({}))) as { ma?: string | null; loi?: string };
     setDang(false);
-    if (!r.ok) return alert(kq.loi ?? "Chưa đổi được, thử lại sau.");
+    if (!r.ok) return baoLoi(kq.loi ?? "Chưa đổi được, thử lại sau.");
     if (bat && kq.ma) await chep(kq.ma);
     router.refresh();
   }

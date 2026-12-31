@@ -173,6 +173,34 @@ export function xoaTep(id: string) {
   });
 }
 
+// Nhiều tệp một lượt, ghi mục lục đúng một lần. Chỉ tính tệp còn trong kho; trả về số tệp đã xử lý.
+export function chuyenNhieu(ids: string[], thuMuc: string | null) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    const co = new Set(ids);
+    const ds = CAC_MUC.flatMap((m) => ml[m]).filter((t) => co.has(t.id));
+    for (const t of ds) t.thuMuc = thuMuc;
+    if (ds.length) await ghiMucLuc(ml);
+    return ds.length;
+  });
+}
+
+export function xoaNhieu(ids: string[]) {
+  return lanLuot(async () => {
+    const ml = await docMucLuc();
+    const co = new Set(ids);
+    const ds = CAC_MUC.flatMap((m) => ml[m]).filter((t) => co.has(t.id));
+    if (!ds.length) return 0;
+    const bo = new Set(ds.map((t) => t.id));
+    const anhKem = ml.anh.filter((t) => t.cua && bo.has(t.cua));
+    for (const m of CAC_MUC) ml[m] = ml[m].filter((t) => !bo.has(t.id));
+    ml.anh = ml.anh.filter((t) => !(t.cua && bo.has(t.cua)));
+    await ghiMucLuc(ml);
+    for (const t of [...ds, ...anhKem]) await xoaKhoiDia(t.id);
+    return ds.length;
+  });
+}
+
 export async function docTep(id: string): Promise<{ tep: TepRieng; muc: Muc | "kpi" | "anh"; noiDung: Buffer } | null> {
   if (!/^[a-f0-9]{16}$/.test(id)) return null;
   const ml = await docMucLuc();

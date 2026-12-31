@@ -3,6 +3,7 @@ import { useState } from "react";
 import { NEN, chuDich, denGio, gioDich, ngayGioGon, type Bai, type Dich, type KhoDang } from "@/lib/dang-bai-chung";
 import { cauNang } from "@/lib/dang-bai-soat";
 import { DauNen, NUT_CHINH, NUT_PHU, NutChep, O_NHAP, type LamViec } from "./chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 type Props = { dung: boolean; kho: KhoDang; bai: Bai[]; bay: number; duocSua: boolean; mo: (b: Bai) => void; lam: LamViec; loat: (viec: "duyet", ds: Bai[]) => Promise<void> };
 
@@ -48,7 +49,7 @@ export function CanLam({ dung, kho, bai, bay, duocSua, mo, lam, loat }: Props) {
                   type="button"
                   disabled={ban}
                   onClick={async () => {
-                    if (!window.confirm(`Duyệt ${daChon.length} bài đã chọn? Chỉ duyệt khi bạn đã xem từng bài.`)) return;
+                    if (!(await hoiXacNhan({ tieuDe: `Duyệt ${daChon.length} bài đã chọn?`, chiTiet: "Chỉ duyệt khi bạn đã xem từng bài.", nut: `Duyệt ${daChon.length} bài` }))) return;
                     setBan(true);
                     await loat("duyet", daChon);
                     setBan(false);

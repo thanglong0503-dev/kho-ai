@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BieuTuong } from "@/components/BieuTuong";
 import type { TinhHinhEleven } from "@/lib/dang-bai-ngoai";
 import { NEN, NHAN, tinhTrang, type Bai, type KhoDang, type Nen, type TepDang } from "@/lib/dang-bai-chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 export const NUT = "inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap disabled:opacity-50";
 export const NUT_CHINH = `${NUT} bg-nhan text-white hover:bg-nhan-dam`;
@@ -120,7 +121,7 @@ export function FormSua({ ten, dong, luu, xoa, nhanLuu, rong = "max-w-xl", child
         )}
         <div className="flex gap-2">
           {xoa && (
-            <button type="button" disabled={ban} onClick={() => window.confirm(xoa.hoi) && void chay(xoa.lam)} className={NUT_XOA}>
+            <button type="button" disabled={ban} onClick={async () => (await hoiXacNhan({ tieuDe: xoa.hoi, nut: "Xoá", nguyHiem: true })) && void chay(xoa.lam)} className={NUT_XOA}>
               Xoá
             </button>
           )}

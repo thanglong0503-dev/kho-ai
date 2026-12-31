@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ngayGioGon, type KhoDang, type LanDung } from "@/lib/dang-bai-chung";
 import type { RuiRo, Trung } from "@/lib/dang-bai-soat";
 import { FormSua, NUT_PHU, O, O_NHAP, goi } from "./chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 export function KetQuaSoat({ ds }: { ds: RuiRo[] }) {
   if (!ds.length) return <p className="text-[13px] text-chu-phu">Phần chữ không có câu nào cần lưu ý. Lời đọc và chữ trong video vẫn cần người xem.</p>;
@@ -83,7 +84,7 @@ export function BangDung({ dung, soCho, duocSua, moLai }: { dung: LanDung; soCho
           type="button"
           disabled={ban}
           onClick={async () => {
-            if (!window.confirm(`Mở lại việc đăng bài?${soCho ? ` ${soCho} lượt đăng đã qua giờ sẽ hiện ngay ở Cần làm, hãy xem lại nội dung còn phù hợp không.` : ""}`)) return;
+            if (!(await hoiXacNhan({ tieuDe: "Mở lại việc đăng bài?", chiTiet: soCho ? `${soCho} lượt đăng đã qua giờ sẽ hiện ngay ở Cần làm, hãy xem lại nội dung còn phù hợp không.` : undefined, nut: "Mở lại" }))) return;
             setBan(true);
             await moLai();
             setBan(false);

@@ -73,9 +73,14 @@ body { background: var(--trang); color: var(--chu); -webkit-tap-highlight-color:
 .bang-noi { background: #fff; border-radius: 22px; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 18px 50px -12px rgb(4 25 55 / 0.28); }
 .hien-ra { transform-origin: top center; animation: hien-ra .16s cubic-bezier(.2, .9, .3, 1); }
 .truot-len { animation: truot-len .24s cubic-bezier(.2, .9, .3, 1); }
+/* Thông báo góc màn hình: dưới thanh đầu trang, không che thanh việc và thanh tab ở đáy */
+.khung-bao { position: fixed; inset: 76px 24px auto auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; width: min(380px, calc(100vw - 24px)); }
+.khung-bao:popover-open { display: grid; gap: 8px; }
+.the-bao { box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 14px 36px -12px rgb(4 25 55 / 0.34); animation: hien-ra .18s cubic-bezier(.2, .9, .3, 1); }
+@media (max-width: 767px) { .khung-bao { inset: 68px 12px auto 12px; width: auto; } }
 @keyframes hien-ra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
 @keyframes truot-len { from { opacity: 0; transform: translateY(24px); } }
-@media (prefers-reduced-motion: reduce) { .hien-ra, .truot-len { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hien-ra, .truot-len, .the-bao { animation: none; } }
 /* Danh sách kiểu iOS: dòng kẻ thụt vào thẳng hàng với chữ, không chạm mép trái */
 .ds-ios > * + * { position: relative; }
 .ds-ios > * + *::before { content: ""; position: absolute; top: 0; right: 0; left: var(--thut, 16px); border-top: 1px solid var(--vien); }

@@ -10,6 +10,7 @@ import { TaskList, TaskItem } from "@tiptap/extension-list";
 import { Placeholder } from "@tiptap/extensions";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { VanBan } from "@/lib/xuat-soan";
+import { baoLoi, hoiChu } from "@/lib/bao";
 
 // Trang văn bản kiểu Google Docs: trang giấy ở giữa, thanh công cụ một hàng (kiểu đoạn, cỡ chữ, màu chữ, tô sáng,
 // căn lề, danh sách, danh sách việc, bảng, ảnh, liên kết). Dán ảnh (Ctrl+V) hiện ngay trong trang, phần tải lên chạy ngầm.
@@ -85,7 +86,7 @@ export default function SoanVanBan({ id, ban, sua, doi }: Props) {
       const kq = (await r.json().catch(() => ({}))) as { src?: string; loi?: string };
       if (!r.ok || !kq.src) {
         thayAnh(ed, tam, null);
-        return alert(kq.loi ?? "Chưa tải được ảnh lên, thử lại sau.");
+        return baoLoi(kq.loi ?? "Chưa tải được ảnh lên, thử lại sau.");
       }
       // Nạp trước ảnh từ máy chủ rồi mới đổi, để ảnh không nháy
       await new Promise<void>((xong) => {
@@ -96,7 +97,7 @@ export default function SoanVanBan({ id, ban, sua, doi }: Props) {
       thayAnh(ed, tam, kq.src);
     } catch {
       thayAnh(ed, tam, null);
-      alert("Chưa tải được ảnh lên, kiểm tra mạng rồi thử lại.");
+      baoLoi("Chưa tải được ảnh lên, kiểm tra mạng rồi thử lại.");
     } finally {
       setDangTai((n) => n - 1);
       setTimeout(() => URL.revokeObjectURL(tam), 60_000);
@@ -238,9 +239,9 @@ function ThanhCongCu({ editor, chonAnh, dangTai }: { editor: Editor; chonAnh: ()
   const vach = <span className="mx-1 h-5 w-px bg-[#c7c7c7]" />;
   const chon = "h-8 rounded border-0 bg-transparent px-1.5 text-[14px] text-[#444746] hover:bg-[#e1e5ea] focus:outline-none";
 
-  function lienKet() {
+  async function lienKet() {
     const cu = (editor.getAttributes("link").href as string | undefined) ?? "";
-    const url = window.prompt("Dán đường dẫn (để trống để bỏ liên kết)", cu);
+    const url = await hoiChu({ tieuDe: "Chèn liên kết", nut: "Xong", o: { nhan: "Dán đường dẫn (để trống để bỏ liên kết)", giaTri: cu, goiY: "https://" } });
     if (url === null) return;
     if (!url.trim()) return void c().extendMarkRange("link").unsetLink().run();
     const href = /^(https?:|mailto:|\/)/i.test(url.trim()) ? url.trim() : `https://${url.trim()}`;

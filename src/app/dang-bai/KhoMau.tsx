@@ -4,6 +4,7 @@ import { dungLuong } from "@/lib/dinh-dang";
 import { LOAI_MAU, laTieng, laVideo, type KhoDang, type LoaiMau, type TepDang } from "@/lib/dang-bai-chung";
 import { ChonKenh, FormSua, O, O_NHAP, TRONG, goi, type LamViec } from "./chung";
 import { TaiTep } from "./TaiTep";
+import { hoiXacNhan } from "@/lib/bao";
 
 const DS_LOAI = Object.entries(LOAI_MAU) as [LoaiMau, string][];
 
@@ -84,7 +85,7 @@ export function KhoMau({ kho, locKenh, duocSua, lam, xong }: { kho: KhoDang; loc
                       </button>
                     )}
                     {duocSua && (
-                      <button type="button" onClick={() => window.confirm(`Xoá mẫu "${t.ten}"? Cả nhóm sẽ không tải được nữa và không lấy lại được.`) && void lam("xoa-tep", { ds: [t.id] }, "Đã xoá mẫu.")} className="text-[#c02f2f] hover:underline">
+                      <button type="button" onClick={async () => (await hoiXacNhan({ tieuDe: `Xoá mẫu "${t.ten}"?`, chiTiet: "Cả nhóm sẽ không tải được nữa và không lấy lại được.", nut: "Xoá mẫu", nguyHiem: true })) && void lam("xoa-tep", { ds: [t.id] }, "Đã xoá mẫu.")} className="text-[#c02f2f] hover:underline">
                         Xoá
                       </button>
                     )}

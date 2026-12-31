@@ -8,6 +8,7 @@ import { tenGon } from "@/lib/hien-tep";
 import { useDuocSua } from "@/components/ChiNguoiSua";
 import { NutChiaSe } from "@/components/NutChiaSe";
 import { NutTaoMoi } from "@/components/NutTaoMoi";
+import { baoLoi } from "@/lib/bao";
 
 // Khung chung của trang soạn: tên tài liệu, trạng thái lưu, nút Lưu / xuất tệp / in PDF.
 // Trình soạn chỉ chạy trên trình duyệt nên nạp riêng, không dựng sẵn ở máy chủ.
@@ -127,7 +128,7 @@ export function TrinhSoan({ tep, noiDung }: { tep: TepRieng; noiDung: NoiDung })
     const cua = dang === "in" ? window.open("about:blank", "_blank") : null;
     if (sua && conThayDoi() && !(await luu())) {
       cua?.close();
-      return alert("Chưa lưu được nên chưa xuất. Thử lại sau.");
+      return baoLoi("Chưa lưu được nên chưa xuất. Thử lại sau.");
     }
     if (cua) cua.location.href = url;
     else {

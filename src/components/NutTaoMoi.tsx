@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { baoLoi } from "@/lib/bao";
 
 // Tạo tài liệu mới soạn ngay trên web (văn bản kiểu Word, bảng tính kiểu Excel) trong thư mục đang xem.
 // Dùng ở trang Tài liệu và ngay trong trang đang soạn, để tạo thêm bao nhiêu tài liệu cũng được.
@@ -18,10 +19,10 @@ export function NutTaoMoi({ thuMuc, nho = false }: { thuMuc: string | null; nho?
     try {
       const r = await fetch("/quan-ly/soan/tao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kieu, thuMuc }) });
       const kq = (await r.json().catch(() => ({}))) as { id?: string; loi?: string };
-      if (!r.ok || !kq.id) return alert(kq.loi ?? "Chưa tạo được, thử lại sau.");
+      if (!r.ok || !kq.id) return baoLoi(kq.loi ?? "Chưa tạo được, thử lại sau.");
       chuyen(() => router.push(`/tai-lieu/soan/${kq.id}`));
     } catch {
-      alert("Chưa tạo được, kiểm tra mạng rồi thử lại.");
+      baoLoi("Chưa tạo được, kiểm tra mạng rồi thử lại.");
     } finally {
       setDangGui(false);
     }

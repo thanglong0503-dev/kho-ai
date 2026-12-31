@@ -23,6 +23,7 @@ import { useDuocSua } from "@/components/ChiNguoiSua";
 import { type Buoc, type Lich, type QuyTrinh, type TinhBuoc, type TrangThaiBuoc, buocLamDuoc, cacBuocTruoc, sapThuTu, tinhLanChay, xepTuDong } from "@/lib/quy-trinh-chung";
 import { type Token, congToken, docSoToken, tokenMoi } from "@/lib/token-chung";
 import type { BaiHoc } from "@/lib/bai-hoc-chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 export type AgentGon = { id: string; ten: string; nhom: string; trangThai: string };
 // Một dòng nhật ký gửi xuống trình duyệt (đã lọc theo quy trình)
@@ -226,7 +227,7 @@ export function BanVeQuyTrinh({ qt, agent, nk, lanDau, viec, baiHoc }: { qt: Quy
     router.refresh();
   };
   const xoaQuyTrinh = async () => {
-    if (!confirm(`Xoá quy trình "${qt.ten}"? Nhật ký chạy vẫn giữ nguyên.`)) return;
+    if (!(await hoiXacNhan({ tieuDe: `Xoá quy trình "${qt.ten}"?`, chiTiet: "Nhật ký chạy vẫn giữ nguyên.", nut: "Xoá quy trình", nguyHiem: true }))) return;
     const r = await fetch("/quy-trinh/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qt.id, xoa: true }) });
     if (r.ok) router.push("/quy-trinh");
   };
@@ -573,7 +574,7 @@ function SoBaiHoc({ qtId, baiHoc, buoc, duocSua }: { qtId: string; baiHoc: BaiHo
                             >
                               Sửa
                             </button>
-                            <button onClick={() => confirm("Xoá bài học này?") && gui({ id: h.id, xoa: true })} className="font-semibold text-[#d93a3a] hover:underline">
+                            <button onClick={async () => (await hoiXacNhan({ tieuDe: "Xoá bài học này?", nut: "Xoá", nguyHiem: true })) && void gui({ id: h.id, xoa: true })} className="font-semibold text-[#d93a3a] hover:underline">
                               Xoá
                             </button>
                           </>

@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MAU_TRANG_THAI, NHOM_AGENT, NOI_CHAY, TRANG_THAI, type Agent } from "@/lib/agent-chung";
 import { useDuocSua } from "@/components/ChiNguoiSua";
+import { baoLoi, hoiXacNhan } from "@/lib/bao";
 
 const khongDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
 async function guiAgent(body: object) {
   const r = await fetch("/so-agent/luu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const kq = (await r.json().catch(() => ({}))) as { id?: string; loi?: string };
-  if (!r.ok) alert(kq.loi ?? "Chưa lưu được, thử lại sau.");
+  if (!r.ok) baoLoi(kq.loi ?? "Chưa lưu được, thử lại sau.");
   return r.ok ? kq : null;
 }
 
@@ -305,7 +306,7 @@ export function ThaoTacAgent({ a }: { a: Agent }) {
         <button
           type="button"
           onClick={async () => {
-            if (!confirm(`Xoá "${a.ten}" khỏi sổ agent?`)) return;
+            if (!(await hoiXacNhan({ tieuDe: `Xoá "${a.ten}" khỏi sổ agent?`, nut: "Xoá agent", nguyHiem: true }))) return;
             if (await guiAgent({ id: a.id, xoa: true })) router.push("/so-agent");
           }}
           className="rounded-md px-4 py-2 text-[14px] font-semibold text-chu-phu hover:bg-nen-noi hover:text-[#d93a3a]"

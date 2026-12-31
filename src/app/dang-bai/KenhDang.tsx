@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { DS_NEN, TEN_THU, type Kenh, type KhoDang } from "@/lib/dang-bai-chung";
 import { CuaSo, DauNen, NUT_CHINH, NUT_PHU, NUT_XOA, O_NHAP, goi, type LamViec } from "./chung";
+import { hoiXacNhan } from "@/lib/bao";
 
 const THU = [1, 2, 3, 4, 5, 6, 0];
 const MAU = ["#043b72", "#cb6015", "#1b7f5a", "#2f6ea8", "#8a5a00", "#7a2e2e", "#48535b", "#0f7c86"];
@@ -146,7 +147,7 @@ function SuaKenh({ goc, kho, dong, coBai, lam, xong }: { goc: KenhSoan; kho: Kho
               type="button"
               disabled={ban}
               onClick={async () => {
-                if (window.confirm(`Xoá kênh "${goc.ten}" khỏi Hub?`) && (await lam("xoa-kenh", { id: goc.id }, "Đã xoá kênh."))) dong();
+                if ((await hoiXacNhan({ tieuDe: `Xoá kênh "${goc.ten}" khỏi Hub?`, nut: "Xoá kênh", nguyHiem: true })) && (await lam("xoa-kenh", { id: goc.id }, "Đã xoá kênh."))) dong();
               }}
               className={NUT_XOA}
             >

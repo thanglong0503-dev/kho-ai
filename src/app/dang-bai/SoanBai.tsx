@@ -9,6 +9,7 @@ import { soatRuiRo, timTrung } from "@/lib/dang-bai-soat";
 import { CuaSo, NUT_CHINH, NUT_PHU, NUT_XOA, Nhan, O_NHAP, goi } from "./chung";
 import { KetQuaSoat, TrungChuDe } from "./Soat";
 import { TaiTep } from "./TaiTep";
+import { hoiXacNhan } from "@/lib/bao";
 
 export type BaiSoan = Omit<Bai, "id"> & { id?: string; yTuong?: string };
 export const baiTrong = (kho: KhoDang, kenh: string, lich: number | null): BaiSoan => ({
@@ -31,7 +32,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
   const [daSoat, setDaSoat] = useState(false);
   const doi = (x: Partial<BaiSoan>) => setB((c) => ({ ...c, ...x }));
   const daSua = JSON.stringify(b) !== JSON.stringify(goc);
-  const dongHoi = () => (!daSua || window.confirm("Bài có thay đổi chưa lưu. Đóng và bỏ thay đổi?")) && dong();
+  const dongHoi = async () => (!daSua || (await hoiXacNhan({ tieuDe: "Đóng và bỏ thay đổi?", chiTiet: "Bài có thay đổi chưa lưu.", nut: "Bỏ thay đổi", nguyHiem: true }))) && dong();
 
   const daDangMotPhan = goc.dich.some((d) => d.dangLuc);
   const khoa = !duocSua || daDangMotPhan;
@@ -308,7 +309,7 @@ export function SoanBai({ goc, kho, bay, duocSua, dong, xong, nhanBan }: Props) 
           )}
           <div className="flex flex-wrap items-center gap-2">
             {goc.id && (
-              <button type="button" disabled={ban} onClick={() => window.confirm(`Xoá bài "${goc.tieuDe}"? Không lấy lại được.${daDangHet(goc as Bai) ? " Bài trên các nền tảng không bị ảnh hưởng." : ""}`) && void chay("xoa-bai", { id: goc.id, v: goc.v }, "Đã xoá bài.")} className={NUT_XOA}>
+              <button type="button" disabled={ban} onClick={async () => (await hoiXacNhan({ tieuDe: `Xoá bài "${goc.tieuDe}"?`, chiTiet: `Không lấy lại được.${daDangHet(goc as Bai) ? " Bài trên các nền tảng không bị ảnh hưởng." : ""}`, nut: "Xoá bài", nguyHiem: true })) && void chay("xoa-bai", { id: goc.id, v: goc.v }, "Đã xoá bài.")} className={NUT_XOA}>
                 Xoá
               </button>
             )}

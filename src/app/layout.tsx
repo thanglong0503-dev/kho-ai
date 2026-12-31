@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans } from "next/font/google";
 import { DauTrang } from "@/components/DauTrang";
+import { ThongBao } from "@/components/ThongBao";
 import "./globals.css";
 
 // Noto Sans là font chuẩn của bộ nhận diện MAS
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="px-4 py-6 text-center max-md:pb-28 text-[12px] tracking-wide text-xam-chu">
           Digital Business Hub · Dùng nội bộ, không chia sẻ ra ngoài · Skill, repo và tin bên ngoài thuộc về tác giả gốc
         </footer>
+        <ThongBao />
       </body>
     </html>
   );
